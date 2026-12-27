@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-Naskah KORTIPA — Arsip &amp; Template Naskah Koperasi Karyawan PERUMDA Tirta Patriot</title>
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#17212b;--muted:#5b6876;--line:#dbe1e8;--acc:#0a6a9e;--acc-d:#08557f;--acc-l:#e5f1f8;--ok:#1e7448;--ok-l:#e3f3ea;--warn:#9a5300;--warn-l:#fdf0de;--bad:#b0261c;--bad-l:#fbe6e4;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:232px 1fr;height:100vh}
+aside{background:#0c2f45;color:#dce8f0;display:flex;flex-direction:column;padding:16px 10px;gap:4px;overflow:auto}
+.brand{padding:4px 10px 16px;border-bottom:1px solid #ffffff1f;margin-bottom:8px}
+.brand b{display:block;font-size:18px;color:#fff;letter-spacing:.2px}
+.brand span{font-size:12px;color:#9fbdd0}
+aside button{all:unset;cursor:pointer;padding:9px 12px;border-radius:8px;display:flex;align-items:center;gap:10px;font-size:14px}
+aside button:hover{background:#ffffff14}
+aside button.on{background:#ffffff26;color:#fff;font-weight:600}
+aside button:focus-visible{outline:2px solid #7cc4ee}
+aside .foot{margin-top:auto;font-size:11.5px;color:#8fb0c4;padding:10px}
+main{overflow:auto;padding:22px 26px 40px}
+h1{font-size:21px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:18px 0 8px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#b7c3cf;background:#f8fafc}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc-d)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input[type=text],input[type=password],input[type=date],input[type=search],select,textarea{border:1px solid var(--line);border-radius:7px;padding:6px 9px;background:#fff;width:100%}
+textarea{resize:vertical;min-height:38px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile .v{font-size:28px;font-weight:700;line-height:1.1;margin-top:4px}
+.tile .l{color:var(--muted);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table.list{width:100%;border-collapse:collapse;background:#fff}
+table.list th,table.list td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.list th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#f8fafc;position:sticky;top:0}
+table.list tr:hover td{background:#fafcfe}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:#eef1f4;color:#44505c}
+.pill.Draf,.pill.Baru{background:var(--warn-l);color:var(--warn)}
+.pill.Final,.pill.Didisposisi{background:var(--acc-l);color:var(--acc-d)}
+.pill.Terkirim,.pill.Selesai{background:var(--ok-l);color:var(--ok)}
+.pill.Dibatalkan{background:var(--bad-l);color:var(--bad)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tpl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
+.tpl:hover{border-color:var(--acc);box-shadow:0 2px 10px #0a6a9e1a}
+.tpl b{font-size:14.5px}
+.tpl small{color:var(--muted)}
+.tpl .k{font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.5px}
+/* editor */
+.edbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.editor{display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:16px;height:calc(100vh - 140px)}
+.ed-form{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.ed-form .sec{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--acc);margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.ed-form .sec:first-child{margin-top:0;padding-top:0;border:0}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:12.5px;font-weight:600;margin-bottom:3px}
+.fld small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.fld.inl{display:flex;gap:8px;align-items:center}
+.fld.inl label{margin:0;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ed-prev{display:flex;flex-direction:column;min-width:0;background:#d9dee4;border-radius:12px;border:1px solid var(--line)}
+.prev-scroll{overflow:auto;padding:16px;flex:1}
+.prev-scroll .page{margin:0 auto;box-shadow:0 2px 14px #0003}
+.nomorbox{background:var(--acc-l);border-radius:8px;padding:8px 10px;font-size:12.5px;margin-bottom:10px}
+.nomorbox code{font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;background:#0a1a2766;display:none;align-items:flex-start;justify-content:center;padding:30px 14px;overflow:auto;z-index:20}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:14px;max-width:880px;width:100%;padding:18px 20px}
+.modal .box.wide{max-width:1000px}
+.modal .mprev{background:#d9dee4;border-radius:10px;padding:14px;overflow:auto;max-height:70vh}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 12px}
+.chk label{font-weight:400;display:flex;gap:6px;align-items:center;font-size:13px}
+.toast{position:fixed;bottom:18px;right:18px;background:#0c2f45;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.2s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.note{background:var(--warn-l);color:#5e3500;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.ledit td{padding:4px}
+.ledit input{padding:5px 7px}
+.bar{height:8px;background:var(--acc);border-radius:4px}
+aside nav{display:flex;flex-direction:column;gap:4px}
+.badge{background:#e8833a;color:#fff;border-radius:99px;font-size:11px;padding:0 7px;margin-left:auto;font-weight:700}
+.who{margin-top:auto;padding:12px 10px 4px;border-top:1px solid #ffffff1f}
+.who .wn{color:#fff;font-weight:600}.who .wr{font-size:12px;color:#9fbdd0}
+.sbtn{all:unset;cursor:pointer;font-size:12px;padding:4px 9px;border:1px solid #ffffff33;border-radius:6px;color:#dce8f0}
+.sbtn:hover{background:#ffffff14}.sbtn:focus-visible{outline:2px solid #7cc4ee}
+.auth{position:fixed;inset:0;background:linear-gradient(135deg,#0c2f45,#0a6a9e);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.authbox{background:#fff;border-radius:16px;padding:26px 28px;width:100%;max-width:420px;box-shadow:0 20px 50px #0005}
+.authhead{text-align:center;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.authhead b{display:block;font-size:24px;color:var(--acc-d)}.authhead span{font-size:13px;color:var(--muted)}
+.authbox h2{font-size:17px;margin-bottom:12px}
+.authbox pre{background:#f3f5f8;padding:8px 10px;border-radius:6px}
+.pw{position:relative}.pw input{padding-right:42px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;color:var(--muted);padding:5px 7px;border-radius:6px;display:flex}
+.eye:hover{color:var(--ink);background:#f0f3f6}.eye:focus-visible{outline:2px solid var(--acc)}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin:2px 0 8px}
+.okmsg{background:var(--ok-l);color:var(--ok);padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:10px}
+.hint{font-size:12px;color:var(--muted);margin-top:14px}
+.rules{list-style:none;padding:0;margin:-4px 0 10px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.rules li::before{content:"○ "}.rules li.ok{color:var(--ok)}.rules li.ok::before{content:"✓ "}
+.note.bad{background:var(--bad-l);color:#6b1610}
+.pill.Diajukan{background:#efe7fb;color:#5b2f9e}.pill.Disetujui{background:#e3f0fb;color:#0a5a87}
+.hist{list-style:none;padding:0;margin:0;font-size:12.5px}.hist li{padding:6px 0;border-bottom:1px dashed var(--line)}.hist small{color:var(--muted)}.hc{font-style:italic;color:#44505c;margin-top:2px}
+.fs{border:1px solid var(--line);border-radius:10px;padding:8px 12px 2px;margin:0 0 10px}.fs legend{font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;padding:0 4px}
+.fs[disabled]{background:#f8fafc}.fs[disabled] legend::after{content:" — baca saja";font-weight:400;text-transform:none;color:var(--muted)}
+.mtx th.c,.mtx td.c{text-align:center;min-width:92px}.mtx .me{background:var(--acc-l)!important}.mtx td.cat{background:#f3f5f8}
+.mtx .yes{color:var(--ok);font-size:15px}.mtx .no{color:#b8c2cc}
+.ul{margin:0;padding-left:18px}.ul li{margin-bottom:6px}
+fieldset[disabled] input,fieldset[disabled] select,fieldset[disabled] textarea{background:#f5f7f9;color:#4a5560}
+#printArea{display:none}
+@media (max-width:980px){.app{grid-template-columns:1fr}.who{margin:0;border:0;padding:4px 10px}aside{flex-direction:row;overflow:auto;padding:8px}.brand,aside .foot{display:none}.editor{grid-template-columns:1fr;height:auto}.ed-prev{min-height:70vh}.grid2{grid-template-columns:1fr}main{padding:16px}}
+@media print{
+  @page{size:A4;margin:2cm 2cm 2cm 2.5cm}
+  body{background:#fff}
+  .app,.modal,.toast,.auth{display:none!important}
+  #printArea{display:block}
+  #printArea .page{width:auto;min-height:0;padding:0;box-shadow:none;margin:0}
+  #printArea .page + .page{page-break-before:always}
+}
+</style>
+<style id="docCss"></style>
+</head>
+<body>
+<div class="auth" id="auth" style="display:none"></div>
+<div class="app" style="display:none">
+  <aside>
+    <div class="brand"><b>e-Naskah KORTIPA</b><span>Arsip &amp; Template Naskah<br>Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA)</span></div>
+    <nav id="nav" aria-label="Menu utama"></nav>
+    <div class="who" id="who"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+/* ================= Utilitas ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const ROMAWI=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const ORD=['KESATU','KEDUA','KETIGA','KEEMPAT','KELIMA','KEENAM','KETUJUH','KEDELAPAN','KESEMBILAN','KESEPULUH','KESEBELAS','KEDUA BELAS','KETIGA BELAS','KEEMPAT BELAS','KELIMA BELAS'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const parts=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?[+m[1],+m[2],+m[3]]:null};
+const tglIndo=iso=>{const p=parts(iso);return p?`${p[2]} ${BULAN[p[1]-1]} ${p[0]}`:'……………'};
+const hariIndo=iso=>{const p=parts(iso);return p?HARI[new Date(p[0],p[1]-1,p[2]).getDay()]:'……'};
+const tahunOf=iso=>(parts(iso)||[new Date().getFullYear()])[0];
+function terbilang(n){n=Math.floor(n);const s=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+  if(n<12)return s[n];if(n<20)return terbilang(n-10)+' belas';if(n<100)return terbilang(n/10)+' puluh'+(n%10?' '+terbilang(n%10):'');
+  if(n<200)return 'seratus'+(n>100?' '+terbilang(n-100):'');if(n<1000)return terbilang(n/100)+' ratus'+(n%100?' '+terbilang(n%100):'');
+  if(n<2000)return 'seribu'+(n>1000?' '+terbilang(n-1000):'');if(n<1e6)return terbilang(n/1000)+' ribu'+(n%1000?' '+terbilang(n%1000):'');return String(n)}
+const cap=s=>s.replace(/(^|\s)\S/g,c=>c.toUpperCase());
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const fileToDataURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+
+/* ================= API server ================= */
+let S=null,ME=null,PERMS=[],ROLESDEF=null;
+async function api(method,path,body){
+  let r;
+  try{r=await fetch('/api/'+path,{method,credentials:'same-origin',headers:Object.assign({'X-Requested-With':'enaskah'},body!==undefined?{'Content-Type':'application/json'}:{}),body:body!==undefined?JSON.stringify(body):undefined})}
+  catch(e){throw new Error('Tidak dapat terhubung ke server. Pastikan app.py masih berjalan di VS Code.')}
+  let data=null;try{data=await r.json()}catch(e){}
+  if(r.status===401&&path!=='login'){showLogin((data&&data.error)||'Sesi berakhir. Silakan masuk kembali.');throw new Error('__sesi__')}
+  if(!r.ok)throw new Error((data&&data.error)||('Kesalahan '+r.status));
+  return data}
+async function act(fn){try{return await fn()}catch(e){if(e.message!=='__sesi__')alert(e.message)}}
+
+/* ================= Pengaturan bawaan ================= */
+const DEF_FMT='{urut}/{jenis}/{instansi}/{bulan}/{tahun}';
+const ARAHAN_FMT=DEF_FMT;
+const DEF_SETTINGS={
+  nama:'KOPERASI KARYAWAN PERUMDA TIRTA PATRIOT',
+  sub:'(KORTIPA)',
+  badanHukum:'Badan Hukum Nomor: …………………… Tanggal ……………………',
+  namaPendek:'Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA)',
+  sebutan:'KOPERASI KARYAWAN PERUMDA TIRTA PATRIOT',
+  singkatan:'KORTIPA',
+  alamat:'Sekretariat: Jalan ………………………………, Kota Bekasi, Jawa Barat',
+  kontak:'Telepon ……… · Pos-el ……………… · WhatsApp ………………',
+  kota:'Bekasi', labelNip:'No. Anggota', logo:'',
+  pejabat:[{jab:'Ketua',nama:'',nip:''},{jab:'Sekretaris',nama:'',nip:''},{jab:'Bendahara',nama:'',nip:''},{jab:'Ketua Pengawas',nama:'',nip:''},{jab:'Manajer',nama:'',nip:''}],
+  unit:[{k:'PENG',n:'Pengurus'},{k:'PGW',n:'Pengawas'},{k:'SEKR',n:'Sekretariat'},{k:'KEU',n:'Bendahara & Keuangan'},{k:'USP',n:'Unit Simpan Pinjam'},{k:'USAHA',n:'Unit Usaha / Toko'}],
+  klas:[{k:'01',n:'Kelembagaan & Organisasi'},{k:'02',n:'Keanggotaan'},{k:'03',n:'Rapat Anggota'},{k:'04',n:'Simpan Pinjam'},{k:'05',n:'Unit Usaha'},{k:'06',n:'Keuangan & Akuntansi'},{k:'07',n:'Karyawan Koperasi'},{k:'08',n:'Pengawasan'},{k:'09',n:'Umum & Kerja Sama'}],
+  fmt:{}, kj:{}
+};
+const DISPO_INSTR=['Untuk diketahui','Pelajari dan laporkan','Tindak lanjuti','Siapkan jawaban/konsep','Koordinasikan','Hadiri / wakili','Proses sesuai ketentuan','Untuk dibahas','Arsipkan'];
+
+/* ================= Komponen naskah ================= */
+const para=t=>String(t||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p class="j">${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
+function listTbl(t,type){const L=lines(t);if(!L.length)return '<p>…</p>';
+  return `<table class="m">${L.map((x,i)=>`<tr><td class="mk">${type==='alpha'?String.fromCharCode(97+i)+'.':type==='dash'?'-':(i+1)+'.'}</td><td class="j">${esc(x)}</td></tr>`).join('')}</table>`}
+const kv=(rows,w='4.2cm')=>`<table class="m w100">${rows.map(([a,b])=>`<tr><td style="width:${w}">${a}</td><td class="col">:</td><td>${b}</td></tr>`).join('')}</table>`;
+function batang(t){let out='',ayat=[];const flush=()=>{if(ayat.length){out+=`<table class="m w100">${ayat.join('')}</table>`;ayat=[]}};
+  lines(t).forEach(x=>{const m=/^(\(\d+\)|\d+\.|[a-z]\.)\s+(.*)$/.exec(x);
+    if(/^(BAB|Pasal|BAGIAN|Paragraf)\b/i.test(x)){flush();out+=`<p class="c b" style="margin:9pt 0 0">${esc(x)}</p>`}
+    else if(x===x.toUpperCase()&&/[A-Z]/.test(x)&&x.length<90){flush();out+=`<p class="c b" style="margin:0 0 4pt">${esc(x)}</p>`}
+    else if(m)ayat.push(`<tr><td class="mk">${esc(m[1])}</td><td class="j">${esc(m[2])}</td></tr>`);
+    else{flush();out+=`<p class="j">${esc(x)}</p>`}});flush();return out}
+function orang(t,st){const L=lines(t);if(!L.length)return '…';
+  return `<table class="m w100">${L.map((x,i)=>{const [n,p,j]=x.split('|').map(s=>(s||'').trim());
+    return `<tr><td class="mk">${i+1}.</td><td style="width:3cm">Nama</td><td class="col">:</td><td><b>${esc(n)}</b></td></tr>`+
+    `<tr><td></td><td>${esc(st.labelNip)}</td><td class="col">:</td><td>${esc(p||'-')}</td></tr>`+
+    `<tr><td></td><td>Jabatan</td><td class="col">:</td><td>${esc(j||'-')}</td></tr><tr><td colspan="4" style="height:4pt"></td></tr>`}).join('')}</table>`}
+function sections(d,list,style){return list.map(([k,label],i)=>{const n=style==='alpha'?String.fromCharCode(65+i)+'.':(i+1)+'.';
+  return `<table class="m w100" style="margin-top:6pt"><tr><td class="mk b">${n}</td><td class="b">${esc(label)}</td></tr><tr><td></td><td>${para(d[k])||'<p>…</p>'}</td></tr></table>`}).join('')}
+function sebutHari(iso){const p=parts(iso);if(!p)return 'pada hari ini …… tanggal …… bulan …… tahun ……';
+  return `pada hari ini ${hariIndo(iso)} tanggal ${terbilang(p[2])} bulan ${BULAN[p[1]-1]} tahun ${terbilang(p[0])} (${String(p[2]).padStart(2,'0')}-${String(p[1]).padStart(2,'0')}-${p[0]})`}
+
+function kopHTML(st){
+  const logo=st.logo?`<img src="${st.logo}" alt="Logo" style="width:2.3cm;height:auto">`:'';
+  return `<table class="kop"><tr><td class="kl">${logo}</td><td class="kt"><div class="n1">${esc(st.nama)}</div><div class="n2">${esc(st.sub)}</div>${st.badanHukum?`<div class="n3">${esc(st.badanHukum)}</div>`:''}<div class="n3">${esc(st.alamat)}</div><div class="n3">${esc(st.kontak)}</div></td><td class="kl"></td></tr></table><div class="kopline"></div>`}
+function ttdBlock(d,st,opt={}){
+  let top='';
+  if(opt.mode==='date')top=`<div>${esc(st.kota)}, ${tglIndo(d.tanggal)}</div>`;
+  if(opt.mode==='ditetapkan')top=`<table class="m"><tr><td>${opt.kata||'Ditetapkan'} di</td><td class="col">:</td><td>${esc(st.kota)}</td></tr><tr><td>pada tanggal</td><td class="col">:</td><td>${tglIndo(d.tanggal)}</td></tr></table><div style="height:6pt"></div>`;
+  return `<div class="ttd">${top}${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}</div>`}
+function sigInner(an,jab,nama,nip,st,label){
+  return `${label?`<div class="b">${esc(label)}</div>`:''}${an?`<div>${esc(an)},</div>`:''}<div>${esc((jab||'……………').toUpperCase())}${an?'':','}</div><div class="sp"></div><div class="b">${esc(nama||'(Nama Pejabat)')}</div>${nip?`<div>${esc(st.labelNip)}. ${esc(nip)}</div>`:''}`}
+function sigTop(d,st,mode,kata){if(mode==='date')return `<div>${esc(st.kota)}, ${tglIndo(d.tanggal)}</div>`;if(mode==='ditetapkan')return `<table class="m"><tr><td>${kata||'Ditetapkan'} di</td><td class="col">:</td><td>${esc(st.kota)}</td></tr><tr><td>pada tanggal</td><td class="col">:</td><td>${tglIndo(d.tanggal)}</td></tr></table>`;return ''}
+function ttdPengurus(d,st,mode,kata){
+  if(!(d.t2_jab||'').trim())return ttdBlock(d,st,{mode,kata});
+  const top=sigTop(d,st,mode,kata);
+  return `${top?`<div class="ttd" style="margin-bottom:0">${top}</div>`:''}<div class="c b" style="margin-top:14pt;page-break-inside:avoid">PENGURUS ${esc(st.sebutan)},</div>`+ttdDua(sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st),sigInner('',d.t2_jab,d.t2_nama,d.t2_nip,st)).replace('margin-top:18pt','margin-top:4pt')}
+function ttdDua(left,right){return `<table class="ttd2"><tr><td>${left}</td><td>${right}</td></tr></table>`}
+function tembusanHTML(t){const L=lines(t);if(!L.length)return '';
+  return `<div class="temb"><div>Tembusan:</div>${L.length===1?`<div>${esc(L[0])}</div>`:listTbl(t,'num')}</div>`}
+function ythBlock(d){const L=lines(d.yth);return `<div style="margin:12pt 0 10pt"><div>Yth. ${esc(L[0]||'……………')}</div>${L.slice(1).map(x=>`<div style="padding-left:1.05cm">${esc(x)}</div>`).join('')}${d.di?`<div style="padding-left:1.05cm">di ${esc(d.di)}</div>`:''}</div>`}
+const titleHTML=ls=>`<div class="title">${ls.filter(x=>x!==null).map((x,i)=>`<div${i===0?' class="t1"':''}>${x}</div>`).join('')}</div>`;
+
+/* ================= Definisi template ================= */
+const SIFAT={k:'sifat',l:'Sifat',t:'select',o:['Biasa','Penting','Segera','Sangat Segera','Rahasia','Terbatas'],def:'Biasa'};
+const LAMP={k:'lampiran',l:'Lampiran',t:'text',def:'-'};
+const HAL=def=>({k:'hal',l:'Hal / Perihal / Tentang',t:'text',def});
+const YTH=def=>({k:'yth',l:'Yth. (penerima — baris pertama jabatan/nama, baris berikutnya instansi)',t:'textarea',rows:2,def});
+const DI={k:'di',l:'di (tempat)',t:'text',def:'Tempat'};
+const TEMB={k:'tembusan',l:'Tembusan (satu per baris, kosongkan bila tidak ada)',t:'textarea',rows:2,def:''};
+const H=l=>({t:'h',l});
+const TTD2=(jab='Sekretaris')=>[H('Penanda tangan kedua (kosongkan jabatan bila cukup satu penanda tangan)'),{k:'t2_jab',l:'Jabatan',t:'text',def:jab},{k:'t2_nama',l:'Nama',t:'text',def:''},{k:'t2_nip',l:'No. Anggota (opsional)',t:'text',def:''}];
+const MENIMBANG={k:'menimbang',l:'Menimbang (satu butir per baris)',t:'textarea',rows:4,def:'bahwa dalam rangka meningkatkan pelayanan kepada anggota, perlu …;\nbahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a, perlu menetapkan Keputusan Pengurus tentang …;'};
+const MENGINGAT={k:'mengingat',l:'Mengingat (satu dasar per baris)',t:'textarea',rows:4,def:'Undang-Undang Nomor 25 Tahun 1992 tentang Perkoperasian beserta perubahannya;\nAnggaran Dasar Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA);\nAnggaran Rumah Tangga Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA);\nKeputusan Rapat Anggota Tahunan Tahun Buku …;'};
+const RP=n=>'Rp'+Math.round(+n||0).toLocaleString('id-ID');
+const num=v=>+String(v||'').replace(/[^\d,]/g,'').replace(',','.')||0;
+const pct=v=>parseFloat(String(v||'').replace(',','.').replace(/[^\d.]/g,''))||0;
+function terbilangRp(n){n=Math.round(n);if(!n)return 'nol rupiah';const w=(x)=>{if(x<1e6)return terbilang(x);if(x<1e9)return terbilang(Math.floor(x/1e6))+' juta'+(x%1e6?' '+w(x%1e6):'');if(x<1e12)return terbilang(Math.floor(x/1e9))+' miliar'+(x%1e9?' '+w(x%1e9):'');return String(x)};return w(n)+' rupiah'}
+const pinjam=d=>{const P=num(d.jumlah),n=Math.max(1,parseInt(d.tenor)||1),j=pct(d.jasa);const pokok=P/n,jasa=P*j/100;return{P,n,j,pokok,jasa,angs:pokok+jasa}};
+
+const UU_KOP='Undang-Undang Nomor 25 Tahun 1992 tentang Perkoperasian beserta perubahannya, antara lain dengan Undang-Undang Nomor 6 Tahun 2023 tentang Penetapan Peraturan Pemerintah Pengganti Undang-Undang Nomor 2 Tahun 2022 tentang Cipta Kerja menjadi Undang-Undang dan Undang-Undang Nomor 4 Tahun 2023 tentang Pengembangan dan Penguatan Sektor Keuangan;';
+const DASAR_PKS=['Kitab Undang-Undang Hukum Perdata, khususnya Pasal 1313, Pasal 1320, dan Pasal 1338;',UU_KOP,
+ 'Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi;','Undang-Undang Nomor 10 Tahun 2020 tentang Bea Meterai;',
+ 'Peraturan Pemerintah Nomor 7 Tahun 2021 tentang Kemudahan, Pelindungan, dan Pemberdayaan Koperasi dan Usaha Mikro, Kecil, dan Menengah;',
+ 'Anggaran Dasar dan Anggaran Rumah Tangga Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA);','Keputusan Rapat Anggota Tahunan Tahun Buku … tentang Rencana Kerja Koperasi.'].join('\n');
+const DASAR_PINJAM=['Kitab Undang-Undang Hukum Perdata, khususnya Pasal 1320, Pasal 1338, dan Pasal 1754 sampai dengan Pasal 1769 tentang pinjam-meminjam;',UU_KOP,
+ 'Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi;','Undang-Undang Nomor 10 Tahun 2020 tentang Bea Meterai;',
+ 'Peraturan Pemerintah Nomor 36 Tahun 2021 tentang Pengupahan beserta perubahannya, khususnya ketentuan pemotongan upah untuk pembayaran utang berdasarkan perjanjian tertulis;',
+ 'Peraturan Menteri Koperasi dan Usaha Kecil dan Menengah Nomor 8 Tahun 2023 tentang Usaha Simpan Pinjam oleh Koperasi;',
+ 'Anggaran Dasar, Anggaran Rumah Tangga, dan Peraturan Khusus KORTIPA tentang Simpan Pinjam Anggota.'].join('\n');
+const PASAL_PKS=`Pasal 3
+HAK DAN KEWAJIBAN PIHAK PERTAMA
+(1) PIHAK PERTAMA berhak menerima barang/jasa sesuai jenis, mutu, jumlah, dan waktu yang disepakati.
+(2) PIHAK PERTAMA berhak menolak barang/jasa yang tidak sesuai dengan kesepakatan.
+(3) PIHAK PERTAMA berkewajiban melakukan pembayaran sesuai ketentuan Pasal 5.
+Pasal 4
+HAK DAN KEWAJIBAN PIHAK KEDUA
+(1) PIHAK KEDUA berhak menerima pembayaran sesuai ketentuan Pasal 5.
+(2) PIHAK KEDUA berkewajiban menyediakan barang/jasa sesuai jenis, mutu, jumlah, dan waktu yang disepakati, serta memenuhi ketentuan peraturan perundang-undangan yang berlaku.
+(3) PIHAK KEDUA berkewajiban mengganti barang/jasa yang rusak atau tidak sesuai paling lambat 7 (tujuh) hari kalender sejak pemberitahuan tertulis dari PIHAK PERTAMA.
+Pasal 5
+NILAI, PEMBAYARAN, DAN PAJAK
+(1) {nilai}
+(2) Pajak yang timbul dari pelaksanaan Perjanjian ini ditanggung oleh masing-masing pihak sesuai ketentuan peraturan perundang-undangan perpajakan.
+Pasal 6
+JANGKA WAKTU
+(1) Perjanjian ini berlaku selama {durasi} terhitung sejak tanggal ditandatangani PARA PIHAK.
+(2) Perjanjian ini dapat diperpanjang atas kesepakatan tertulis PARA PIHAK yang disampaikan paling lambat 30 (tiga puluh) hari kalender sebelum jangka waktu berakhir.
+(3) PARA PIHAK melakukan evaluasi pelaksanaan kerja sama paling sedikit 1 (satu) kali dalam setiap 6 (enam) bulan.
+Pasal 7
+KERAHASIAAN DAN PELINDUNGAN DATA PRIBADI
+(1) PARA PIHAK wajib menjaga kerahasiaan seluruh informasi yang diperoleh dari pelaksanaan Perjanjian ini, termasuk data anggota Koperasi.
+(2) Pemrosesan data pribadi anggota hanya dilakukan untuk tujuan Perjanjian ini dan sesuai ketentuan Undang-Undang tentang Pelindungan Data Pribadi.
+(3) Kewajiban kerahasiaan tetap berlaku meskipun Perjanjian ini telah berakhir.
+Pasal 8
+KEADAAN KAHAR
+(1) Keadaan kahar adalah keadaan di luar kemampuan dan kehendak PARA PIHAK yang tidak dapat diperkirakan sebelumnya, antara lain bencana alam, wabah, kebakaran, huru-hara, perang, atau kebijakan pemerintah, yang mengakibatkan kewajiban tidak dapat dipenuhi.
+(2) Pihak yang mengalami keadaan kahar wajib memberitahukan secara tertulis kepada pihak lainnya paling lambat 7 (tujuh) hari kalender sejak terjadinya keadaan kahar.
+(3) Kegagalan memenuhi kewajiban karena keadaan kahar yang telah diberitahukan sesuai ayat (2) tidak dianggap sebagai wanprestasi, dan PARA PIHAK akan bermusyawarah mengenai kelanjutan Perjanjian.
+Pasal 9
+WANPRESTASI DAN SANKSI
+(1) Pihak yang tidak memenuhi kewajibannya dinyatakan wanprestasi setelah diberikan teguran tertulis sebanyak 3 (tiga) kali berturut-turut dengan selang waktu masing-masing 7 (tujuh) hari kalender.
+(2) Pihak yang wanprestasi wajib mengganti kerugian yang nyata-nyata diderita pihak lainnya.
+Pasal 10
+PENGAKHIRAN PERJANJIAN
+(1) Perjanjian ini berakhir apabila jangka waktunya habis, disepakati PARA PIHAK, atau salah satu pihak wanprestasi sebagaimana dimaksud dalam Pasal 9.
+(2) Pihak yang akan mengakhiri Perjanjian sebelum jangka waktunya berakhir wajib memberitahukan secara tertulis paling lambat 30 (tiga puluh) hari kalender sebelumnya.
+(3) Untuk pengakhiran Perjanjian ini, PARA PIHAK sepakat mengesampingkan ketentuan Pasal 1266 Kitab Undang-Undang Hukum Perdata sepanjang mensyaratkan putusan pengadilan.
+(4) Pengakhiran Perjanjian tidak menghapus kewajiban yang telah timbul sebelumnya.
+Pasal 11
+PENYELESAIAN PERSELISIHAN
+(1) Perselisihan yang timbul diselesaikan secara musyawarah untuk mufakat berdasarkan asas kekeluargaan dalam jangka waktu paling lama 30 (tiga puluh) hari kalender.
+(2) Apabila musyawarah tidak mencapai mufakat, PARA PIHAK dapat menempuh mediasi atau sepakat memilih domisili hukum di Kepaniteraan Pengadilan Negeri Bekasi.
+Pasal 12
+LARANGAN PENGALIHAN
+Masing-masing pihak dilarang mengalihkan sebagian atau seluruh hak dan kewajibannya kepada pihak lain tanpa persetujuan tertulis pihak lainnya.
+Pasal 13
+KORESPONDENSI
+Setiap pemberitahuan dalam rangka Perjanjian ini dilakukan secara tertulis dan dikirim ke alamat masing-masing pihak sebagaimana tercantum dalam Perjanjian ini, atau alamat lain yang diberitahukan secara tertulis.
+Pasal 14
+ADENDUM
+Hal-hal yang belum diatur atau perubahan atas Perjanjian ini akan diatur dalam adendum yang disepakati PARA PIHAK dan merupakan bagian yang tidak terpisahkan dari Perjanjian ini.
+Pasal 15
+PENUTUP
+Perjanjian ini dibuat dalam rangkap 2 (dua), masing-masing bermeterai cukup sesuai Undang-Undang tentang Bea Meterai dan mempunyai kekuatan hukum yang sama, serta mulai berlaku sejak ditandatangani oleh PARA PIHAK.`;
+const PASAL_PINJAM=`Pasal 3
+JAMINAN
+(1) PIHAK KEDUA menjaminkan simpanan pokok, simpanan wajib, simpanan sukarela, dan Sisa Hasil Usaha yang menjadi haknya pada PIHAK PERTAMA sebagai jaminan pelunasan pinjaman.
+(2) Apabila diperlukan sesuai Peraturan Khusus Koperasi, PIHAK KEDUA menyerahkan jaminan tambahan berupa … yang dikembalikan setelah pinjaman lunas.
+Pasal 4
+PELUNASAN DIPERCEPAT
+PIHAK KEDUA dapat melunasi sisa pinjaman sebelum jatuh tempo, dengan jasa dihitung sampai dengan bulan pelunasan sesuai Peraturan Khusus Koperasi.
+Pasal 5
+KETERLAMBATAN DAN WANPRESTASI
+(1) Apabila angsuran tidak terpotong dari gaji atau tidak dibayar tepat waktu, PIHAK KEDUA wajib membayar angsuran tersebut secara langsung kepada PIHAK PERTAMA.
+(2) Keterlambatan pembayaran angsuran dikenakan denda sesuai Peraturan Khusus Koperasi yang berlaku.
+(3) PIHAK KEDUA dinyatakan wanprestasi apabila tidak membayar angsuran selama 3 (tiga) bulan berturut-turut setelah diberikan teguran tertulis, dan PIHAK PERTAMA berhak menagih seluruh sisa pinjaman sekaligus.
+Pasal 6
+BERHENTI BEKERJA, KELUAR DARI KEANGGOTAAN, ATAU MENINGGAL DUNIA
+(1) Apabila PIHAK KEDUA berhenti bekerja dari PERUMDA Tirta Patriot atau keluar dari keanggotaan Koperasi, seluruh sisa pinjaman menjadi jatuh tempo dan diperhitungkan terlebih dahulu dengan simpanan serta hak-hak PIHAK KEDUA pada Koperasi.
+(2) Apabila PIHAK KEDUA meninggal dunia, penyelesaian sisa pinjaman diperhitungkan dengan simpanan dan hak-hak PIHAK KEDUA serta manfaat asuransi pinjaman (bila ada), dan selebihnya diselesaikan bersama ahli waris secara kekeluargaan.
+Pasal 7
+PELINDUNGAN DATA PRIBADI
+PIHAK PERTAMA hanya menggunakan data pribadi PIHAK KEDUA untuk keperluan pemberian, penagihan, dan pemotongan angsuran pinjaman, serta menjaga kerahasiaannya sesuai Undang-Undang tentang Pelindungan Data Pribadi.
+Pasal 8
+PENYELESAIAN PERSELISIHAN
+(1) Perselisihan yang timbul diselesaikan secara musyawarah untuk mufakat berdasarkan asas kekeluargaan, dengan melibatkan Pengawas Koperasi apabila diperlukan.
+(2) Apabila musyawarah tidak mencapai mufakat, PARA PIHAK sepakat memilih domisili hukum di Kepaniteraan Pengadilan Negeri Bekasi.
+Pasal 9
+PENUTUP
+(1) Hal-hal yang belum diatur dalam perjanjian ini tunduk pada Anggaran Dasar, Anggaran Rumah Tangga, Peraturan Khusus Koperasi, dan peraturan perundang-undangan yang berlaku.
+(2) Perubahan perjanjian ini hanya dapat dilakukan dengan adendum tertulis yang disepakati PARA PIHAK.
+(3) Perjanjian ini dibuat rangkap 2 (dua), masing-masing bermeterai cukup sesuai Undang-Undang tentang Bea Meterai dan mempunyai kekuatan hukum yang sama.`;
+
+const T={
+/* ---------- Naskah Pengurus (Arahan) ---------- */
+peraturan:{nama:'Peraturan Khusus',kat:'Arahan',kode:'PK',head:'title',sig:'ditetapkan',defTtd:0,
+  desc:'Penjabaran Anggaran Dasar/ART yang berlaku umum (bab & pasal), mis. ketentuan simpan pinjam.',
+  title:(d,st,no)=>['PERATURAN KHUSUS',esc(st.sebutan),'NOMOR '+no,'TENTANG',esc((d.hal||'').toUpperCase())],
+  fields:[HAL('Ketentuan Simpan Pinjam Anggota'),MENIMBANG,MENGINGAT,{k:'batang',l:'Batang tubuh (baris "BAB …"/"Pasal …"/huruf kapital otomatis rata tengah)',t:'textarea',rows:12,
+    def:'BAB I\nKETENTUAN UMUM\nPasal 1\nDalam Peraturan Khusus ini yang dimaksud dengan:\n1. Koperasi adalah Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA).\n2. Anggota adalah karyawan PERUMDA Tirta Patriot yang telah terdaftar sebagai anggota Koperasi.\n3. Pengurus adalah Pengurus Koperasi yang dipilih oleh Rapat Anggota.\nBAB II\nSIMPANAN ANGGOTA\nPasal 2\n(1) Setiap anggota wajib membayar simpanan pokok sebesar Rp… dan simpanan wajib sebesar Rp… setiap bulan.\n(2) Simpanan wajib dipotong dari gaji anggota setiap bulan.\nBAB III\nPINJAMAN ANGGOTA\nPasal 3\n(1) Pinjaman diberikan paling banyak … kali gaji pokok dengan jangka waktu paling lama … bulan.\n(2) Jasa pinjaman ditetapkan sebesar …% per bulan.\nBAB IV\nKETENTUAN PENUTUP\nPasal 4\nPeraturan Khusus ini mulai berlaku pada tanggal ditetapkan.'},...TTD2()],
+  body:(d,st)=>`<p class="c b" style="margin:10pt 0">PENGURUS ${esc(st.sebutan)},</p>${kv([['Menimbang',listTbl(d.menimbang,'alpha')],['Mengingat',listTbl(d.mengingat,'num')]],'2.8cm')}<p class="c b" style="margin:10pt 0">MEMUTUSKAN:</p>${kv([['Menetapkan','PERATURAN KHUSUS TENTANG '+esc((d.hal||'').toUpperCase())+'.']],'2.8cm')}<div style="margin-top:8pt">${batang(d.batang)}</div>`},
+keputusan:{nama:'Keputusan Pengurus',kat:'Arahan',kode:'SK-PENG',head:'title',sig:'ditetapkan',defTtd:0,
+  desc:'Penetapan pengurus (tim, besaran jasa, pengangkatan karyawan koperasi, dsb.) dengan diktum.',
+  title:(d,st,no)=>['KEPUTUSAN PENGURUS',esc(st.sebutan),'NOMOR '+no,'TENTANG',esc((d.hal||'').toUpperCase())],
+  fields:[HAL('Penetapan Besaran Jasa Pinjaman Anggota'),MENIMBANG,MENGINGAT,{k:'memperhatikan',l:'Memperhatikan (opsional)',t:'textarea',rows:2,def:'Hasil Rapat Pengurus dan Pengawas tanggal ….'},
+    {k:'diktum',l:'Diktum (satu diktum per baris → KESATU, KEDUA, …)',t:'textarea',rows:5,def:'Menetapkan besaran jasa pinjaman anggota sebesar …% (… persen) per bulan.\nKetentuan sebagaimana dimaksud dalam Diktum KESATU berlaku untuk pinjaman yang diajukan sejak tanggal ….\nHal-hal yang belum diatur dalam Keputusan ini akan diatur kemudian oleh Pengurus.\nKeputusan Pengurus ini mulai berlaku pada tanggal ditetapkan.'},...TTD2(),TEMB],
+  body:(d,st)=>{const L=lines(d.diktum);const rows=[['Menimbang',listTbl(d.menimbang,'alpha')],['Mengingat',listTbl(d.mengingat,'num')]];if(lines(d.memperhatikan).length)rows.push(['Memperhatikan',listTbl(d.memperhatikan,'num')]);
+    return `<p class="c b" style="margin:10pt 0">PENGURUS ${esc(st.sebutan)},</p>${kv(rows,'2.8cm')}<p class="c b" style="margin:10pt 0">MEMUTUSKAN:</p>${kv([['Menetapkan','KEPUTUSAN PENGURUS TENTANG '+esc((d.hal||'').toUpperCase())+'.'],...L.map((x,i)=>[ORD[i]||('KE-'+(i+1)),`<span class="j">${esc(x)}</span>`])],'2.8cm')}`}},
+surat_edaran:{nama:'Surat Edaran Pengurus',kat:'Arahan',kode:'SE-PENG',head:'title',sig:'ditetapkan',defTtd:0,
+  desc:'Pemberitahuan atau petunjuk pelaksanaan kepada seluruh anggota.',
+  pre:d=>ythBlock(d),
+  title:(d,st,no)=>['SURAT EDARAN PENGURUS','NOMOR '+no,'TENTANG',esc((d.hal||'').toUpperCase())],
+  fields:[YTH('Seluruh Anggota\nKoperasi Karyawan PERUMDA Tirta Patriot (KORTIPA)'),{k:'di',l:'di (tempat)',t:'text',def:''},HAL('Tata Cara Pengajuan Pinjaman Anggota'),
+    {k:'latar',l:'1. Latar Belakang',t:'textarea',rows:3,def:'Dalam rangka tertib administrasi pengajuan pinjaman anggota, …'},{k:'maksud',l:'2. Maksud dan Tujuan',t:'textarea',rows:2,def:'Surat Edaran ini dimaksudkan sebagai pedoman bagi anggota dalam …'},
+    {k:'ruang',l:'3. Ruang Lingkup',t:'textarea',rows:2,def:'Ruang lingkup Surat Edaran ini meliputi …'},{k:'dasar',l:'4. Dasar',t:'textarea',rows:3,def:'Peraturan Khusus Nomor … tentang Ketentuan Simpan Pinjam Anggota.'},
+    {k:'isi',l:'5. Isi Edaran',t:'textarea',rows:5,def:'Sehubungan dengan hal tersebut di atas, anggota yang akan mengajukan pinjaman agar:\na. mengisi formulir permohonan pinjaman;\nb. melampirkan fotokopi slip gaji terakhir;\nc. …\n\nDemikian Surat Edaran ini untuk menjadi perhatian dan dilaksanakan.'},...TTD2(),TEMB],
+  body:d=>sections(d,[['latar','Latar Belakang'],['maksud','Maksud dan Tujuan'],['ruang','Ruang Lingkup'],['dasar','Dasar'],['isi','Isi Edaran']],'num')},
+surat_tugas:{nama:'Surat Tugas',kat:'Arahan',kode:'ST',head:'title',sig:'date',
+  desc:'Penugasan pengurus/karyawan koperasi untuk rapat, pelatihan, kunjungan, dsb.',
+  title:(d,st,no)=>['SURAT TUGAS','NOMOR '+no],
+  fields:[HAL('Penugasan Mengikuti …'),{k:'dasar',l:'Dasar (satu per baris)',t:'textarea',rows:3,def:'Undangan … Nomor … tanggal … perihal ….'},
+    {k:'orang',l:'Kepada (satu orang per baris: Nama | No. Anggota | Jabatan)',t:'textarea',rows:3,def:'Nama | 0001 | Bendahara\nNama | 0002 | Manajer Unit Simpan Pinjam'},
+    {k:'untuk',l:'Untuk (satu butir per baris)',t:'textarea',rows:3,def:'Mengikuti … pada tanggal … bertempat di …;\nMelaporkan hasil pelaksanaan tugas kepada Pengurus.'},TEMB],
+  body:(d,st)=>`${kv([['Dasar',listTbl(d.dasar,'num')]],'2.3cm')}<p class="c b" style="margin:10pt 0">MENUGASKAN:</p>${kv([['Kepada',orang(d.orang,st)],['Untuk',listTbl(d.untuk,'num')]],'2.3cm')}`},
+
+/* ---------- Korespondensi ---------- */
+surat_dinas:{nama:'Surat Keluar',kat:'Korespondensi',kode:'SKEL',head:'surat',sig:'plain',
+  desc:'Surat resmi koperasi kepada PERUMDA, mitra usaha, bank, atau dinas koperasi.',
+  fields:[SIFAT,LAMP,HAL('Permohonan Pemotongan Gaji Anggota'),YTH('Direktur Umum\nPERUMDA Tirta Patriot'),DI,
+    {k:'isi',l:'Isi surat (pisahkan paragraf dengan baris kosong)',t:'textarea',rows:10,def:'Dengan hormat,\n\nSehubungan dengan …, bersama ini kami mohon bantuan Bapak/Ibu untuk melakukan pemotongan gaji anggota Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA) atas simpanan wajib dan angsuran pinjaman bulan … sebagaimana daftar terlampir.\n\nDemikian kami sampaikan, atas perhatian dan kerja sama Bapak/Ibu kami ucapkan terima kasih.'},...TTD2(),TEMB],
+  body:d=>para(d.isi)},
+undangan:{nama:'Surat Undangan',kat:'Korespondensi',kode:'UND',head:'surat',sig:'plain',
+  desc:'Undangan Rapat Anggota Tahunan (RAT), rapat pengurus, atau kegiatan koperasi.',
+  fields:[{...SIFAT,def:'Penting'},LAMP,HAL('Undangan Rapat Anggota Tahunan Tahun Buku …'),YTH('Seluruh Anggota\nKoperasi Karyawan PERUMDA Tirta Patriot (KORTIPA)'),{...DI,def:''},
+    {k:'pembuka',l:'Paragraf pembuka',t:'textarea',rows:3,def:'Berdasarkan Anggaran Dasar Koperasi, dengan hormat kami mengundang Saudara/i untuk hadir pada Rapat Anggota Tahunan (RAT) Tahun Buku … yang akan dilaksanakan pada:'},
+    {k:'acara_tgl',l:'Tanggal acara',t:'date',def:''},{k:'waktu',l:'Waktu',t:'text',def:'09.00 WIB s.d. selesai'},
+    {k:'tempat',l:'Tempat',t:'text',def:'Aula Kantor PERUMDA Tirta Patriot'},{k:'acara',l:'Acara',t:'text',def:'Laporan Pertanggungjawaban Pengurus dan Pengawas, Pengesahan Neraca, Pembagian SHU, Rencana Kerja Tahun Buku berikutnya'},
+    {k:'penutup',l:'Paragraf penutup',t:'textarea',rows:2,def:'Mengingat pentingnya acara tersebut, kami harapkan kehadiran Saudara/i tepat pada waktunya. Atas perhatiannya kami ucapkan terima kasih.'},...TTD2(),TEMB],
+  body:d=>`${para(d.pembuka)}<div style="margin:4pt 0 10pt 1.2cm">${kv([['hari, tanggal',`${hariIndo(d.acara_tgl)}, ${tglIndo(d.acara_tgl)}`],['waktu',esc(d.waktu)],['tempat',esc(d.tempat)],['acara',esc(d.acara)]],'3cm')}</div>${para(d.penutup)}`},
+memo:{nama:'Memo Internal',kat:'Korespondensi',kode:'MEMO',head:'nota',sig:'plain',noteTitle:'MEMO INTERNAL',rows:['yth','dari','tanggal','nomor','hal'],
+  desc:'Catatan singkat antarpengurus, pengawas, dan karyawan koperasi.',
+  fields:[{k:'yth',l:'Yth.',t:'text',def:'Bendahara'},{k:'dari',l:'Dari',t:'text',def:'Ketua'},HAL('…'),
+    {k:'isi',l:'Isi memo',t:'textarea',rows:6,def:'Mohon agar …\n\nTerima kasih.'}],
+  body:d=>para(d.isi)},
+
+/* ---------- Khusus, Keanggotaan & Simpan Pinjam ---------- */
+surat_keterangan:{nama:'Surat Keterangan Anggota',kat:'Khusus',kode:'SKET',head:'title',sig:'date',
+  desc:'Keterangan status keanggotaan, saldo simpanan, atau keperluan lain anggota.',
+  title:(d,st,no)=>['SURAT KETERANGAN','NOMOR '+no],
+  fields:[HAL('Keterangan Keanggotaan'),H('Anggota yang diterangkan'),{k:'ket_nama',l:'Nama',t:'text',def:'Nama Anggota'},{k:'ket_nip',l:'No. Anggota',t:'text',def:'0000'},
+    {k:'ket_jabatan',l:'NPP / Jabatan di PERUMDA',t:'text',def:'… / Staf Bagian …'},{k:'ket_unit',l:'Unit kerja',t:'text',def:'Bagian …'},
+    {k:'isi',l:'Isi keterangan',t:'textarea',rows:4,def:'adalah benar anggota Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA) sejak tanggal … dan sampai dengan saat ini berstatus anggota aktif.\n\nDemikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.'},...TTD2(''),TEMB],
+  body:(d,st)=>`<p>Yang bertanda tangan di bawah ini Pengurus ${esc(st.namaPendek)}, dengan ini menerangkan bahwa:</p><div style="margin-left:.6cm">${kv([['Nama',esc(d.ket_nama)],['No. Anggota',esc(d.ket_nip)],['NPP / Jabatan',esc(d.ket_jabatan)],['Unit kerja',esc(d.ket_unit)]],'3.6cm')}</div><div style="margin-top:8pt">${para(d.isi)}</div>`},
+ket_lunas:{nama:'Surat Keterangan Lunas',kat:'Khusus',kode:'SKL',head:'title',sig:'date',
+  desc:'Keterangan bahwa anggota telah melunasi pinjaman/kewajibannya.',
+  title:(d,st,no)=>['SURAT KETERANGAN LUNAS','NOMOR '+no],
+  fields:[HAL('Keterangan Lunas Pinjaman'),H('Anggota'),{k:'ket_nama',l:'Nama',t:'text',def:'Nama Anggota'},{k:'ket_nip',l:'No. Anggota',t:'text',def:'0000'},{k:'ket_unit',l:'Unit kerja di PERUMDA',t:'text',def:'Bagian …'},
+    H('Rincian pinjaman'),{k:'jenis_pinjaman',l:'Jenis pinjaman',t:'text',def:'Pinjaman Uang'},{k:'no_perjanjian',l:'Nomor perjanjian',t:'text',def:'…/PPA/KORTIPA/…/…'},
+    {k:'jumlah',l:'Jumlah pinjaman (angka)',t:'text',def:'10000000'},{k:'tgl_lunas',l:'Tanggal pelunasan',t:'date',def:''},
+    {k:'isi',l:'Penutup',t:'textarea',rows:3,def:'Dengan demikian, anggota tersebut tidak lagi memiliki kewajiban atas pinjaman dimaksud, dan dokumen jaminan (bila ada) telah dikembalikan.\n\nDemikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.'},...TTD2('Bendahara')],
+  body:(d,st)=>`<p>Yang bertanda tangan di bawah ini Pengurus ${esc(st.namaPendek)}, menerangkan bahwa:</p><div style="margin-left:.6cm">${kv([['Nama',esc(d.ket_nama)],['No. Anggota',esc(d.ket_nip)],['Unit kerja',esc(d.ket_unit)]],'3.6cm')}</div><p style="margin-top:8pt">telah <b>melunasi</b> seluruh kewajiban pinjaman dengan rincian sebagai berikut:</p><div style="margin-left:.6cm">${kv([['Jenis pinjaman',esc(d.jenis_pinjaman)],['Nomor perjanjian',esc(d.no_perjanjian)],['Jumlah pinjaman',`${RP(num(d.jumlah))} (${terbilangRp(num(d.jumlah))})`],['Tanggal pelunasan',tglIndo(d.tgl_lunas)]],'3.6cm')}</div><div style="margin-top:8pt">${para(d.isi)}</div>`},
+perjanjian_pinjaman:{nama:'Perjanjian Pinjaman Anggota',kat:'Khusus',kode:'PPA',head:'title',sig:'pinjaman',
+  desc:'Perjanjian pinjaman koperasi–anggota: hitung angsuran otomatis, potong gaji, dasar hukum lengkap.',
+  title:(d,st,no)=>['SURAT PERJANJIAN PINJAMAN ANGGOTA','NOMOR '+no],
+  warn:d=>{const j=Math.round(pct(d.jasa)*12*100)/100;const w=[];if(j>24)w.push(`Jasa ${pct(d.jasa)}% per bulan = ${j}% per tahun, melebihi batas suku bunga pinjaman 24% per tahun (Permenkop UKM No. 8 Tahun 2023 Pasal 27 ayat (3)).`);return w.join(' ')},
+  fields:[{t:'note',l:'Klausul disusun berdasarkan KUHPerdata, UU Perkoperasian beserta perubahannya, PP Pengupahan, Permenkop UKM 8/2023, UU PDP, dan UU Bea Meterai. Mohon ditelaah bagian hukum/notaris sebelum dipakai, dan perbarui dasar hukum bila UU Perkoperasian baru sudah diundangkan.'},
+    HAL('Pinjaman Uang Anggota'),{k:'tempat',l:'Tempat penandatanganan',t:'text',def:'Sekretariat KORTIPA'},
+    H('Anggota peminjam (Pihak Kedua)'),{k:'p_nama',l:'Nama',t:'text',def:'Nama Anggota'},{k:'p_noang',l:'No. Anggota',t:'text',def:'0000'},{k:'p_npp',l:'NPP',t:'text',def:'…'},
+    {k:'p_unit',l:'Jabatan / unit kerja di PERUMDA',t:'text',def:'Staf Bagian …'},{k:'p_nik',l:'NIK (KTP)',t:'text',def:'…'},{k:'p_alamat',l:'Alamat',t:'text',def:'…'},
+    H('Pinjaman'),{k:'jumlah',l:'Jumlah pinjaman (angka, rupiah)',t:'text',def:'10000000'},{k:'tenor',l:'Jangka waktu (bulan)',t:'text',def:'12'},
+    {k:'jasa',l:'Jasa pinjaman (% per bulan, flat dari pokok)',t:'text',def:'1'},{k:'mulai',l:'Angsuran pertama (bulan/tahun)',t:'text',def:'Januari 2027'},
+    {k:'tujuan_pinjam',l:'Tujuan penggunaan pinjaman',t:'text',def:'keperluan pendidikan anak'},
+    {k:'dasar',l:'Dasar hukum (satu per baris)',t:'textarea',rows:7,def:DASAR_PINJAM},
+    {k:'ketentuan',l:'Pasal 3 dst. (baris "Pasal …"/huruf kapital otomatis rata tengah)',t:'textarea',rows:14,def:PASAL_PINJAM},
+    H('Persetujuan (opsional)'),{k:'pas_nama',l:'Nama suami/istri peminjam (kosongkan bila tidak perlu)',t:'text',def:''},
+    {k:'tahu_jab',l:'Mengetahui — jabatan (mis. Kepala Bagian Keuangan PERUMDA, untuk potong gaji)',t:'text',def:''},{k:'tahu_nama',l:'Mengetahui — nama',t:'text',def:''}],
+  body:(d,st)=>{const x=pinjam(d);return `<p class="j" style="margin-top:8pt">Pada hari ini ${sebutHari(d.tanggal).replace(/^pada hari ini /,'')}, bertempat di ${esc(d.tempat)}, yang bertanda tangan di bawah ini:</p>
+   <table class="m w100"><tr><td class="mk">1.</td><td style="width:3.8cm">Nama</td><td class="col">:</td><td><b>${esc(d.ttd_nama||'…')}</b></td></tr><tr><td></td><td>Jabatan</td><td class="col">:</td><td>${esc(d.ttd_jab)} ${esc(st.namaPendek)}</td></tr>
+   <tr><td></td><td colspan="3" class="j">dalam hal ini bertindak untuk dan atas nama ${esc(st.namaPendek)} berdasarkan Anggaran Dasar Koperasi, selanjutnya disebut <b>PIHAK PERTAMA</b>.</td></tr><tr><td colspan="4" style="height:5pt"></td></tr>
+   <tr><td class="mk">2.</td><td>Nama</td><td class="col">:</td><td><b>${esc(d.p_nama)}</b></td></tr><tr><td></td><td>No. Anggota / NPP</td><td class="col">:</td><td>${esc(d.p_noang)} / ${esc(d.p_npp)}</td></tr>
+   <tr><td></td><td>Jabatan / unit kerja</td><td class="col">:</td><td>${esc(d.p_unit)}</td></tr><tr><td></td><td>NIK</td><td class="col">:</td><td>${esc(d.p_nik)}</td></tr><tr><td></td><td>Alamat</td><td class="col">:</td><td>${esc(d.p_alamat)}</td></tr>
+   <tr><td></td><td colspan="3" class="j">dalam hal ini bertindak untuk dan atas nama diri sendiri sebagai anggota Koperasi, selanjutnya disebut <b>PIHAK KEDUA</b>.</td></tr></table>
+   <p class="j">PIHAK PERTAMA dan PIHAK KEDUA, yang selanjutnya disebut PARA PIHAK, dengan memperhatikan:</p>${listTbl(d.dasar,'num')}
+   <p class="j">sepakat mengadakan Perjanjian Pinjaman Anggota dengan ketentuan sebagai berikut:</p>
+   <p class="c b" style="margin:8pt 0 0">Pasal 1</p><p class="c b" style="margin:0 0 4pt">JUMLAH DAN TUJUAN PINJAMAN</p>
+   <table class="m w100"><tr><td class="mk">(1)</td><td class="j">PIHAK PERTAMA memberikan pinjaman kepada PIHAK KEDUA sebesar <b>${RP(x.P)}</b> (${terbilangRp(x.P)}), dan PIHAK KEDUA mengakui telah menerima uang tersebut dengan cukup.</td></tr>
+   <tr><td class="mk">(2)</td><td class="j">Pinjaman dipergunakan untuk ${esc(d.tujuan_pinjam)}, dan PIHAK KEDUA menjamin tidak menggunakannya untuk kegiatan yang bertentangan dengan peraturan perundang-undangan.</td></tr></table>
+   <p class="c b" style="margin:8pt 0 0">Pasal 2</p><p class="c b" style="margin:0 0 4pt">JANGKA WAKTU, JASA, DAN ANGSURAN</p>
+   <table class="m w100"><tr><td class="mk">(1)</td><td class="j">Jangka waktu pinjaman ${x.n} (${terbilang(x.n)}) bulan, dengan jasa pinjaman sebesar ${esc(String(d.jasa))}% per bulan dihitung tetap (flat) dari pokok pinjaman, sesuai ketentuan Koperasi dan batas suku bunga pinjaman yang ditetapkan peraturan perundang-undangan.</td></tr>
+   <tr><td class="mk">(2)</td><td class="j">PIHAK KEDUA wajib membayar angsuran setiap bulan sebesar <b>${RP(x.angs)}</b> (${terbilangRp(x.angs)}), terdiri atas pokok ${RP(x.pokok)} dan jasa ${RP(x.jasa)}, mulai bulan ${esc(d.mulai)} sampai lunas.</td></tr>
+   <tr><td class="mk">(3)</td><td class="j">Dengan menandatangani perjanjian ini, PIHAK KEDUA memberikan persetujuan tertulis dan kuasa yang tidak dapat ditarik kembali selama pinjaman belum lunas, agar angsuran dipotong langsung dari gaji setiap bulan melalui Bagian Keuangan PERUMDA Tirta Patriot untuk disetorkan kepada PIHAK PERTAMA.</td></tr>
+   <tr><td class="mk">(4)</td><td class="j">PIHAK KEDUA menyatakan bahwa angsuran sebagaimana dimaksud pada ayat (2) bersama seluruh potongan gaji lainnya tidak melebihi 50% (lima puluh persen) dari upah yang diterima setiap bulan.</td></tr></table>
+   ${batang(d.ketentuan)}`}},
+surat_kuasa:{nama:'Surat Kuasa',kat:'Khusus',kode:'SKU',head:'title',sig:'kuasa',
+  desc:'Pelimpahan wewenang pengurus kepada pihak lain (bank, notaris, dinas).',
+  title:(d,st,no)=>['SURAT KUASA','NOMOR '+no],
+  fields:[HAL('Kuasa Pengurusan …'),{k:'pem_alamat',l:'Alamat pemberi kuasa',t:'text',def:'Sekretariat KORTIPA'},H('Penerima kuasa'),
+    {k:'pen_nama',l:'Nama',t:'text',def:'Nama Penerima'},{k:'pen_nip',l:'No. Anggota / NIK',t:'text',def:'…'},{k:'pen_jabatan',l:'Jabatan',t:'text',def:'Sekretaris'},{k:'pen_alamat',l:'Alamat',t:'text',def:'…'},
+    {k:'isi',l:'Untuk / isi kuasa',t:'textarea',rows:4,def:'untuk dan atas nama Pengurus Koperasi melakukan …\n\nDemikian surat kuasa ini dibuat untuk dipergunakan sebagaimana mestinya.'}],
+  body:(d,st)=>`<p>Yang bertanda tangan di bawah ini:</p><div style="margin-left:.6cm">${kv([['Nama',esc(d.ttd_nama||'…')],['Jabatan',esc(d.ttd_jab)+' '+esc(st.namaPendek)],['Alamat',esc(d.pem_alamat)]],'3.2cm')}</div><p style="margin-top:8pt">memberi kuasa kepada:</p><div style="margin-left:.6cm">${kv([['Nama',esc(d.pen_nama)],['No. Anggota / NIK',esc(d.pen_nip)],['Jabatan',esc(d.pen_jabatan)],['Alamat',esc(d.pen_alamat)]],'3.2cm')}</div><div style="margin-top:8pt">${para(d.isi)}</div>`},
+berita_acara:{nama:'Berita Acara',kat:'Khusus',kode:'BA',head:'title',sig:'ba',
+  desc:'Catatan resmi kejadian: serah terima pengurus, pemeriksaan kas, penghitungan suara RAT, dsb.',
+  title:(d,st,no)=>['BERITA ACARA',esc((d.hal||'').toUpperCase()),'NOMOR '+no],
+  fields:[HAL('Serah Terima Jabatan Pengurus'),{k:'tempat',l:'Tempat kejadian',t:'text',def:'Sekretariat KORTIPA'},
+    {k:'isi',l:'Isi berita acara',t:'textarea',rows:7,def:'kami yang bertanda tangan di bawah ini telah melaksanakan serah terima jabatan beserta dokumen dan inventaris koperasi dengan rincian sebagai berikut:\n1. …\n2. …'},
+    {k:'penutup',l:'Penutup',t:'textarea',rows:2,def:'Demikian berita acara ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.'},
+    H('Tanda tangan pihak lain (opsional)'),{k:'l1',l:'Sebutan penanda tangan utama (kanan)',t:'text',def:'YANG MENYERAHKAN'},{k:'l2',l:'Sebutan pihak kiri',t:'text',def:'YANG MENERIMA'},
+    {k:'t2_jab',l:'Jabatan pihak kiri',t:'text',def:''},{k:'t2_nama',l:'Nama pihak kiri (kosongkan bila satu penanda tangan)',t:'text',def:''},{k:'t2_nip',l:'No. Anggota pihak kiri',t:'text',def:''},TEMB],
+  body:(d,st)=>`<p class="j" style="margin-top:6pt">Pada hari ini ${sebutHari(d.tanggal).replace(/^pada hari ini /,'')}, bertempat di ${esc(d.tempat)}, ${esc(lines(d.isi)[0]||'')}</p>${para(lines(d.isi).slice(1).join('\n'))}${para(d.penutup)}`},
+surat_pengantar:{nama:'Surat Pengantar',kat:'Khusus',kode:'SP',head:'title',sig:'pengantar',
+  desc:'Pengantar pengiriman dokumen (daftar potong gaji, laporan RAT, dsb.) dengan tanda terima.',
+  title:(d,st,no)=>['SURAT PENGANTAR','NOMOR '+no],
+  fields:[HAL('Pengiriman Dokumen'),YTH('Kepala Bagian Keuangan\nPERUMDA Tirta Patriot'),{...DI,def:''},{k:'item',l:'Rincian (satu per baris: Naskah/Barang | Banyaknya | Keterangan)',t:'textarea',rows:4,def:'Daftar Potongan Simpanan dan Angsuran Anggota Bulan … | 1 (satu) berkas | Untuk diproses\nRekapitulasi Pinjaman Anggota | 1 (satu) berkas | Untuk diketahui'},
+    {k:'penerima',l:'Kolom penerima (opsional): Jabatan',t:'text',def:''}],
+  body:d=>`${ythBlock(d)}<table class="tbl"><tr><th style="width:1cm">No.</th><th>Naskah / Barang yang Dikirimkan</th><th style="width:3.2cm">Banyaknya</th><th style="width:4cm">Keterangan</th></tr>${lines(d.item).map((x,i)=>{const c=x.split('|').map(s=>esc((s||'').trim()));return `<tr><td class="c">${i+1}.</td><td>${c[0]||''}</td><td>${c[1]||''}</td><td>${c[2]||''}</td></tr>`}).join('')||'<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>'}</table>`},
+pengumuman:{nama:'Pengumuman',kat:'Khusus',kode:'PENG',head:'title',sig:'date',
+  desc:'Pemberitahuan kepada anggota: pembagian SHU, jadwal RAT, layanan unit usaha.',
+  title:(d,st,no)=>['PENGUMUMAN','NOMOR '+no,'TENTANG',esc((d.hal||'').toUpperCase())],
+  fields:[HAL('Pembagian Sisa Hasil Usaha (SHU) Tahun Buku …'),{k:'isi',l:'Isi pengumuman',t:'textarea',rows:9,def:'Berdasarkan keputusan Rapat Anggota Tahunan Tahun Buku …, diberitahukan kepada seluruh anggota bahwa Sisa Hasil Usaha (SHU) akan dibagikan pada:\nhari/tanggal : …\nwaktu : …\ntempat : …\n\nAnggota diharap membawa kartu anggota. Pengambilan dapat diwakilkan dengan surat kuasa.\n\nDemikian pengumuman ini disampaikan untuk menjadi perhatian.'},...TTD2()],
+  body:d=>para(d.isi)},
+laporan:{nama:'Laporan',kat:'Khusus',kode:'LAP',head:'title',sig:'date',
+  desc:'Laporan kegiatan atau laporan pertanggungjawaban pengurus/pengawas (sistematika A–E).',
+  title:(d,st,no)=>['LAPORAN','TENTANG',esc((d.hal||'').toUpperCase())],noNomorTitle:true,
+  fields:[HAL('Pertanggungjawaban Pengurus Tahun Buku …'),{k:'pendahuluan',l:'A. Pendahuluan (umum, maksud & tujuan, ruang lingkup, dasar)',t:'textarea',rows:4,def:'1. Umum: …\n2. Maksud dan tujuan: …\n3. Ruang lingkup: kelembagaan, keanggotaan, usaha, dan keuangan.\n4. Dasar: Anggaran Dasar dan Anggaran Rumah Tangga Koperasi.'},
+    {k:'kegiatan',l:'B. Kegiatan yang Dilaksanakan',t:'textarea',rows:3,def:'1. Kelembagaan: …\n2. Keanggotaan: jumlah anggota per 31 Desember … sebanyak … orang.\n3. Usaha simpan pinjam dan unit usaha: …'},{k:'hasil',l:'C. Hasil yang Dicapai',t:'textarea',rows:3,def:'Total aset Rp…; simpanan anggota Rp…; pinjaman beredar Rp…; SHU Rp….'},
+    {k:'simpulan',l:'D. Simpulan dan Saran',t:'textarea',rows:3,def:'…'},{k:'penutup',l:'E. Penutup',t:'textarea',rows:2,def:'Demikian laporan ini disampaikan untuk mendapatkan pengesahan Rapat Anggota.'},...TTD2(),TEMB],
+  body:d=>sections(d,[['pendahuluan','Pendahuluan'],['kegiatan','Kegiatan yang Dilaksanakan'],['hasil','Hasil yang Dicapai'],['simpulan','Simpulan dan Saran'],['penutup','Penutup']],'alpha')},
+notulen:{nama:'Notula Rapat',kat:'Khusus',kode:'NOT',head:'title',sig:'notulen',
+  desc:'Catatan rapat pengurus, rapat gabungan pengurus–pengawas, atau Rapat Anggota.',
+  title:()=>['NOTULA RAPAT'],noNomorTitle:true,
+  fields:[HAL('Rapat Pengurus dan Pengawas'),{k:'waktu',l:'Waktu',t:'text',def:'13.00 – 15.00 WIB'},{k:'tempat',l:'Tempat',t:'text',def:'Sekretariat KORTIPA'},
+    {k:'pimpinan',l:'Pimpinan rapat',t:'text',def:'Ketua'},{k:'notulis',l:'Notulis (nama)',t:'text',def:'Nama Notulis'},{k:'notulis_nip',l:'No. Anggota notulis',t:'text',def:''},
+    {k:'peserta',l:'Peserta (satu per baris)',t:'textarea',rows:3,def:'Ketua\nSekretaris\nBendahara\nPengawas'},
+    {k:'acara',l:'Acara / agenda',t:'textarea',rows:2,def:'1. Evaluasi pinjaman anggota\n2. Persiapan RAT'},{k:'pembahasan',l:'Pembahasan',t:'textarea',rows:5,def:'1. …\n2. …'},
+    {k:'kesimpulan',l:'Kesimpulan / keputusan rapat',t:'textarea',rows:3,def:'1. …\n2. …'}],
+  body:d=>`${kv([['Rapat',esc(d.hal)],['Hari, tanggal',`${hariIndo(d.tanggal)}, ${tglIndo(d.tanggal)}`],['Waktu',esc(d.waktu)],['Tempat',esc(d.tempat)],['Pimpinan rapat',esc(d.pimpinan)],['Notulis',esc(d.notulis)],['Peserta',listTbl(d.peserta,'num')],['Acara',para(d.acara)]],'3.6cm')}<p class="b" style="margin-top:10pt">Pembahasan:</p>${para(d.pembahasan)}<p class="b">Kesimpulan / Keputusan:</p>${para(d.kesimpulan)}`},
+perjanjian:{nama:'Perjanjian Kerja Sama',kat:'Khusus',kode:'PKS',head:'title',sig:'pks',kop:false,
+  desc:'Kerja sama koperasi dengan mitra usaha, pemasok, bank, atau PERUMDA, dengan klausul & dasar hukum lengkap.',
+  title:(d,st,no)=>['PERJANJIAN KERJA SAMA','ANTARA',esc(st.sebutan),'DENGAN',esc((d.mitra||'').toUpperCase()),'TENTANG',esc((d.hal||'').toUpperCase()),`<span style="font-weight:normal">NOMOR: ${no}</span>`,`<span style="font-weight:normal">NOMOR: ${esc(d.no_mitra||'…')}</span>`],
+  fields:[{t:'note',l:'Klausul disusun berdasarkan KUHPerdata, UU Perkoperasian beserta perubahannya, PP 7/2021, UU PDP, dan UU Bea Meterai. Mohon ditelaah bagian hukum/notaris sebelum dipakai, dan perbarui dasar hukum bila UU Perkoperasian baru sudah diundangkan.'},
+    HAL('Kerja Sama Penyediaan Barang Unit Usaha'),{k:'tempat',l:'Tempat penandatanganan',t:'text',def:'Sekretariat KORTIPA'},
+    H('Pihak Kedua (mitra)'),{k:'mitra',l:'Nama mitra',t:'text',def:'PT …'},{k:'no_mitra',l:'Nomor naskah dari mitra',t:'text',def:''},
+    {k:'p2_nama',l:'Nama wakil mitra',t:'text',def:'Nama Wakil Mitra'},{k:'p2_jab',l:'Jabatan wakil mitra',t:'text',def:'Direktur'},{k:'p2_dasar',l:'Dasar kewenangan wakil mitra',t:'text',def:'Akta Pendirian/Perubahan Nomor … tanggal … yang dibuat di hadapan Notaris …'},{k:'p2_alamat',l:'Alamat mitra',t:'text',def:'…'},
+    H('Isi kerja sama'),{k:'objek',l:'Objek kerja sama (dipakai di Pasal 2)',t:'textarea',rows:2,def:'penyediaan barang kebutuhan pokok untuk Unit Usaha/Toko Koperasi yang diperuntukkan bagi anggota'},
+    {k:'nilai',l:'Nilai & cara pembayaran (dipakai di Pasal 5)',t:'textarea',rows:2,def:'Harga barang mengacu pada daftar harga yang disepakati PARA PIHAK. Pembayaran dilakukan paling lambat 30 (tiga puluh) hari kalender setelah faktur diterima, melalui transfer ke rekening PIHAK KEDUA.'},
+    {k:'durasi',l:'Jangka waktu (dipakai di Pasal 6)',t:'text',def:'1 (satu) tahun'},
+    {k:'dasar',l:'Dasar hukum (satu per baris)',t:'textarea',rows:7,def:DASAR_PKS},
+    {k:'pasal',l:'Pasal 3 dst. — hak, kewajiban & klausul umum (baris "Pasal …"/huruf kapital otomatis rata tengah)',t:'textarea',rows:16,def:PASAL_PKS},...TTD2()],
+  body:(d,st)=>`<p class="j" style="margin-top:8pt">Pada hari ini ${sebutHari(d.tanggal).replace(/^pada hari ini /,'')}, bertempat di ${esc(d.tempat)}, yang bertanda tangan di bawah ini:</p><table class="m w100"><tr><td class="mk">1.</td><td style="width:4cm"><b>${esc(d.ttd_nama||'…')}</b>${d.t2_jab&&d.t2_nama?`<br><b>${esc(d.t2_nama)}</b>`:''}</td><td class="col">:</td><td class="j">masing-masing selaku ${esc(d.ttd_jab)}${d.t2_jab?' dan '+esc(d.t2_jab):''} ${esc(st.namaPendek)}, dalam hal ini bertindak untuk dan atas nama Pengurus ${esc(st.namaPendek)} berdasarkan Anggaran Dasar Koperasi, selanjutnya disebut <b>PIHAK PERTAMA</b>;</td></tr><tr><td class="mk">2.</td><td><b>${esc(d.p2_nama)}</b></td><td class="col">:</td><td class="j">${esc(d.p2_jab)} ${esc(d.mitra)}, berkedudukan di ${esc(d.p2_alamat)}, berdasarkan ${esc(d.p2_dasar)}, dalam hal ini bertindak untuk dan atas nama ${esc(d.mitra)}, selanjutnya disebut <b>PIHAK KEDUA</b>.</td></tr></table>
+  <p class="j">PIHAK PERTAMA dan PIHAK KEDUA, yang selanjutnya secara bersama-sama disebut PARA PIHAK, dengan memperhatikan:</p>${listTbl(d.dasar,'num')}
+  <p class="j">sepakat mengadakan Perjanjian Kerja Sama dengan ketentuan sebagai berikut:</p>
+  <p class="c b" style="margin:8pt 0 0">Pasal 1</p><p class="c b" style="margin:0 0 4pt">MAKSUD DAN TUJUAN</p>
+  <table class="m w100"><tr><td class="mk">(1)</td><td class="j">Maksud Perjanjian ini adalah sebagai pedoman PARA PIHAK dalam melaksanakan kerja sama tentang ${esc(d.hal)}.</td></tr><tr><td class="mk">(2)</td><td class="j">Tujuan Perjanjian ini adalah meningkatkan pelayanan dan kesejahteraan anggota Koperasi, serta memberikan manfaat yang saling menguntungkan bagi PARA PIHAK berdasarkan asas kekeluargaan, kesetaraan, dan itikad baik.</td></tr></table>
+  <p class="c b" style="margin:8pt 0 0">Pasal 2</p><p class="c b" style="margin:0 0 4pt">RUANG LINGKUP</p><p class="j">Ruang lingkup Perjanjian ini meliputi ${esc(d.objek)}.</p>
+  ${batang(d.pasal.replace(/\{nilai\}/g,d.nilai||'…').replace(/\{durasi\}/g,d.durasi||'…'))}`},
+};
+const KAT={Arahan:'Naskah Pengurus (Arahan)',Korespondensi:'Korespondensi',Khusus:'Keanggotaan, Simpan Pinjam & Naskah Khusus'};
+
+/* ================= Penomoran ================= */
+const kodeJenis=j=>(S.settings.kj[j]||T[j].kode);
+const fmtJenis=j=>(S.settings.fmt[j]||T[j].fmt||DEF_FMT);
+function buildNomor(j,d,urut){
+  const p=parts(d.tanggal)||[new Date().getFullYear(),new Date().getMonth()+1,1];
+  const u=urut?String(urut).padStart(3,'0'):'\u2003\u2003';
+  return fmtJenis(j).replace(/\{(\w+)\}/g,(m,k)=>({kode:d.kode||'',urut:u,unit:d.unit||'',instansi:S.settings.singkatan,jenis:kodeJenis(j),bulan:ROMAWI[p[1]-1],tahun:p[0]}[k]??m));
+}
+function nextUrut(j,tahun){const key=j+'|'+tahun;const mx=Math.max(S.counters[key]||0,...S.naskah.filter(r=>r.jenis===j&&r.tahun===tahun&&r.urut).map(r=>r.urut),0);return mx+1}
+function nomorOf(j,d,urut){return d.nomorManual?(d.nomor||''):buildNomor(j,d,urut)}
+
+/* ================= Render naskah ================= */
+function renderDoc(j,d,urut){
+  const t=T[j],st=S.settings,no=esc(nomorOf(j,d,urut));let h='';
+  if(d.kop)h+=kopHTML(st);
+  if(t.pre)h+=t.pre(d,st);
+  if(t.head==='surat'){
+    h+=`<table class="m w100" style="margin-top:6pt"><tr><td style="vertical-align:top">${kv([['Nomor',no],['Sifat',esc(d.sifat)],['Lampiran',esc(d.lampiran)],['Hal',esc(d.hal)]],'2.2cm')}</td><td style="text-align:right;vertical-align:top;white-space:nowrap;width:35%">${esc(st.kota)}, ${tglIndo(d.tanggal)}</td></tr></table>`;
+    h+=ythBlock(d);
+  }else if(t.head==='nota'){
+    const map={yth:['Yth.',esc(d.yth)],dari:['Dari',esc(d.dari)],tembusan:['Tembusan',lines(d.tembusan).map(esc).join('<br>')],tanggal:['Tanggal',tglIndo(d.tanggal)],nomor:['Nomor',no],sifat:['Sifat',esc(d.sifat)],lampiran:['Lampiran',esc(d.lampiran)],hal:['Hal',esc(d.hal)]};
+    h+=titleHTML([t.noteTitle])+kv(t.rows.filter(r=>r!=='tembusan'||lines(d.tembusan).length).map(r=>map[r]),'2.6cm')+'<div class="hr"></div>';
+  }else{
+    h+=titleHTML(t.title(d,st,no));
+  }
+  h+=`<div class="body">${t.body(d,st)}</div>`;
+  // tanda tangan
+  const sig=t.sig;
+  if(sig==='plain')h+=ttdPengurus(d,st,'');
+  else if(sig==='date')h+=ttdPengurus(d,st,'date');
+  else if(sig==='ditetapkan')h+=ttdPengurus(d,st,'ditetapkan',t.sigKata);
+  else if(sig==='pinjaman'){const two=(a,b)=>ttdDua(a,b).replace('class="ttd2"','class="ttd2 bot"');
+    h+=two(`<div class="b">PIHAK KEDUA,</div><div>Anggota Peminjam,</div><div class="sp" style="height:50pt"></div><div style="font-size:9pt;color:#555">Meterai Rp10.000</div><div class="b">${esc(d.p_nama)}</div><div>No. Anggota ${esc(d.p_noang)}</div>`,`<div class="b">PIHAK PERTAMA,</div><div>${esc(st.namaPendek)}</div>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}`);
+    if(d.pas_nama||d.tahu_jab)h+=two(d.pas_nama?`<div>Menyetujui,</div><div>Suami/Istri Peminjam,</div><div class="sp"></div><div class="b">${esc(d.pas_nama)}</div>`:'',d.tahu_jab?`<div>Mengetahui,</div><div>${esc(d.tahu_jab.toUpperCase())},</div><div class="sp"></div><div class="b">${esc(d.tahu_nama||'(………………………)')}</div>`:'')}
+  else if(sig==='kuasa')h+=`<div style="text-align:right;margin-top:14pt">${esc(st.kota)}, ${tglIndo(d.tanggal)}</div>`+ttdDua(`<div class="b">Penerima Kuasa,</div><div class="sp"></div><div class="b">${esc(d.pen_nama)}</div>`,`<div class="b">Pemberi Kuasa,</div>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}`);
+  else if(sig==='ba'){if(d.t2_nama)h+=ttdDua(`<div class="b">${esc(d.l2)},</div>${sigInner('',d.t2_jab,d.t2_nama,d.t2_nip,st)}`,`<div class="b">${esc(d.l1)},</div>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}`);else h+=ttdBlock(d,st,{mode:'date'})}
+  else if(sig==='pengantar')h+=ttdDua(`<div>Diterima tanggal ……………</div><div>Penerima,</div>${d.penerima?`<div>${esc(d.penerima.toUpperCase())},</div>`:''}<div class="sp"></div><div>(………………………………)</div>`,`<div>${esc(st.kota)}, ${tglIndo(d.tanggal)}</div><div>Pengirim,</div>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}`);
+  else if(sig==='notulen')h+=ttdDua(`<div>Notulis,</div><div class="sp"></div><div class="b">${esc(d.notulis)}</div>${d.notulis_nip?`<div>${esc(st.labelNip)}. ${esc(d.notulis_nip)}</div>`:''}`,`<div>${esc(st.kota)}, ${tglIndo(d.tanggal)}</div><div>Pimpinan Rapat,</div>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}`);
+  else if(sig==='pks'){const mitra=`<div class="sp" style="height:50pt"></div><div style="font-size:9pt;color:#555">Meterai Rp10.000</div><div class="b">${esc(d.p2_nama)}</div>`;
+    if((d.t2_jab||'').trim())h+=`<table class="ttd3"><tr><td style="vertical-align:top"><div class="b">PIHAK KEDUA,</div><div>${esc(d.mitra)}</div></td><td colspan="2" style="vertical-align:top"><div class="b">PIHAK PERTAMA,</div><div>Pengurus ${esc(st.namaPendek)}</div></td></tr><tr><td><div>${esc((d.p2_jab||'').toUpperCase())},</div>${mitra}</td><td>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}</td><td>${sigInner('',d.t2_jab,d.t2_nama,d.t2_nip,st)}</td></tr></table>`;
+    else h+=ttdDua(`<div class="b">PIHAK KEDUA,</div><div>${esc(d.mitra)}</div><div>${esc((d.p2_jab||'').toUpperCase())},</div>${mitra}`,`<div class="b">PIHAK PERTAMA,</div><div>Pengurus ${esc(st.namaPendek)}</div>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}`).replace('class="ttd2"','class="ttd2 bot"')}
+  if(t.head!=='nota')h+=tembusanHTML(d.tembusan);
+  return `<div class="page">${h}</div>`;
+}
+
+const DOC_CSS=`.page{font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.35;color:#000;background:#fff;width:21cm;min-height:29.7cm;padding:1.6cm 2cm 2cm 2.5cm}
+.page p{margin:0 0 7pt}
+.page .j{text-align:justify}.page .c{text-align:center}.page .b{font-weight:bold}
+.page table{border-collapse:collapse}.page .w100{width:100%}
+.page table.m td{vertical-align:top;padding:0 3pt 1pt 0}
+.page td.col{width:.35cm;text-align:center}.page td.mk{width:.75cm}
+.page table.kop{width:100%;border-collapse:collapse}.page .kop td{vertical-align:middle}
+.page .kop .kl{width:2.6cm;text-align:center}.page .kop .kt{text-align:center}
+.page .kop .n1{font-size:12pt;font-weight:bold;letter-spacing:.2pt}.page .kop .n2{font-size:13pt;font-weight:bold}.page .kop .n3{font-size:9.5pt}
+.page .kopline{border-top:3pt double #000;margin:5pt 0 10pt}
+.page .title{text-align:center;font-weight:bold;margin:12pt 0 12pt}
+.page .title .t1{font-size:13pt}
+.page .hr{border-top:1.5pt solid #000;margin:6pt 0 12pt}
+.page .ttd{margin:18pt 0 0 55%;page-break-inside:avoid}
+.page .sp{height:62pt}
+.page table.ttd2{width:100%;margin-top:18pt;page-break-inside:avoid}.page table.ttd2 td{width:50%;vertical-align:top;padding:0 6pt 0 0}
+.page table.ttd2 td:last-child{padding-left:10%}
+.page table.ttd2.bot td{vertical-align:bottom}.page table.ttd3{width:100%;margin-top:18pt;page-break-inside:avoid}.page table.ttd3 td{vertical-align:bottom;width:33%;padding:0 6pt 0 0}
+.page .tbl{width:100%;border-collapse:collapse;margin:4pt 0 8pt}.page .tbl th,.page .tbl td{border:1px solid #000;padding:3pt 5pt;vertical-align:top}
+.page .temb{margin-top:20pt;font-size:11pt}
+.page .dbox{border:1px solid #000;width:100%;border-collapse:collapse}.page .dbox td{border:1px solid #000;padding:5pt 7pt;vertical-align:top}`;
+
+/* ================= Lembar disposisi ================= */
+function renderDisposisi(m){
+  const st=S.settings;const L=(m.tujuanDispo||[]);const I=(m.instruksi||[]);
+  const box=v=>v?'☒':'☐';
+  const targets=[...st.pejabat.map(p=>p.jab),...st.unit.map(u=>u.n)];
+  return `<div class="page">${kopHTML(st)}${titleHTML(['LEMBAR DISPOSISI'])}
+  <table class="dbox"><tr><td style="width:50%">Surat dari: <b>${esc(m.asal)}</b><br>Nomor surat: ${esc(m.nomor)}<br>Tanggal surat: ${tglIndo(m.tglSurat)}</td><td>Diterima tanggal: ${tglIndo(m.tglTerima)}<br>Nomor agenda: <b>${esc(m.agenda)}</b><br>Sifat: ${['Biasa','Segera','Sangat Segera','Rahasia'].map(s=>box(m.sifat===s)+' '+s).join('&nbsp; ')}</td></tr>
+  <tr><td colspan="2">Hal: <b>${esc(m.hal)}</b>${m.ringkasan?`<br><span style="font-size:10.5pt">${esc(m.ringkasan)}</span>`:''}</td></tr>
+  <tr><td>Diteruskan kepada:<br>${targets.map(x=>box(L.includes(x))+' '+esc(x)).join('<br>')}</td><td>Dengan hormat harap:<br>${DISPO_INSTR.map(x=>box(I.includes(x))+' '+esc(x)).join('<br>')}</td></tr>
+  <tr><td colspan="2" style="height:3.2cm">Catatan:<br>${esc(m.catatan||'').replace(/\n/g,'<br>')}</td></tr>
+  <tr><td>Tanggal penyelesaian: ${m.batas?tglIndo(m.batas):'……………'}</td><td>Paraf/tanda tangan:<div style="height:40pt"></div></td></tr></table></div>`}
+
+/* ================= Hak akses (cermin aturan server) ================= */
+const can=p=>PERMS.includes(p);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const STATUS_NK=['Draf','Diajukan','Disetujui','Final','Terkirim','Dibatalkan'];
+function nkEdit(r){if(!r)return can('naskah.buat');const s=r.status;if(s==='Dibatalkan')return false;if(s!=='Draf')return can('naskah.nomor');
+  return can('naskah.ubah_semua')||can('naskah.nomor')||(can('naskah.ubah_unit')&&r.unit===ME.unit)||(can('naskah.buat')&&r.createdBy===ME.username)}
+const nkApprove=r=>can('naskah.setujui_semua')||(can('naskah.setujui_unit')&&r.unit===ME.unit);
+const nkDelete=r=>(r.urut||r.status!=='Draf')?can('naskah.hapus'):nkEdit(r);
+const unitAllowed=k=>can('naskah.ubah_semua')||can('naskah.nomor')||k===ME.unit;
+const roleName=r=>(ROLESDEF.roles[r]||{}).nama||r;
+const unitNama=k=>(S.settings.unit.find(u=>u.k===k)||{}).n||k||'-';
+const fmtWaktu=ts=>{const d=new Date(ts>1e12?ts:ts*1000);return `${d.getDate()} ${BULAN[d.getMonth()].slice(0,3)} ${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')}`};
+function upsert(list,rec){const i=list.findIndex(x=>x.id===rec.id);if(i>=0)list[i]=rec;else list.push(rec)}
+
+/* ================= Password: tampilkan & aturan ================= */
+const EYE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/></svg>';
+function pwField(id,label,ac='current-password',extra=''){return `<div class="fld"><label for="${id}">${label}</label><div class="pw"><input type="password" id="${id}" autocomplete="${ac}" ${extra}><button type="button" class="eye" aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password" onclick="togglePw('${id}',this)">${EYE}</button></div></div>`}
+function togglePw(id,btn){const el=$('#'+id),show=el.type==='password';el.type=show?'text':'password';btn.innerHTML=show?EYE_OFF:EYE;btn.setAttribute('aria-pressed',show);const t=show?'Sembunyikan password':'Tampilkan password';btn.setAttribute('aria-label',t);btn.title=t}
+function pwProblem(p){if(!p||p.length<6)return 'Password minimal 6 karakter.';if(!/[A-Za-z]/.test(p)||!/[0-9]/.test(p))return 'Password harus kombinasi huruf dan angka.';return null}
+const pwRulesHTML=id=>`<ul class="rules" id="${id}"><li data-r="len">Minimal 6 karakter</li><li data-r="huruf">Mengandung huruf</li><li data-r="angka">Mengandung angka</li></ul>`;
+function bindPwRules(inputId,rulesId){const el=$('#'+inputId);const f=()=>{const v=el.value;const ok={len:v.length>=6,huruf:/[A-Za-z]/.test(v),angka:/[0-9]/.test(v)};$$('#'+rulesId+' li').forEach(li=>li.classList.toggle('ok',ok[li.dataset.r]))};el.addEventListener('input',f);f()}
+function randomPw(){const a='abcdefghjkmnpqrstuvwxyz',n='23456789',all=a+a.toUpperCase()+n;const r=k=>k[crypto.getRandomValues(new Uint32Array(1))[0]%k.length];let s=r(a)+r(n);for(let i=0;i<8;i++)s+=r(all);return s.split('').sort(()=>crypto.getRandomValues(new Uint8Array(1))[0]-128).join('')}
+
+/* ================= Login, lupa password, ganti password ================= */
+function onSubmit(sel,fn){$(sel).addEventListener('submit',e=>{e.preventDefault();fn()})}
+function authShell(inner){$('.app').style.display='none';closeModal();const a=$('#auth');a.style.display='flex';a.innerHTML=`<div class="authbox"><div class="authhead"><b>e-Naskah KORTIPA</b><span>Arsip &amp; Template Naskah<br>Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA)</span></div>${inner}</div>`}
+function showLogin(msg){
+  authShell(`<form id="lf" onsubmit="return false"><h2>Masuk</h2>${msg?`<div class="note">${esc(msg)}</div>`:''}
+   <div class="fld"><label for="lu">Nama pengguna</label><input type="text" id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+   ${pwField('lp','Password')}
+   <div class="err" id="lerr" role="alert"></div>
+   <button class="btn pri" style="width:100%;padding:10px" id="lbtn" type="submit">Masuk</button>
+   <div style="text-align:center;margin-top:12px"><a href="#" onclick="showLupa();return false">Lupa password?</a></div></form>`);
+  $('#lu').focus();
+  onSubmit('#lf',async()=>{const u=$('#lu').value.trim(),p=$('#lp').value;if(!u||!p){$('#lerr').textContent='Isi nama pengguna dan password.';return false}
+    $('#lbtn').disabled=true;$('#lerr').textContent='';
+    try{await api('POST','login',{username:u,password:p});await loadAll()}catch(e){$('#lerr').textContent=e.message;$('#lp').select()}finally{const b=$('#lbtn');if(b)b.disabled=false}return false})}
+function showLupa(){
+  authShell(`<form id="ff" onsubmit="return false"><h2>Lupa password</h2><p class="sub" style="margin-bottom:12px">Permintaan Anda akan diteruskan ke <b>Super Admin</b>. Super Admin akan memberikan password sementara, dan Anda wajib menggantinya saat masuk berikutnya.</p>
+   <div class="fld"><label for="fu">Nama pengguna</label><input type="text" id="fu" autocomplete="username" autocapitalize="none"></div>
+   <div class="fld"><label for="fc">Keterangan (opsional, mis. nomor HP/ekstensi yang bisa dihubungi)</label><textarea id="fc" rows="2"></textarea></div>
+   <div class="err" id="ferr" role="alert"></div><div id="fok"></div>
+   <button class="btn pri" style="width:100%;padding:10px" id="fbtn" type="submit">Kirim permintaan reset</button>
+   <div style="text-align:center;margin-top:12px"><a href="#" onclick="showLogin();return false">← Kembali ke halaman masuk</a></div>
+   <p class="hint">Super Admin yang lupa password: buka terminal VS Code di folder aplikasi, lalu jalankan<br><code>python app.py --reset-password superadmin</code></p></form>`);
+  $('#fu').focus();
+  onSubmit('#ff',async()=>{const u=$('#fu').value.trim();if(!u){$('#ferr').textContent='Isi nama pengguna Anda.';return false}
+    $('#fbtn').disabled=true;try{const r=await api('POST','lupa-password',{username:u,catatan:$('#fc').value});$('#ferr').textContent='';$('#fok').innerHTML=`<div class="okmsg">${esc(r.pesan)}</div>`}catch(e){$('#ferr').textContent=e.message;$('#fbtn').disabled=false}return false})}
+function gantiPwForm(forced){return `<form id="gf" onsubmit="return false"><h2>${forced?'Ganti password terlebih dahulu':'Ganti password'}</h2>
+   ${forced?`<div class="note">Password Anda baru saja diatur ulang oleh Super Admin. Demi keamanan, buat password baru sebelum melanjutkan.</div>`:''}
+   ${pwField('g0','Password lama / sementara')}${pwField('g1','Password baru','new-password')}${pwRulesHTML('grules')}${pwField('g2','Ulangi password baru','new-password')}
+   <div class="err" id="gerr" role="alert"></div>
+   <div class="row" style="justify-content:flex-end">${forced?'<button type="button" class="btn" onclick="logout()">Keluar</button>':'<button type="button" class="btn" onclick="closeModal()">Batal</button>'}<button class="btn pri" type="submit" id="gbtn">Simpan password</button></div></form>`}
+function bindGantiPw(forced){bindPwRules('g1','grules');$('#g0').focus();
+  onSubmit('#gf',async()=>{const a=$('#g0').value,b=$('#g1').value,c=$('#g2').value;const p=pwProblem(b);
+    if(p){$('#gerr').textContent=p;return false}if(b!==c){$('#gerr').textContent='Ulangan password baru tidak sama.';return false}
+    $('#gbtn').disabled=true;try{await api('POST','password',{lama:a,baru:b});toast('Password berhasil diganti');if(forced)await loadAll();else{closeModal();ME.pw_default=false;render()}}catch(e){$('#gerr').textContent=e.message;$('#gbtn').disabled=false}return false})}
+function showForceChange(){authShell(gantiPwForm(true));bindGantiPw(true)}
+function openGantiPw(){openModal(gantiPwForm(false));bindGantiPw(false)}
+async function logout(){try{await api('POST','logout')}catch(e){}ME=null;S=null;showLogin('Anda telah keluar.')}
+
+/* ================= Navigasi ================= */
+let view='dasbor',cur=null;
+const MENU=[['dasbor','▦','Dasbor',()=>true],['template','✎','Buat Naskah',()=>can('naskah.buat')],['arsip','🗄','Arsip Naskah Keluar',()=>can('naskah.lihat_semua')||can('naskah.lihat_unit')||can('naskah.buat')],
+  ['masuk','📥','Agenda Surat Masuk',()=>can('masuk.lihat_semua')||can('masuk.lihat_dispo')],['pengguna','👥','Pengguna',()=>can('pengguna.kelola')],
+  ['anggota','🪪','Data Anggota',()=>can('anggota.kelola')||can('pengaturan.kelola')],['matriks','▤','Matriks Hak Akses',()=>true],['log','🕘','Log Aktivitas',()=>can('log.lihat')],['pengaturan','⚙','Pengaturan',()=>can('pengaturan.kelola')||can('data.cadangan')]];
+function renderSidebar(){
+  $('#nav').innerHTML=MENU.filter(m=>m[3]()).map(([v,i,l])=>`<button data-v="${v}"><span aria-hidden="true">${i}</span> ${l}${v==='pengguna'&&S.resetPending?` <span class="badge" title="Permintaan reset password">${S.resetPending}</span>`:''}</button>`).join('');
+  $$('#nav button').forEach(b=>b.onclick=()=>{if(view==='editor'&&cur&&cur.dirty&&!confirm('Perubahan naskah belum disimpan. Tinggalkan halaman?'))return;go(b.dataset.v)});
+  $('#who').innerHTML=`<div class="wn">${esc(ME.nama)}</div><div class="wr">${esc(roleName(ME.role))}${ME.unit?' · '+esc(ME.unit):''}</div><div class="row" style="gap:6px;margin-top:8px"><button class="sbtn" onclick="openGantiPw()">Ganti password</button><button class="sbtn" onclick="logout()">Keluar</button></div>`}
+function go(v){const m=MENU.find(x=>x[0]===v);if(v!=='editor'&&(!m||!m[3]()))v='dasbor';view=v;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='editor'&&b.dataset.v==='template')));render()}
+function render(){const m=$('#main');({dasbor:vDasbor,template:vTemplate,editor:vEditor,arsip:vArsip,masuk:vMasuk,pengguna:vPengguna,anggota:vAnggota,matriks:vMatriks,log:vLog,pengaturan:vPengaturan})[view](m);m.scrollTop=0}
+function openModal(html,wide){$('#modalBox').className='box'+(wide?' wide':'');$('#modalBox').innerHTML=html;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function printPages(html){$('#printArea').innerHTML=html;setTimeout(()=>window.print(),50)}
+function exportWord(html,name){
+  const doc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(name)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page Section1{size:21cm 29.7cm;margin:2cm 2cm 2cm 2.5cm}div.Section1{page:Section1}${DOC_CSS.replace(/width:21cm;min-height:29.7cm;padding:[^;}]+/,'')}</style></head><body><div class="Section1">${html}</div></body></html>`;
+  download(new Blob(['\ufeff',doc],{type:'application/msword'}),name.replace(/[\\/:*?"<>|]+/g,'-')+'.doc')}
+
+/* ================= Dasbor ================= */
+function tugasSaya(){const t=[];
+  S.naskah.forEach(r=>{if(r.status==='Diajukan'&&nkApprove(r))t.push([r,'Perlu diperiksa/disetujui']);
+    else if(r.status==='Disetujui'&&can('naskah.nomor'))t.push([r,'Siap difinalkan & diberi nomor']);
+    else if(r.status==='Final'&&can('naskah.status'))t.push([r,'Bernomor, belum ditandai terkirim']);
+    else if(r.status==='Draf'&&r.createdBy==='sinkron'&&(can('naskah.nomor')||nkEdit(r)))t.push([r,`Konsep otomatis dari pengajuan ${r.sumber?.pengajuan||''} (aplikasi KORTIPA) — periksa & finalkan`]);
+    else if(r.status==='Draf'&&r.createdBy===ME.username&&(r.riwayat||[]).slice(-1)[0]?.aksi?.startsWith('Dikembalikan'))t.push([r,'Dikembalikan untuk diperbaiki'])});return t}
+function vDasbor(m){
+  const y=new Date().getFullYear(),mo=today().slice(0,7);
+  const thn=S.naskah.filter(r=>r.tahun===y),bln=S.naskah.filter(r=>(r.tanggal||'').startsWith(mo));
+  const tugas=tugasSaya(),mk=S.masuk.filter(x=>x.status!=='Selesai');
+  const per={};thn.forEach(r=>per[r.jenis]=(per[r.jenis]||0)+1);const mx=Math.max(1,...Object.values(per));
+  const recent=[...S.naskah].sort((a,b)=>b.updated-a.updated).slice(0,7);
+  m.innerHTML=`<h1>Selamat datang, ${esc(ME.nama)}</h1><p class="sub">${esc(roleName(ME.role))}${ME.unit?' · '+esc(unitNama(ME.unit)):''} · ${tglIndo(today())}</p>
+  ${ME.pw_default?`<div class="note bad">Anda masih memakai <b>password bawaan</b>. Segera <a href="#" onclick="openGantiPw();return false">ganti password</a> agar aplikasi aman.</div>`:''}
+  ${can('pengguna.kelola')&&S.resetPending?`<div class="note">Ada <b>${S.resetPending}</b> permintaan reset password. <a href="#" onclick="go('pengguna');return false">Buka menu Pengguna</a>.</div>`:''}
+  ${can('pengaturan.kelola')&&!S.settings.pejabat.some(p=>p.nama)?`<div class="note">Langkah awal: lengkapi <b>alamat kop</b>, <b>logo</b>, dan <b>nama pejabat</b> di <a href="#" onclick="go('pengaturan');return false">Pengaturan</a>, lalu buat akun pengguna di menu <a href="#" onclick="go('pengguna');return false">Pengguna</a>.</div>`:''}
+  <div class="tiles"><div class="tile"><div class="l">Perlu tindakan Anda</div><div class="v">${tugas.length}</div></div><div class="tile"><div class="l">Naskah ${y}${can('naskah.lihat_semua')?'':' (dapat Anda lihat)'}</div><div class="v">${thn.length}</div></div><div class="tile"><div class="l">Naskah bulan ini</div><div class="v">${bln.length}</div></div>
+  ${can('masuk.lihat_semua')||can('masuk.lihat_dispo')?`<div class="tile"><div class="l">${can('masuk.lihat_semua')?'Surat masuk belum selesai':'Disposisi untuk Anda (belum selesai)'}</div><div class="v">${mk.length}</div></div>`:''}</div>
+  <div class="card" style="margin-bottom:14px"><h2>Perlu tindakan Anda</h2>${tugas.length?`<table class="list">${tugas.map(([r,why])=>`<tr><td><b>${esc(T[r.jenis]?.nama)}</b> · ${esc(r.hal)}<br><small>${esc(why)} · ${esc(r.unit)} · oleh ${esc(r.createdByNama||r.createdBy)}</small></td><td><span class="pill ${r.status}">${r.status}</span></td><td style="text-align:right"><button class="btn sm pri" onclick="editRec('${r.id}')">Buka</button></td></tr>`).join('')}</table>`:'<div class="empty">Tidak ada naskah yang menunggu tindakan Anda.</div>'}
+  ${mk.length&&!can('masuk.catat')?`<h3>Disposisi surat masuk belum selesai</h3><table class="list">${mk.slice(0,6).map(x=>`<tr><td><span class="mono">${esc(x.agenda)}</span> · ${esc(x.asal)} — ${esc(x.hal)}</td><td><span class="pill ${x.status}">${x.status}</span></td><td style="text-align:right"><button class="btn sm" onclick="go('masuk');formMasuk('${x.id}')">Buka</button></td></tr>`).join('')}</table>`:''}</div>
+  <div class="grid2"><div class="card"><div class="row"><h2 class="grow">Naskah terakhir diubah</h2>${can('naskah.buat')?'<button class="btn pri sm" onclick="go(\'template\')">+ Buat naskah</button>':''}</div>
+  ${recent.length?`<table class="list">${recent.map(r=>`<tr><td><b>${esc(T[r.jenis]?.nama)}</b><br><span class="mono">${esc(r.nomor)}</span></td><td>${esc(r.hal)}</td><td><span class="pill ${r.status}">${r.status}</span></td><td><button class="btn sm" onclick="editRec('${r.id}')">Buka</button></td></tr>`).join('')}</table>`:'<div class="empty">Belum ada naskah.</div>'}</div>
+  <div class="card"><h2>Jumlah naskah per jenis (${y})</h2>${Object.keys(per).length?`<table class="list">${Object.entries(per).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td style="width:45%">${esc(T[k]?.nama||k)}</td><td><div class="bar" style="width:${v/mx*100}%"></div></td><td style="width:40px;text-align:right"><b>${v}</b></td></tr>`).join('')}</table>`:'<div class="empty">Belum ada data tahun ini.</div>'}</div></div>`}
+
+/* ================= Galeri template ================= */
+function vTemplate(m){
+  const pres=S.presets||[];
+  m.innerHTML=`<h1>Buat Naskah</h1><p class="sub">Pilih jenis naskah koperasi. Alur: <b>Konsep</b> → <b>Diajukan</b> → <b>Disetujui (paraf)</b> → <b>Final &amp; bernomor</b> (oleh Sekretaris) → <b>Terkirim</b>.</p>
+  ${pres.length?`<h3>Template tersimpan</h3><div class="gal">${pres.map(p=>`<div class="tpl" role="button" tabindex="0" onclick="newDoc('${p.jenis}','${p.id}')"><span class="k">${esc(T[p.jenis]?.nama||'')}</span><b>${esc(p.nama)}</b><small>oleh ${esc(p.createdByNama||p.createdBy||'-')}${p.createdBy===ME.username||can('template.kelola')?` · <a href="#" onclick="event.stopPropagation();delPreset('${p.id}');return false" style="color:var(--bad)">hapus</a>`:''}</small></div>`).join('')}</div>`:''}
+  ${Object.entries(KAT).map(([k,lab])=>`<h3>${lab}</h3><div class="gal">${Object.entries(T).filter(([,t])=>t.kat===k).map(([j,t])=>`<div class="tpl" role="button" tabindex="0" onclick="newDoc('${j}')" onkeydown="if(event.key==='Enter')newDoc('${j}')"><span class="k">${esc(kodeJenis(j))}</span><b>${esc(t.nama)}</b><small>${esc(t.desc)}</small></div>`).join('')}</div>`).join('')}`}
+function delPreset(id){if(!confirm('Hapus template tersimpan ini?'))return;act(async()=>{await api('DELETE','presets/'+id);S.presets=S.presets.filter(p=>p.id!==id);render()})}
+
+/* ================= Editor ================= */
+function defaultData(j){
+  const t=T[j],st=S.settings,units=st.unit.filter(u=>unitAllowed(u.k));
+  const d={tanggal:today(),kode:(st.klas[0]||{}).k||'',unit:(units.find(u=>u.k===ME?.unit)||units.find(u=>u.k==='UMUM')||units[0]||{}).k||'',nomorManual:false,nomor:'',kop:t.kop!==false,an:'',ttd_idx:String(t.defTtd??0)};
+  const p=st.pejabat[+d.ttd_idx]||{};d.ttd_jab=p.jab||'';d.ttd_nama=p.nama||'';d.ttd_nip=p.nip||'';
+  t.fields.forEach(f=>{if(f.k)d[f.k]=f.def??''});
+  if(d.t2_jab&&t.sig!=='ba'){const q=st.pejabat.find(x=>x.jab===d.t2_jab);if(q){d.t2_nama=q.nama||'';d.t2_nip=q.nip||''}}
+  return d}
+function setCur(rec){cur={id:rec.id,jenis:rec.jenis,data:clone(rec.data),urut:rec.urut||null,status:rec.status,rec,dirty:false}}
+function newDoc(j,presetId){
+  const d=defaultData(j);
+  if(presetId){const p=S.presets.find(x=>x.id===presetId);if(p){Object.assign(d,clone(p.data),{tanggal:today(),nomor:'',nomorManual:false});if(!unitAllowed(d.unit))d.unit=defaultData(j).unit}}
+  cur={id:null,jenis:j,data:d,urut:null,status:'Draf',rec:null,dirty:false};go('editor')}
+function editRec(id){const r=S.naskah.find(x=>x.id===id);if(!r)return;closeModal();setCur(r);go('editor')}
+function dupRec(id){const r=S.naskah.find(x=>x.id===id);if(!r)return;closeModal();
+  const d=clone(r.data);d.tanggal=today();d.nomor='';d.nomorManual=false;if(!unitAllowed(d.unit))d.unit=defaultData(r.jenis).unit;
+  cur={id:null,jenis:r.jenis,data:d,urut:null,status:'Draf',rec:null,dirty:true};go('editor');toast('Salinan dibuat — belum disimpan')}
+function fieldHTML(f,v){
+  if(f.t==='h')return `<div class="sec">${esc(f.l)}</div>`;
+  if(f.t==='note')return `<div class="note" style="font-size:12px">${esc(f.l)}</div>`;
+  const id='f_'+f.k;let inp;
+  if(f.t==='textarea')inp=`<textarea id="${id}" data-k="${f.k}" rows="${f.rows||3}">${esc(v)}</textarea>`;
+  else if(f.t==='select')inp=`<select id="${id}" data-k="${f.k}">${f.o.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  else inp=`<input id="${id}" data-k="${f.k}" type="${f.t==='date'?'date':'text'}" value="${esc(v)}" ${MEMBER_MAP[f.k]?memberAttrs():''}>`;
+  return `<div class="fld"><label for="${id}">${esc(f.l)}</label>${inp}</div>`}
+function editorButtons(){
+  const r=cur.rec,s=cur.status,b=[],ed=nkEdit(r);
+  if(ed)b.push(`<button class="btn" onclick="act(()=>saveDoc())">Simpan konsep</button>`);
+  if(ed&&s==='Draf')b.push(`<button class="btn" onclick="doAksi('ajukan')">Ajukan untuk diperiksa</button>`);
+  if(r&&s==='Diajukan'&&nkApprove(r))b.push(`<button class="btn ok" onclick="doAksi('setujui')">Setujui (paraf)</button>`);
+  if(r&&['Diajukan','Disetujui'].includes(s)&&(nkApprove(r)||can('naskah.nomor')))b.push(`<button class="btn" onclick="doAksi('kembalikan')">Kembalikan</button>`);
+  if(can('naskah.nomor')&&['Draf','Diajukan','Disetujui'].includes(s))b.push(`<button class="btn ok" onclick="doAksi('final')">Final &amp; beri nomor</button>`);
+  if(r&&s==='Final'&&can('naskah.status'))b.push(`<button class="btn" onclick="doAksi('kirim')">Tandai terkirim</button>`);
+  if(r&&s!=='Dibatalkan'&&can('naskah.status'))b.push(`<button class="btn danger" onclick="doAksi('batal')">Batalkan</button>`);
+  if(can('naskah.buat'))b.push(`<button class="btn" onclick="savePreset()" title="Simpan isian sebagai template yang bisa dipakai ulang">Simpan sbg template</button>`);
+  b.push(`<button class="btn" onclick="exportWord(renderDoc(cur.jenis,cur.data,cur.urut),docName())">Unduh Word</button><button class="btn pri" onclick="printPages(renderDoc(cur.jenis,cur.data,cur.urut))">Cetak / PDF</button>`);
+  return b.join('')}
+function vEditor(m){
+  if(!cur){go('template');return}
+  const t=T[cur.jenis],d=cur.data,st=S.settings,ro=!nkEdit(cur.rec);
+  const pj=st.pejabat.map((p,i)=>`<option value="${i}" ${String(i)===String(d.ttd_idx)?'selected':''}>${esc(p.jab)}${p.nama?' — '+esc(p.nama):''}</option>`).join('');
+  const units=st.unit.filter(u=>unitAllowed(u.k)||u.k===d.unit);
+  const rw=(cur.rec?.riwayat||[]).slice().reverse();
+  m.innerHTML=`<div class="edbar"><button class="btn sm" onclick="go('${cur.rec?'arsip':'template'}')">← Kembali</button><h1 class="grow" style="margin:0">${esc(t.nama)} <span class="pill ${cur.status}">${cur.id?cur.status:'Baru'}</span></h1>${editorButtons()}</div>
+  ${cur.rec?.sumber?`<div class="note">Konsep ini dibuat <b>otomatis</b> dari pengajuan <b>${esc(cur.rec.sumber.pengajuan)}</b> di aplikasi KORTIPA (status: ${esc(cur.rec.sumber.status)}). Periksa nama, jumlah, jangka waktu, dan jasa sebelum difinalkan.</div>`:''}
+  ${ro?`<div class="note">Mode baca saja — naskah berstatus <b>${esc(cur.status)}</b> tidak dapat Anda ubah sesuai hak akses peran ${esc(roleName(ME.role))}.</div>`:''}
+  <div class="editor"><form class="ed-form" id="edForm" onsubmit="return false"><fieldset ${ro?'disabled':''} style="border:0;padding:0;margin:0;min-width:0">
+   <div class="sec">Identitas naskah</div>
+   <div class="nomorbox">Nomor: <code id="nomorPrev"></code><br><span id="nomorNote"></span></div><div class="note bad" id="warnBox" role="status" style="display:none"></div>
+   <div class="two"><div class="fld"><label for="f_tanggal">Tanggal naskah</label><input type="date" id="f_tanggal" data-k="tanggal" value="${esc(d.tanggal)}"></div>
+   <div class="fld"><label for="f_unit">Unit pengolah</label><select id="f_unit" data-k="unit">${units.map(u=>`<option value="${esc(u.k)}" ${u.k===d.unit?'selected':''}>${esc(u.k)} — ${esc(u.n)}</option>`).join('')}</select></div></div>
+   <div class="fld"><label for="f_kode">Kode klasifikasi arsip</label><select id="f_kode" data-k="kode">${st.klas.map(k=>`<option value="${esc(k.k)}" ${k.k===d.kode?'selected':''}>${esc(k.k)} — ${esc(k.n)}</option>`).join('')}</select></div>
+   ${can('naskah.nomor')?`<div class="fld inl"><input type="checkbox" id="f_nm" data-k="nomorManual" ${d.nomorManual?'checked':''}><label for="f_nm">Isi nomor secara manual</label></div>
+   <div class="fld" id="nomorWrap" style="${d.nomorManual?'':'display:none'}"><label for="f_nomor">Nomor manual</label><input type="text" id="f_nomor" data-k="nomor" value="${esc(d.nomor)}"></div>`:''}
+   <div class="fld inl"><input type="checkbox" id="f_kop" data-k="kop" ${d.kop?'checked':''}><label for="f_kop">Tampilkan kop surat</label></div>
+   <div class="sec">Penanda tangan</div>
+   <div class="fld"><label for="f_ttd">Pilih pejabat</label><select id="f_ttd" data-k="ttd_idx">${pj}<option value="x" ${d.ttd_idx==='x'?'selected':''}>Lainnya (isi manual)</option></select></div>
+   <div class="fld"><label for="f_an">Atas nama (a.n./plt./plh., opsional)</label><input type="text" id="f_an" data-k="an" value="${esc(d.an)}" placeholder="mis. a.n. Ketua"></div>
+   <div class="fld"><label for="f_jab">Jabatan</label><input type="text" id="f_jab" data-k="ttd_jab" value="${esc(d.ttd_jab)}"></div>
+   <div class="two"><div class="fld"><label for="f_tn">Nama</label><input type="text" id="f_tn" data-k="ttd_nama" value="${esc(d.ttd_nama)}" ${memberAttrs()}></div><div class="fld"><label for="f_tp">${esc(st.labelNip)}</label><input type="text" id="f_tp" data-k="ttd_nip" value="${esc(d.ttd_nip)}"></div></div>
+   <div class="sec">Isi naskah</div>
+   ${t.fields.map(f=>fieldHTML(f,d[f.k])).join('')}</fieldset>
+   ${rw.length?`<div class="sec">Riwayat</div><ol class="hist">${rw.map(h=>`<li><b>${esc(h.aksi)}</b><br><small>${fmtWaktu(h.ts)} · ${esc(h.nama)}</small>${h.catatan?`<div class="hc">“${esc(h.catatan)}”</div>`:''}</li>`).join('')}</ol>`:''}
+  </form><div class="ed-prev"><div class="prev-scroll" id="prevScroll"><div id="prev"></div></div></div></div>`;
+  const form=$('#edForm');
+  const onCh=e=>{const el=e.target,k=el.dataset.k;if(!k)return;
+    d[k]=el.type==='checkbox'?el.checked:el.value;cur.dirty=true;
+    if(k==='ttd_idx'&&el.value!=='x'){const p=st.pejabat[+el.value]||{};d.ttd_jab=p.jab||'';d.ttd_nama=p.nama||'';d.ttd_nip=p.nip||'';$('#f_jab').value=d.ttd_jab;$('#f_tn').value=d.ttd_nama;$('#f_tp').value=d.ttd_nip}
+    if(MEMBER_MAP[k]){const a=pickMember(el.value),noK=MEMBER_MAP[k].no;
+      if(a){d[k]=a.nama;el.value=a.nama;Object.entries(MEMBER_MAP[k]).forEach(([src,dst])=>{if(a[src]){d[dst]=a[src];const t=form.querySelector(`[data-k="${dst}"]`);if(t)t.value=a[src]}})}
+      else{if(staleNo(el.value,d[noK])){d[noK]='';const t=form.querySelector(`[data-k="${noK}"]`);if(t)t.value=''}if(!d[noK])dupWarn(el.value)}
+      if(a&&a.status!=='Aktif')toast(`Perhatian: status ${a.nama} adalah "${a.status}"`)}
+    if(k==='nomorManual'){$('#nomorWrap').style.display=el.checked?'':'none';if(el.checked&&!d.nomor){d.nomor=buildNomor(cur.jenis,d,cur.urut||nextUrut(cur.jenis,tahunOf(d.tanggal)));$('#f_nomor').value=d.nomor}}
+    schedPrev()};
+  form.addEventListener('input',onCh);form.addEventListener('change',onCh);
+  updPrev()}
+let _pv;function schedPrev(){clearTimeout(_pv);_pv=setTimeout(updPrev,120)}
+function updPrev(){if(!$('#prev'))return;const d=cur.data;
+  $('#prev').innerHTML=renderDoc(cur.jenis,d,cur.urut);
+  const wt=T[cur.jenis].warn?T[cur.jenis].warn(d):'';$('#warnBox').style.display=wt?'':'none';$('#warnBox').textContent=wt?'⚠ '+wt:'';
+  const nx=nextUrut(cur.jenis,tahunOf(d.tanggal));
+  $('#nomorPrev').textContent=d.nomorManual?(d.nomor||'(kosong)'):buildNomor(cur.jenis,d,cur.urut||nx);
+  $('#nomorNote').textContent=d.nomorManual?'Nomor diisi manual.':cur.urut?'Nomor sudah diberikan (urut '+cur.urut+').':'Perkiraan nomor berikutnya — nomor dikunci oleh Sekretaris saat "Final & beri nomor". Konsep dicetak dengan nomor urut kosong.';
+  fitPrev()}
+function fitPrev(){const sc=$('#prevScroll'),pg=$('#prev .page');if(!sc||!pg)return;const w=sc.clientWidth-34;pg.style.zoom=Math.min(1,w/793.7)}
+window.addEventListener('resize',fitPrev);
+const docName=()=>`${T[cur.jenis].nama} ${nomorOf(cur.jenis,cur.data,cur.urut)||''} ${cur.data.hal||''}`.trim().slice(0,120);
+function summary(j,d){return{hal:d.hal||T[j].nama,tujuan:(lines(d.yth)[0]||d.ket_nama||d.pen_nama||d.mitra||(lines(d.kepada)[0])||(d.orang?lines(d.orang).map(x=>x.split('|')[0].trim()).join(', '):'')||'')}}
+async function saveDoc(silent){
+  const body={jenis:cur.jenis,data:cur.data,...summary(cur.jenis,cur.data)};
+  const rec=cur.id?await api('PUT','naskah/'+cur.id,body):await api('POST','naskah',body);
+  upsert(S.naskah,rec);setCur(rec);if(!silent){toast('Konsep tersimpan');render()}return rec}
+const AKSI_TANYA={kembalikan:'Catatan perbaikan untuk konseptor:',batal:'Alasan pembatalan:',setujui:'Catatan persetujuan (opsional):',ajukan:'Catatan untuk pemeriksa (opsional):'};
+const AKSI_KONF={final:'Finalkan naskah ini dan kunci nomornya? Setelah final, hanya Sekretaris yang dapat mengoreksi.',kirim:'Tandai naskah ini sudah terkirim?'};
+function doAksi(a){act(async()=>{
+  if(AKSI_KONF[a]&&!confirm(AKSI_KONF[a]))return;
+  let cat='';if(AKSI_TANYA[a]){cat=prompt(AKSI_TANYA[a],'');if(cat===null)return;if((a==='kembalikan'||a==='batal')&&!cat.trim()){alert('Mohon isi catatan/alasannya.');return}}
+  if(nkEdit(cur.rec)&&(cur.dirty||!cur.id))await saveDoc(true);
+  const res=await api('POST',`naskah/${cur.id}/aksi`,{aksi:a,catatan:cat});
+  upsert(S.naskah,res.rec);S.counters=res.counters;setCur(res.rec);render();
+  toast(a==='final'?'Final — nomor: '+res.rec.nomor:'Status: '+res.rec.status)})}
+function savePreset(){const nama=prompt('Nama template (mis. "Undangan Rapat Pengurus"):',cur.data.hal||T[cur.jenis].nama);if(!nama)return;
+  const data=clone(cur.data);delete data.nomor;delete data.tanggal;
+  act(async()=>{const p=await api('POST','presets',{jenis:cur.jenis,nama,data});S.presets.push(p);toast('Template "'+nama+'" tersimpan')})}
+
+/* ================= Arsip ================= */
+let fA={q:'',jenis:'',tahun:'',unit:'',status:''};
+function vArsip(m){
+  const years=[...new Set(S.naskah.map(r=>r.tahun))].sort((a,b)=>b-a);
+  m.innerHTML=`<h1>Arsip Naskah Keluar</h1><p class="sub">${can('naskah.lihat_semua')?'Seluruh naskah di semua unit.':'Naskah unit '+esc(unitNama(ME.unit))+' dan naskah yang Anda buat.'}</p>
+  <div class="card" style="margin-bottom:12px"><div class="row">
+   <input type="search" class="grow" style="min-width:220px;width:auto" placeholder="Cari nomor, hal, tujuan, pembuat…" id="aq" value="${esc(fA.q)}">
+   <select id="aj" style="width:auto"><option value="">Semua jenis</option>${Object.entries(T).map(([j,t])=>`<option value="${j}" ${fA.jenis===j?'selected':''}>${esc(t.nama)}</option>`).join('')}</select>
+   <select id="at" style="width:auto"><option value="">Semua tahun</option>${years.map(y=>`<option ${String(y)===fA.tahun?'selected':''}>${y}</option>`).join('')}</select>
+   <select id="au" style="width:auto"><option value="">Semua unit</option>${S.settings.unit.map(u=>`<option value="${esc(u.k)}" ${fA.unit===u.k?'selected':''}>${esc(u.k)}</option>`).join('')}</select>
+   <select id="as" style="width:auto"><option value="">Semua status</option>${STATUS_NK.map(s=>`<option ${fA.status===s?'selected':''}>${s}</option>`).join('')}</select>
+   ${can('naskah.ekspor')?'<button class="btn" onclick="csvArsip()">Ekspor CSV</button>':''}</div></div>
+  <div class="card" style="padding:0;overflow:auto" id="aTbl"></div>`;
+  const upd=()=>{fA={q:$('#aq').value,jenis:$('#aj').value,tahun:$('#at').value,unit:$('#au').value,status:$('#as').value};tblArsip()};
+  ['#aq','#aj','#at','#au','#as'].forEach(s=>$(s).addEventListener('input',upd));tblArsip()}
+function filtArsip(){const q=fA.q.toLowerCase();return S.naskah.filter(r=>(!fA.jenis||r.jenis===fA.jenis)&&(!fA.tahun||String(r.tahun)===fA.tahun)&&(!fA.unit||r.unit===fA.unit)&&(!fA.status||r.status===fA.status)&&(!q||[r.nomor,r.hal,r.tujuan,T[r.jenis]?.nama,r.createdByNama].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.tanggal||'').localeCompare(a.tanggal||'')||b.updated-a.updated)}
+function tblArsip(){const L=filtArsip();
+  $('#aTbl').innerHTML=L.length?`<table class="list"><tr><th>Tanggal</th><th>Nomor</th><th>Jenis</th><th>Hal</th><th>Tujuan</th><th>Unit</th><th>Pembuat</th><th>Status</th><th></th></tr>${L.map(r=>`<tr><td style="white-space:nowrap">${tglIndo(r.tanggal)}</td><td class="mono">${esc(r.nomor)}</td><td>${esc(T[r.jenis]?.nama)}</td><td>${esc(r.hal)}</td><td>${esc(r.tujuan)}</td><td>${esc(r.unit)}</td><td>${esc(r.createdByNama||r.createdBy)}</td>
+   <td><span class="pill ${r.status}">${r.status}</span></td>
+   <td style="white-space:nowrap"><button class="btn sm" onclick="viewRec('${r.id}')">Lihat</button> <button class="btn sm" onclick="editRec('${r.id}')">${nkEdit(r)||nkApprove(r)||can('naskah.nomor')||can('naskah.status')?'Buka':'Detail'}</button>${can('naskah.buat')?` <button class="btn sm" onclick="dupRec('${r.id}')">Salin</button>`:''}${nkDelete(r)?` <button class="btn sm danger" onclick="delRec('${r.id}')">Hapus</button>`:''}</td></tr>`).join('')}</table><div style="padding:8px 12px;color:var(--muted);font-size:12.5px">${L.length} naskah</div>`:'<div class="empty">Tidak ada naskah yang cocok.</div>'}
+function delRec(id){const r=S.naskah.find(x=>x.id===id);if(!r||!confirm(`Hapus permanen naskah "${r.hal}" (${r.nomor})?\nNomor urutnya tidak akan dipakai ulang.`))return;
+  act(async()=>{await api('DELETE','naskah/'+id);S.naskah=S.naskah.filter(x=>x.id!==id);closeModal();render();toast('Naskah dihapus')})}
+function viewRec(id){const r=S.naskah.find(x=>x.id===id);if(!r)return;const html=renderDoc(r.jenis,r.data,r.urut);
+  openModal(`<div class="row" style="margin-bottom:10px"><h2 class="grow" style="margin:0">${esc(T[r.jenis].nama)} · <span class="mono">${esc(r.nomor)}</span> <span class="pill ${r.status}">${r.status}</span></h2><button class="btn" onclick="editRec('${r.id}')">Buka</button><button class="btn" id="mw">Unduh Word</button><button class="btn pri" id="mp">Cetak / PDF</button><button class="btn" onclick="closeModal()">Tutup</button></div><div class="mprev"><div id="mpv">${html}</div></div>`,true);
+  $('#mp').onclick=()=>printPages(html);$('#mw').onclick=()=>exportWord(html,`${T[r.jenis].nama} ${r.nomor} ${r.hal}`);
+  const pg=$('#mpv .page');pg.style.zoom=Math.min(1,($('.mprev').clientWidth-30)/793.7);pg.style.margin='0 auto'}
+function toCSV(rows){return '\ufeff'+rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+function csvArsip(){download(new Blob([toCSV([['Tanggal','Nomor','Jenis','Hal','Tujuan','Unit','Kode Klasifikasi','Pembuat','Status'],...filtArsip().map(r=>[r.tanggal,r.nomor,T[r.jenis]?.nama,r.hal,r.tujuan,r.unit,r.kode,r.createdByNama||r.createdBy,r.status])])],{type:'text/csv'}),'arsip-naskah-keluar.csv')}
+
+/* ================= Surat masuk ================= */
+let fM={q:'',status:''};
+function vMasuk(m){
+  m.innerHTML=`<div class="row"><div class="grow"><h1>Agenda Surat Masuk</h1><p class="sub">${can('masuk.lihat_semua')?'Seluruh surat masuk, lampiran pindaian, dan lembar disposisi.':'Surat masuk yang didisposisikan kepada '+esc(ME.jabatan||'Anda')+' / '+esc(unitNama(ME.unit))+'.'}</p></div>${can('masuk.catat')?'<button class="btn pri" onclick="formMasuk()">+ Catat surat masuk</button>':''}</div>
+  <div class="card" style="margin-bottom:12px"><div class="row"><input type="search" class="grow" style="width:auto;min-width:220px" id="mq" placeholder="Cari agenda, asal, nomor, hal…" value="${esc(fM.q)}">
+  <select id="ms" style="width:auto"><option value="">Semua status</option>${['Baru','Didisposisi','Selesai'].map(s=>`<option ${fM.status===s?'selected':''}>${s}</option>`).join('')}</select>${can('naskah.ekspor')||can('masuk.catat')?'<button class="btn" onclick="csvMasuk()">Ekspor CSV</button>':''}</div></div>
+  <div class="card" style="padding:0;overflow:auto" id="mTbl"></div>`;
+  const upd=()=>{fM={q:$('#mq').value,status:$('#ms').value};tblMasuk()};$('#mq').addEventListener('input',upd);$('#ms').addEventListener('input',upd);tblMasuk()}
+function filtMasuk(){const q=fM.q.toLowerCase();return S.masuk.filter(x=>(!fM.status||x.status===fM.status)&&(!q||[x.agenda,x.asal,x.nomor,x.hal].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.tglTerima||'').localeCompare(a.tglTerima||'')||b.created-a.created)}
+function tblMasuk(){const L=filtMasuk();
+  $('#mTbl').innerHTML=L.length?`<table class="list"><tr><th>No. agenda</th><th>Diterima</th><th>Asal surat</th><th>Nomor &amp; tgl surat</th><th>Hal</th><th>Sifat</th><th>Disposisi</th><th>Status</th><th></th></tr>${L.map(x=>`<tr><td class="mono">${esc(x.agenda)}</td><td style="white-space:nowrap">${tglIndo(x.tglTerima)}</td><td>${esc(x.asal)}</td><td><span class="mono">${esc(x.nomor)}</span><br><small>${tglIndo(x.tglSurat)}</small></td><td>${esc(x.hal)}${x.file?` <a href="#" onclick="openFile('${x.id}');return false" title="Buka lampiran">📎</a>`:''}</td><td>${esc(x.sifat)}</td><td>${(x.tujuanDispo||[]).map(esc).join(', ')||'-'}</td><td><span class="pill ${x.status}">${x.status}</span></td>
+  <td style="white-space:nowrap"><button class="btn sm" onclick="formMasuk('${x.id}')">Buka</button> <button class="btn sm" onclick="printPages(renderDisposisi(S.masuk.find(m=>m.id==='${x.id}')))">Cetak disposisi</button>${can('masuk.hapus')?` <button class="btn sm danger" onclick="delMasuk('${x.id}')">Hapus</button>`:''}</td></tr>`).join('')}</table>`:'<div class="empty">Belum ada surat masuk.</div>'}
+function formMasuk(id){
+  const x=id?S.masuk.find(m=>m.id===id):{tglTerima:today(),tglSurat:'',asal:'',nomor:'',hal:'',sifat:'Biasa',ringkasan:'',tujuanDispo:[],instruksi:[],catatan:'',batas:'',status:'Baru',tindakLanjut:'',file:null};
+  if(!x)return;
+  const st=S.settings,targets=[...new Set([...st.pejabat.map(p=>p.jab),...st.unit.map(u=>u.n)])].filter(Boolean);
+  const cM=can('masuk.catat'),cD=can('masuk.disposisi'),cT=can('masuk.tindak')||cD||cM;
+  const dis=b=>b?'':'disabled';
+  const yy=tahunOf(x.tglTerima),nx=Math.max(S.counters['masuk|'+yy]||0,...S.masuk.filter(m=>tahunOf(m.tglTerima)===yy).map(m=>m.urut||0),0)+1;
+  const ag=id?x.agenda:`${String(nx).padStart(4,'0')}/SM/${yy}`;
+  openModal(`<h2>${id?'Surat masuk':'Catat surat masuk'} <span class="mono" style="font-weight:400;color:var(--muted)">${esc(ag)}${id?'':' (perkiraan)'}</span> ${id?`<span class="pill ${x.status}">${x.status}</span>`:''}</h2>
+  <form id="mf" onsubmit="return false"><fieldset ${dis(cM)} class="fs"><legend>Data agenda</legend><div class="two"><div class="fld"><label for="m_tt">Tanggal diterima</label><input type="date" id="m_tt" value="${esc(x.tglTerima)}"></div><div class="fld"><label for="m_ts">Tanggal surat</label><input type="date" id="m_ts" value="${esc(x.tglSurat)}"></div></div>
+  <div class="fld"><label for="m_as">Asal surat</label><input type="text" id="m_as" value="${esc(x.asal)}"></div>
+  <div class="two"><div class="fld"><label for="m_no">Nomor surat</label><input type="text" id="m_no" value="${esc(x.nomor)}"></div><div class="fld"><label for="m_sf">Sifat</label><select id="m_sf">${['Biasa','Segera','Sangat Segera','Rahasia'].map(s=>`<option ${x.sifat===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+  <div class="fld"><label for="m_hal">Hal</label><input type="text" id="m_hal" value="${esc(x.hal)}"></div>
+  <div class="fld"><label for="m_rk">Ringkasan isi</label><textarea id="m_rk" rows="2">${esc(x.ringkasan)}</textarea></div>
+  <div class="fld"><label for="m_file">Lampiran pindaian (PDF/gambar)</label>${x.file?`<div style="margin-bottom:4px">Tersimpan: <a href="#" onclick="openFile('${x.id}');return false">${esc(x.file.name)}</a></div>`:''}${cM?'<input type="file" id="m_file" accept=".pdf,image/*">':''}</div></fieldset>
+  ${!cM&&x.file?`<p>Lampiran: <a href="#" onclick="openFile('${x.id}');return false">${esc(x.file.name)}</a></p>`:''}
+  <fieldset ${dis(cD)} class="fs"><legend>Disposisi</legend>
+  <div class="fld"><label>Diteruskan kepada</label><div class="chk">${targets.map(t=>`<label><input type="checkbox" name="dt" value="${esc(t)}" ${(x.tujuanDispo||[]).includes(t)?'checked':''}> ${esc(t)}</label>`).join('')}</div></div>
+  <div class="fld"><label>Instruksi</label><div class="chk">${DISPO_INSTR.map(t=>`<label><input type="checkbox" name="di" value="${esc(t)}" ${(x.instruksi||[]).includes(t)?'checked':''}> ${esc(t)}</label>`).join('')}</div></div>
+  <div class="two"><div class="fld"><label for="m_ct">Catatan disposisi</label><textarea id="m_ct" rows="2">${esc(x.catatan)}</textarea></div><div class="fld"><label for="m_bt">Batas penyelesaian</label><input type="date" id="m_bt" value="${esc(x.batas)}"></div></div></fieldset>
+  <fieldset ${dis(cT)} class="fs"><legend>Tindak lanjut</legend><div class="two"><div class="fld"><label for="m_tl">Catatan tindak lanjut</label><textarea id="m_tl" rows="2">${esc(x.tindakLanjut||'')}</textarea></div>
+  <div class="fld"><label for="m_st">Status</label><select id="m_st">${['Baru','Didisposisi','Selesai'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div></fieldset>
+  ${(x.riwayat||[]).length?`<details><summary>Riwayat (${x.riwayat.length})</summary><ol class="hist">${x.riwayat.slice().reverse().map(h=>`<li><b>${esc(h.aksi)}</b> <small>${fmtWaktu(h.ts)} · ${esc(h.nama)}</small>${h.catatan?`<div class="hc">“${esc(h.catatan)}”</div>`:''}</li>`).join('')}</ol></details>`:''}
+  <div class="row" style="justify-content:flex-end;margin-top:10px">${id?`<button class="btn" type="button" onclick="printPages(renderDisposisi(S.masuk.find(m=>m.id==='${x.id}')))">Cetak disposisi</button>`:''}<span class="grow"></span><button class="btn" type="button" onclick="closeModal()">Tutup</button>${cM||cD||cT?'<button class="btn pri" type="button" id="m_save">Simpan</button>':''}</div></form>`);
+  const sb=$('#m_save');if(!sb)return;
+  sb.onclick=()=>act(async()=>{
+    const v={};
+    if(cM)Object.assign(v,{tglTerima:$('#m_tt').value||today(),tglSurat:$('#m_ts').value,asal:$('#m_as').value.trim(),nomor:$('#m_no').value.trim(),sifat:$('#m_sf').value,hal:$('#m_hal').value.trim(),ringkasan:$('#m_rk').value});
+    if(cD)Object.assign(v,{tujuanDispo:$$('input[name=dt]:checked').map(e=>e.value),instruksi:$$('input[name=di]:checked').map(e=>e.value),catatan:$('#m_ct').value,batas:$('#m_bt').value});
+    if(cT)Object.assign(v,{status:$('#m_st').value,tindakLanjut:$('#m_tl').value});
+    if(cM&&(!v.asal||!v.hal)){alert('Asal surat dan hal wajib diisi.');return}
+    const f=cM&&$('#m_file')?.files[0];
+    if(f&&f.size>40e6){alert('Berkas terlalu besar (maks. 40 MB).');return}
+    sb.disabled=true;
+    try{let rec=id?await api('PUT','masuk/'+id,v):await api('POST','masuk',v);
+      if(f)rec=await api('PUT','files/'+rec.id,{name:f.name,type:f.type,size:f.size,data:await fileToDataURL(f)});
+      upsert(S.masuk,rec);S.counters['masuk|'+tahunOf(rec.tglTerima)]=Math.max(S.counters['masuk|'+tahunOf(rec.tglTerima)]||0,rec.urut||0);
+      closeModal();render();toast('Tersimpan: '+rec.agenda)}finally{sb.disabled=false}})}
+function openFile(id){act(async()=>{const f=await api('GET','files/'+id);const b=await (await fetch(f.data)).blob();const u=URL.createObjectURL(b);const w=window.open(u,'_blank');if(!w)download(b,f.name)})}
+function delMasuk(id){const x=S.masuk.find(m=>m.id===id);if(!x||!confirm(`Hapus surat masuk ${x.agenda} dari ${x.asal}?`))return;
+  act(async()=>{await api('DELETE','masuk/'+id);S.masuk=S.masuk.filter(m=>m.id!==id);render();toast('Surat masuk dihapus')})}
+function csvMasuk(){download(new Blob([toCSV([['No Agenda','Tgl Diterima','Asal','Nomor Surat','Tgl Surat','Hal','Sifat','Diteruskan','Instruksi','Status','Tindak Lanjut'],...filtMasuk().map(x=>[x.agenda,x.tglTerima,x.asal,x.nomor,x.tglSurat,x.hal,x.sifat,(x.tujuanDispo||[]).join('; '),(x.instruksi||[]).join('; '),x.status,x.tindakLanjut||''])])],{type:'text/csv'}),'agenda-surat-masuk.csv')}
+
+/* ================= Pengguna ================= */
+let USERS=null;
+function vPengguna(m){m.innerHTML='<h1>Pengguna</h1><p class="sub">Memuat…</p>';
+  act(async()=>{USERS=await api('GET','users');S.resetPending=USERS.reset.filter(r=>r.status==='Menunggu').length;renderSidebar();$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==='pengguna'));drawPengguna(m)})}
+function drawPengguna(m){const U=USERS.users,R=USERS.reset.filter(r=>r.status==='Menunggu');
+  m.innerHTML=`<div class="row"><div class="grow"><h1>Pengguna</h1><p class="sub">Kelola akun, peran, dan password. Aturan password: minimal 6 karakter, kombinasi huruf dan angka.</p></div><button class="btn" onclick="go('matriks')">Lihat matriks hak akses</button><button class="btn pri" onclick="formUser()">+ Tambah pengguna</button></div>
+  ${R.length?`<div class="card" style="margin-bottom:14px;border-color:#f0c48a"><h2>Permintaan reset password (${R.length})</h2><table class="list">${R.map(r=>{const u=U.find(x=>x.username===r.username);return `<tr><td><b>${esc(r.username)}</b>${u?' — '+esc(u.nama):''}<br><small>${fmtWaktu(r.ts)}${r.catatan?' · “'+esc(r.catatan)+'”':''}</small></td><td style="text-align:right;white-space:nowrap"><button class="btn sm pri" onclick="formUser('${esc(r.username)}',true)">Reset password</button> <button class="btn sm" onclick="tolakReset('${r.id}')">Tolak</button></td></tr>`}).join('')}</table></div>`:''}
+  <div class="card" style="padding:0;overflow:auto"><table class="list"><tr><th>Nama pengguna</th><th>Nama</th><th>Jabatan</th><th>Unit</th><th>Peran</th><th>Status</th><th>Masuk terakhir</th><th></th></tr>
+  ${U.map(u=>`<tr><td class="mono">${esc(u.username)}${u.username===ME.username?' <small>(Anda)</small>':''}</td><td>${esc(u.nama)}</td><td>${esc(u.jabatan)}</td><td>${esc(u.unit||'-')}</td><td>${esc(roleName(u.role))}</td>
+   <td>${u.aktif?'<span class="pill Terkirim">Aktif</span>':'<span class="pill Dibatalkan">Nonaktif</span>'}${u.lockUntil>Date.now()/1000?' <span class="pill Draf">Terkunci</span>':''}${u.mustChange?' <span class="pill">Wajib ganti pw</span>':''}${u.pw_default?' <span class="pill Dibatalkan">Password bawaan</span>':''}</td>
+   <td style="white-space:nowrap">${u.lastLogin?fmtWaktu(u.lastLogin):'-'}</td>
+   <td style="white-space:nowrap"><button class="btn sm" onclick="formUser('${esc(u.username)}')">Ubah</button>${u.username!==ME.username?` <button class="btn sm danger" onclick="delUser('${esc(u.username)}')">Hapus</button>`:''}</td></tr>`).join('')}</table></div>`}
+function formUser(name,focusPw){
+  const u=name?USERS.users.find(x=>x.username===name):{username:'',nama:'',jabatan:'',unit:'',nip:'',role:'konseptor',aktif:true};
+  const st=S.settings,isNew=!name;
+  openModal(`<h2>${isNew?'Tambah pengguna':'Ubah pengguna: '+esc(u.username)}</h2><form id="uf" onsubmit="return false" autocomplete="off">
+   <div class="two">${isNew?`<div class="fld"><label for="u_un">Nama pengguna (untuk masuk)</label><input type="text" id="u_un" autocapitalize="none" spellcheck="false" placeholder="mis. budi.umum"></div>`:''}
+   <div class="fld"><label for="u_nm">Nama lengkap</label><input type="text" id="u_nm" value="${esc(u.nama)}"></div></div>
+   <div class="two"><div class="fld"><label for="u_jb">Jabatan</label><input type="text" id="u_jb" list="jabList" value="${esc(u.jabatan)}"><datalist id="jabList">${st.pejabat.map(p=>`<option value="${esc(p.jab)}">`).join('')}</datalist><small>Disposisi “Diteruskan kepada” jabatan ini akan tampil bagi pengguna.</small></div>
+   <div class="fld"><label for="u_ut">Unit kerja</label><select id="u_ut"><option value="">— tanpa unit —</option>${st.unit.map(x=>`<option value="${esc(x.k)}" ${x.k===u.unit?'selected':''}>${esc(x.k)} — ${esc(x.n)}</option>`).join('')}</select></div></div>
+   <div class="two"><div class="fld"><label for="u_np">${esc(st.labelNip)}</label><input type="text" id="u_np" value="${esc(u.nip)}"></div>
+   <div class="fld"><label for="u_rl">Peran (role)</label><select id="u_rl">${ROLESDEF.order.map(r=>`<option value="${r}" ${r===u.role?'selected':''}>${esc(roleName(r))}</option>`).join('')}</select><small id="u_rd"></small></div></div>
+   <div class="fld inl"><input type="checkbox" id="u_ak" ${u.aktif?'checked':''}><label for="u_ak">Akun aktif</label></div>
+   ${!isNew&&u.lockUntil>Date.now()/1000?'<div class="fld inl"><input type="checkbox" id="u_bk" checked><label for="u_bk">Buka kunci akun (terkunci karena salah password)</label></div>':''}
+   <div class="sec" style="font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;margin:12px 0 6px">${isNew?'Password awal':'Reset password (kosongkan bila tidak diubah)'}</div>
+   <div class="row" style="align-items:flex-end"><div class="grow">${pwField('u_pw','Password','new-password')}</div><button type="button" class="btn" style="margin-bottom:10px" onclick="const p=randomPw();$('#u_pw').value=p;$('#u_pw').type='text';$('#u_pw').dispatchEvent(new Event('input'))">Buat acak</button></div>
+   ${pwRulesHTML('urules')}
+   ${isNew?'<div class="fld inl"><input type="checkbox" id="u_mc" checked><label for="u_mc">Wajib ganti password saat pertama masuk</label></div>':(name!==ME.username?'<p class="hint">Setelah password di-reset, pengguna wajib menggantinya saat masuk berikutnya. Sampaikan password sementara secara langsung/pribadi.</p>':'')}
+   <div class="err" id="uerr" role="alert"></div>
+   <div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Batal</button><button class="btn pri" type="submit" id="u_sv">Simpan</button></div></form>`);
+  const rd=()=>$('#u_rd').textContent=ROLESDEF.roles[$('#u_rl').value].ket;$('#u_rl').onchange=rd;rd();
+  bindPwRules('u_pw','urules');(focusPw?$('#u_pw'):$(isNew?'#u_un':'#u_nm')).focus();
+  onSubmit('#uf',async()=>{const pw=$('#u_pw').value;
+    if((isNew||pw)&&pwProblem(pw)){$('#uerr').textContent=pwProblem(pw);return false}
+    const b={nama:$('#u_nm').value.trim(),jabatan:$('#u_jb').value.trim(),unit:$('#u_ut').value,nip:$('#u_np').value.trim(),role:$('#u_rl').value,aktif:$('#u_ak').checked};
+    if(pw)b.password=pw;if($('#u_bk')?.checked)b.buka_kunci=true;
+    if(isNew){b.username=$('#u_un').value.trim().toLowerCase();b.mustChange=$('#u_mc').checked}
+    $('#u_sv').disabled=true;
+    try{const r=isNew?await api('POST','users',b):await api('PUT','users/'+name,b);
+      if(r.username===ME.username)Object.assign(ME,r);
+      closeModal();toast(isNew?'Pengguna ditambahkan':pw?'Password di-reset':'Pengguna diperbarui');vPengguna($('#main'))}catch(e){$('#uerr').textContent=e.message;$('#u_sv').disabled=false}return false})}
+function delUser(n){if(!confirm(`Hapus akun "${n}"? Riwayat dan log aktivitasnya tetap tersimpan.\nSebaiknya nonaktifkan saja bila pegawai hanya pindah tugas.`))return;act(async()=>{await api('DELETE','users/'+n);toast('Akun dihapus');vPengguna($('#main'))})}
+function tolakReset(id){if(!confirm('Tolak permintaan reset password ini?'))return;act(async()=>{await api('POST','reset-req/'+id+'/tolak',{});vPengguna($('#main'))})}
+
+/* ================= Matriks hak akses ================= */
+function matriksTable(print){const R=ROLESDEF.order,P=ROLESDEF.perms,cats=[...new Set(P.map(p=>p[1]))];
+  return `<table class="${print?'tbl':'list mtx'}"><thead><tr><th>Hak akses</th>${R.map(r=>`<th class="c ${!print&&r===ME.role?'me':''}">${esc(roleName(r))}</th>`).join('')}</tr></thead><tbody>
+  ${cats.map(c=>`<tr><td colspan="${R.length+1}" class="cat"><b>${esc(c)}</b></td></tr>`+P.filter(p=>p[1]===c).map(p=>`<tr><td>${esc(p[2])}</td>${R.map(r=>`<td class="c ${!print&&r===ME.role?'me':''}">${ROLESDEF.roles[r].perms.includes(p[0])?'<b class="yes">✓</b>':'<span class="no">–</span>'}</td>`).join('')}</tr>`).join('')).join('')}</tbody></table>`}
+function vMatriks(m){
+  m.innerHTML=`<div class="row"><div class="grow"><h1>Matriks Hak Akses</h1><p class="sub">Pembagian peran mengikuti organ koperasi: Pengurus (Ketua, Sekretaris, Bendahara/pengurus unit) dan Pengawas, dengan alur konsep → paraf → tanda tangan Ketua → penomoran oleh Sekretaris. Kolom peran Anda disorot.</p></div><button class="btn" onclick="printMatriks()">Cetak / PDF</button></div>
+  <div class="gal" style="margin-bottom:16px">${ROLESDEF.order.map(r=>`<div class="tpl" style="cursor:default${r===ME.role?';border-color:var(--acc)':''}"><span class="k">${r===ME.role?'PERAN ANDA':esc(r.toUpperCase())}</span><b>${esc(roleName(r))}</b><small>${esc(ROLESDEF.roles[r].ket)}</small></div>`).join('')}</div>
+  <div class="card" style="padding:0;overflow:auto">${matriksTable(false)}</div>
+  <div class="card" style="margin-top:14px"><h2>Ketentuan tambahan</h2><ul class="ul">
+  <li><b>Lingkup unit:</b> Pengurus Unit dan Staf hanya melihat dan menyusun naskah unit kerjanya sendiri. Surat masuk hanya tampil bila didisposisikan ke jabatan atau unitnya.</li>
+  <li><b>Konsep milik sendiri:</b> setiap pembuat konsep dapat mengubah dan menghapus konsepnya selama masih berstatus Draf.</li>
+  <li><b>Penguncian:</b> naskah yang sudah diajukan, disetujui, atau bernomor tidak dapat diubah konseptor. Koreksi hanya oleh Sekretaris dan tercatat di riwayat.</li>
+  <li><b>Nomor naskah</b> diberikan oleh server secara berurutan per jenis per tahun, sehingga tidak ganda walau dipakai beberapa pengguna bersamaan. Nomor manual dicek agar tidak sama dengan naskah lain.</li>
+  <li><b>Password:</b> minimal 6 karakter, kombinasi huruf dan angka, disimpan dalam bentuk hash (PBKDF2). Akun dikunci 5 menit setelah 5 kali salah. Sesi berakhir setelah 10 jam tanpa aktivitas.</li>
+  <li><b>Lupa password:</b> pengguna mengirim permintaan dari halaman masuk, lalu Super Admin memberi password sementara yang wajib diganti saat masuk berikutnya. Super Admin dapat mereset password lewat terminal: <code>python app.py --reset-password superadmin</code>.</li>
+  <li><b>Jejak audit:</b> masuk/keluar, perubahan naskah, disposisi, akun, dan pengaturan tercatat di Log Aktivitas.</li></ul></div>`}
+function printMatriks(){printPages(`<div class="page"><div class="title"><div class="t1">MATRIKS HAK AKSES PENGGUNA</div><div>APLIKASI e-NASKAH ${esc(S.settings.sebutan)} (${esc(S.settings.singkatan)})</div></div>
+  <table class="tbl" style="font-size:9.5pt;margin-bottom:10pt">${ROLESDEF.order.map(r=>`<tr><td style="width:5cm"><b>${esc(roleName(r))}</b></td><td>${esc(ROLESDEF.roles[r].ket)}</td></tr>`).join('')}</table>
+  <div style="font-size:9pt">${matriksTable(true).replace(/<b class="yes">✓<\/b>/g,'✓').replace(/<span class="no">–<\/span>/g,'')}</div><p style="font-size:9pt;margin-top:8pt">Dicetak ${tglIndo(today())} oleh ${esc(ME.nama)}.</p></div>`)}
+
+/* ================= Log aktivitas ================= */
+let LOGS=[];
+function vLog(m){m.innerHTML='<h1>Log Aktivitas</h1><p class="sub">Memuat…</p>';act(async()=>{LOGS=await api('GET','audit');
+  m.innerHTML=`<div class="row"><div class="grow"><h1>Log Aktivitas</h1><p class="sub">Jejak audit 2.000 aktivitas terakhir (tidak dapat diubah dari aplikasi).</p></div><button class="btn" onclick="csvLog()">Ekspor CSV</button></div>
+  <div class="card" style="margin-bottom:12px"><input type="search" id="lq" placeholder="Cari pengguna, aksi, detail…"></div><div class="card" style="padding:0;overflow:auto" id="lTbl"></div>`;
+  $('#lq').addEventListener('input',tblLog);tblLog()})}
+const filtLog=()=>{const q=($('#lq')?.value||'').toLowerCase();return LOGS.filter(l=>!q||[l.user,l.aksi,l.detail].join(' ').toLowerCase().includes(q))};
+function tblLog(){const L=filtLog();$('#lTbl').innerHTML=L.length?`<table class="list"><tr><th>Waktu</th><th>Pengguna</th><th>Aksi</th><th>Detail</th><th>Alamat IP</th></tr>${L.slice(0,500).map(l=>`<tr><td style="white-space:nowrap">${fmtWaktu(l.ts)}</td><td class="mono">${esc(l.user)}</td><td${/Gagal/.test(l.aksi)?' style="color:var(--bad)"':''}>${esc(l.aksi)}</td><td>${esc(l.detail)}</td><td class="mono">${esc(l.ip)}</td></tr>`).join('')}</table>${L.length>500?`<div style="padding:8px 12px;color:var(--muted)">Menampilkan 500 dari ${L.length}. Gunakan pencarian atau ekspor CSV.</div>`:''}`:'<div class="empty">Tidak ada data.</div>'}
+function csvLog(){download(new Blob([toCSV([['Waktu','Pengguna','Aksi','Detail','IP'],...filtLog().map(l=>[new Date(l.ts*1000).toISOString(),l.user,l.aksi,l.detail,l.ip])])],{type:'text/csv'}),'log-aktivitas.csv')}
+
+/* ================= Data anggota: dropdown & halaman ================= */
+// Kolom nama yang memakai dropdown anggota → kolom nomor (dan kolom lain) yang terisi otomatis
+const MEMBER_MAP={ttd_nama:{no:'ttd_nip'},t2_nama:{no:'t2_nip'},p_nama:{no:'p_noang',npp:'p_npp',unit:'p_unit'},ket_nama:{no:'ket_nip',unit:'ket_unit',jabatan:'ket_jabatan'},
+  notulis:{no:'notulis_nip'},pen_nama:{no:'pen_nip',jabatan:'pen_jabatan'}};
+const SEP=' — No. ';
+const ST_ANG=['Aktif','Perlu verifikasi','Nonaktif'];const isNon=a=>/nonaktif|keluar/i.test(a.status||'');const pillAng=s=>/nonaktif|keluar/i.test(s)?'Dibatalkan':/verif/i.test(s)?'Draf':'Terkirim';
+function refreshDatalist(){let dl=$('#dlAnggota');if(!dl){dl=document.createElement('datalist');dl.id='dlAnggota';document.body.appendChild(dl)}
+  dl.innerHTML=(S?.anggota||[]).filter(a=>!isNon(a)).map(a=>`<option value="${esc(a.nama+SEP+a.no)}">${esc([a.status==='Perlu verifikasi'?'perlu verifikasi':'',a.unit,a.jabatan].filter(Boolean).join(' · '))}</option>`).join('')}
+// Mengenali pilihan dropdown ("Nama — No. 0012") atau nama yang diketik persis sama (bila unik)
+function pickMember(v){v=String(v||'').trim();if(!v||!S?.anggota)return null;const i=v.lastIndexOf(SEP);
+  if(i>0){const no=v.slice(i+SEP.length).trim();return S.anggota.find(a=>a.no===no)||null}
+  const same=S.anggota.filter(a=>a.nama.toLowerCase()===v.toLowerCase());return same.length===1?same[0]:null}
+// Bila nama diubah manual, kosongkan nomor yang ternyata milik anggota lain
+function staleNo(nama,no){const a=S?.anggota?.find(x=>x.no===no);return a&&a.nama.toLowerCase()!==String(nama||'').trim().toLowerCase()}
+function dupWarn(v){const n=S?.anggota?.filter(a=>a.nama.toLowerCase()===String(v||'').trim().toLowerCase()).length||0;if(n>1)toast(`Ada ${n} anggota bernama "${v.trim()}" — pilih dari daftar agar No. Anggota tepat`)}
+function memberAttrs(){return S?.anggota?.length?'list="dlAnggota" autocomplete="off" placeholder="Ketik untuk mencari nama anggota…"':''}
+
+let fG={q:'',status:''};
+function vAnggota(m){const A=S.anggota;
+  m.innerHTML=`<div class="row"><div class="grow"><h1>Data Anggota</h1><p class="sub">Daftar anggota dipakai sebagai dropdown nama di Pengaturan pejabat dan di template naskah. No. Anggota terisi otomatis saat nama dipilih.</p></div>
+   ${can('anggota.kelola')?'<label class="btn pri" for="impFile">Impor dari aplikasi KORTIPA lama…</label><input type="file" id="impFile" accept=".xlsx,.xlsm,.csv,.txt,.db,.sqlite,.sqlite3,.json" style="display:none"><button class="btn" onclick="formAnggota()">+ Tambah anggota</button>':''}<button class="btn" onclick="csvAnggota()">Ekspor CSV</button></div>
+  ${!A.length?`<div class="note">Belum ada data anggota. Klik <b>Impor dari aplikasi KORTIPA lama</b> lalu pilih berkas ekspor/database anggota: <b>Excel (.xlsx)</b>, <b>CSV</b>, <b>database SQLite (.db/.sqlite)</b>, atau <b>JSON</b>. Kolom nama dan nomor anggota dikenali otomatis.</div>`:''}
+  <div class="tiles"><div class="tile"><div class="l">Total anggota</div><div class="v">${A.length}</div></div>${ST_ANG.map(st=>`<div class="tile"><div class="l">${st}</div><div class="v">${A.filter(a=>st==='Nonaktif'?isNon(a):a.status===st).length}</div></div>`).join('')}</div>
+  <div class="card" style="margin-bottom:12px"><div class="row"><input type="search" class="grow" style="width:auto;min-width:220px" id="gq" placeholder="Cari nama, No. Anggota, NPP, unit…" value="${esc(fG.q)}">
+   <select id="gs" style="width:auto"><option value="">Semua status</option>${ST_ANG.map(s=>`<option ${fG.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+  <div class="card" style="padding:0;overflow:auto" id="gTbl"></div>`;
+  const upd=()=>{fG={q:$('#gq').value,status:$('#gs').value};tblAnggota()};$('#gq').addEventListener('input',upd);$('#gs').addEventListener('input',upd);tblAnggota();
+  const f=$('#impFile');if(f)f.onchange=e=>{const x=e.target.files[0];e.target.value='';if(x)bacaImpor(x)}}
+const filtAnggota=()=>{const q=fG.q.toLowerCase();return S.anggota.filter(a=>(!fG.status||a.status===fG.status)&&(!q||[a.no,a.nama,a.npp,a.unit,a.jabatan].join(' ').toLowerCase().includes(q)))};
+function tblAnggota(){const L=filtAnggota();
+  $('#gTbl').innerHTML=L.length?`<table class="list"><tr><th>No. Anggota</th><th>Nama</th><th>NPP</th><th>Unit kerja</th><th>Jabatan</th><th>Status</th>${can('anggota.kelola')?'<th></th>':''}</tr>${L.slice(0,1000).map(a=>`<tr><td class="mono">${esc(a.no)}</td><td>${esc(a.nama)}</td><td>${esc(a.npp)}</td><td>${esc(a.unit)}</td><td>${esc(a.jabatan)}</td><td><span class="pill ${pillAng(a.status)}">${esc(a.status)}</span></td>${can('anggota.kelola')?`<td style="white-space:nowrap"><button class="btn sm" onclick="formAnggota('${a.id}')">Ubah</button> <button class="btn sm danger" onclick="delAnggota('${a.id}')">Hapus</button></td>`:''}</tr>`).join('')}</table><div style="padding:8px 12px;color:var(--muted);font-size:12.5px">${L.length} anggota${L.length>1000?' (menampilkan 1.000 pertama — gunakan pencarian)':''}</div>`:'<div class="empty">Tidak ada anggota yang cocok.</div>'}
+function formAnggota(id){const a=id?S.anggota.find(x=>x.id===id):{no:'',nama:'',npp:'',unit:'',jabatan:'',status:'Aktif'};if(a.status==='Keluar')a.status='Nonaktif';
+  openModal(`<h2>${id?'Ubah anggota':'Tambah anggota'}</h2><form id="af"><div class="two"><div class="fld"><label for="a_no">No. Anggota</label><input type="text" id="a_no" value="${esc(a.no)}"></div><div class="fld"><label for="a_nm">Nama</label><input type="text" id="a_nm" value="${esc(a.nama)}"></div></div>
+   <div class="two"><div class="fld"><label for="a_np">NPP (PERUMDA)</label><input type="text" id="a_np" value="${esc(a.npp)}"></div><div class="fld"><label for="a_un">Unit kerja</label><input type="text" id="a_un" value="${esc(a.unit)}"></div></div>
+   <div class="two"><div class="fld"><label for="a_jb">Jabatan</label><input type="text" id="a_jb" value="${esc(a.jabatan)}"></div><div class="fld"><label for="a_st">Status</label><select id="a_st">${ST_ANG.map(s=>`<option ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+   ${(a.riwayat||[]).length?`<details style="margin-bottom:10px"><summary style="cursor:pointer;color:var(--acc)">Riwayat perubahan (${a.riwayat.length})${a.sumber?' · tersambung ke aplikasi KORTIPA':''}</summary><ol class="hist">${a.riwayat.slice().reverse().map(h=>`<li><b>${esc(h.aksi)}</b> <small>${fmtWaktu(h.ts)} · ${esc(h.oleh||'')}</small></li>`).join('')}</ol></details>`:''}<div class="err" id="aerr" role="alert"></div><div class="row" style="justify-content:flex-end"><button type="button" class="btn" onclick="closeModal()">Batal</button><button class="btn pri" type="submit">Simpan</button></div></form>`);
+  $('#a_no').focus();
+  onSubmit('#af',async()=>{const r={no:$('#a_no').value,nama:$('#a_nm').value,npp:$('#a_np').value,unit:$('#a_un').value,jabatan:$('#a_jb').value,status:$('#a_st').value};
+    try{const x=id?await api('PUT','anggota/'+id,r):await api('POST','anggota',r);upsert(S.anggota,x);S.anggota.sort((p,q)=>p.nama.localeCompare(q.nama));refreshDatalist();closeModal();render();toast('Data anggota tersimpan')}catch(e){$('#aerr').textContent=e.message}})}
+function delAnggota(id){const a=S.anggota.find(x=>x.id===id);if(!a||!confirm(`Hapus anggota ${a.nama} (No. ${a.no})?\nNaskah yang sudah dibuat tidak berubah. Sebaiknya ubah status menjadi "Nonaktif" bila anggota berhenti.`))return;
+  act(async()=>{await api('DELETE','anggota/'+id);S.anggota=S.anggota.filter(x=>x.id!==id);refreshDatalist();render()})}
+function csvAnggota(){download(new Blob([toCSV([['No. Anggota','Nama','NPP','Unit kerja','Jabatan','Status'],...filtAnggota().map(a=>[a.no,a.nama,a.npp,a.unit,a.jabatan,a.status])])],{type:'text/csv'}),'data-anggota-kortipa.csv')}
+
+/* ---- Impor: baca berkas → pilih tabel & kolom → simpan ---- */
+const IMP_FIELDS=[['no','No. Anggota',true,/^(no|nomor|kode|id)[\s._-]*(anggota|agt|ang)\b|^no[\s._-]?ang|^noang|^id[\s._-]?anggota|^nomor[\s._-]?keanggotaan|^member[\s._-]?(no|id)/i],
+  ['nama','Nama',true,/^nama([\s._-]*(anggota|lengkap|karyawan|pegawai))?$|^name$|^nama/i],['npp','NPP',false,/\bnpp\b|\bnip\b|no[\s._-]*(induk|pegawai|karyawan)|nik[\s._-]*(pegawai|karyawan)/i],
+  ['unit','Unit kerja',false,/unit|bagian|divisi|satuan[\s._-]*kerja|departemen|seksi/i],['jabatan','Jabatan',false,/jabatan|posisi|golongan/i],['status','Status',false,/status|keaktifan|aktif/i]];
+let IMP=null;
+function bacaImpor(f){if(f.size>40e6){alert('Berkas terlalu besar (maks. 40 MB).');return}
+  act(async()=>{toast('Membaca berkas…');const r=await api('POST','anggota/baca',{name:f.name,data:await fileToDataURL(f)});
+    // pilih tabel yang paling mungkin berisi anggota
+    const score=s=>{const h=(s.rows[0]||[]).join(' ');return (/anggota/i.test(s.name)?5:0)+(IMP_FIELDS[0][3].test(h)?0:0)+(s.rows[0]||[]).filter(c=>IMP_FIELDS.some(x=>x[3].test(String(c)))).length};
+    IMP={pad:0,file:f.name,sheets:r.sheets,si:r.sheets.indexOf([...r.sheets].sort((a,b)=>score(b)-score(a))[0]),hdr:0};dlgImpor()})}
+function guessHeader(rows){for(let i=0;i<Math.min(rows.length,15);i++){const hit=rows[i].filter(c=>IMP_FIELDS.some(x=>x[3].test(String(c).trim()))).length;if(hit>=2)return i}return 0}
+function dlgImpor(keepMap){const s=IMP.sheets[IMP.si];if(!keepMap){IMP.hdr=guessHeader(s.rows);IMP.map={}}
+  const H=s.rows[IMP.hdr].map((c,i)=>String(c||'').trim()||('Kolom '+(i+1)));
+  if(!keepMap)IMP_FIELDS.forEach(([k,,,re])=>{const i=H.findIndex((h,j)=>re.test(h)&&!Object.values(IMP.map).includes(j));IMP.map[k]=i});
+  if(!keepMap&&IMP.map.no<0){const data0=s.rows.slice(IMP.hdr+1);
+    const i=H.findIndex((h,j)=>{if(!/^(id|kode|no|nomor|code|member)$/i.test(h)||Object.values(IMP.map).includes(j))return false;
+      const v=data0.map(r=>String(r[j]??'').trim()).filter(Boolean);if(v.length<data0.length*0.9||new Set(v).size!==v.length)return false;
+      return !v.every((x,n)=>x===String(n+1))});   // bukan sekadar nomor urut 1,2,3…
+    IMP.map.no=i}
+  const data=s.rows.slice(IMP.hdr+1);const rows=data.map(r=>Object.fromEntries(IMP_FIELDS.map(([k])=>[k,IMP.map[k]>=0?String(r[IMP.map[k]]??'').trim():'']))).filter(r=>r.no||r.nama);
+  if(IMP.pad>0)rows.forEach(r=>{if(/^\d+$/.test(r.no))r.no=r.no.padStart(IMP.pad,'0')});
+  const ok=rows.filter(r=>r.no&&r.nama);IMP.rows=ok;const numOnly=ok.length&&ok.every(r=>/^\d+$/.test(r.no));
+  const exist=new Set(S.anggota.map(a=>a.no));const baru=ok.filter(r=>!exist.has(r.no.replace(/\.0$/,''))).length;
+  openModal(`<h2>Impor data anggota</h2><p class="sub" style="margin-bottom:10px">Berkas: <b>${esc(IMP.file)}</b></p>
+   <div class="two">${IMP.sheets.length>1?`<div class="fld"><label for="i_sh">Tabel / sheet</label><select id="i_sh">${IMP.sheets.map((x,i)=>`<option value="${i}" ${i===IMP.si?'selected':''}>${esc(x.name)} (${x.rows.length-1} baris)</option>`).join('')}</select></div>`:''}
+   <div class="fld"><label for="i_hd">Baris judul kolom</label><select id="i_hd">${s.rows.slice(0,15).map((r,i)=>`<option value="${i}" ${i===IMP.hdr?'selected':''}>Baris ${i+1}: ${esc(r.slice(0,4).join(' | ').slice(0,60))}</option>`).join('')}</select></div></div>
+   <div class="sec" style="font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;margin:8px 0 6px">Cocokkan kolom</div>
+   <div class="two">${IMP_FIELDS.map(([k,l,req])=>`<div class="fld"><label for="i_${k}">${l}${req?' <span style="color:var(--bad)">*</span>':''}</label><select id="i_${k}" data-f="${k}"><option value="-1">— tidak ada —</option>${H.map((h,i)=>`<option value="${i}" ${IMP.map[k]===i?'selected':''}>${esc(h)}</option>`).join('')}</select></div>`).join('')}</div>
+   <div class="sec" style="font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;margin:8px 0 6px">Pratinjau (${ok.length} anggota valid${rows.length-ok.length?`, ${rows.length-ok.length} baris dilewati karena No./Nama kosong`:''})</div>
+   <div style="max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:8px"><table class="list"><tr>${IMP_FIELDS.map(f=>`<th>${f[1]}</th>`).join('')}</tr>${ok.slice(0,8).map(r=>`<tr>${IMP_FIELDS.map(([k])=>`<td>${esc(r[k])}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="6" class="empty">Pilih kolom No. Anggota dan Nama.</td></tr>'}</table></div>
+   ${numOnly||IMP.pad?`<div class="fld inl" style="margin-top:10px"><label for="i_pad">Lengkapi nol di depan No. Anggota hingga</label><select id="i_pad" style="width:auto">${[0,3,4,5,6].map(n=>`<option value="${n}" ${IMP.pad===n?'selected':''}>${n?n+' digit (mis. '+'1'.padStart(n,'0')+')':'tidak diubah'}</option>`).join('')}</select></div><small style="color:var(--muted)">Excel sering membuang nol di depan (0012 → 12). Samakan dengan format nomor anggota KORTIPA.</small>`:''}
+   <div class="fld" style="margin-top:10px"><label>Cara impor</label><label style="font-weight:400"><input type="radio" name="i_md" value="gabung" checked> Gabungkan — tambah anggota baru (${baru}) dan perbarui yang No. Anggota-nya sudah ada (${ok.length-baru})</label><label style="font-weight:400"><input type="radio" name="i_md" value="ganti"> Ganti semua — hapus ${S.anggota.length} data lama, lalu isi dengan data berkas ini</label></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Batal</button><button class="btn pri" id="i_go" ${ok.length?'':'disabled'}>Impor ${ok.length} anggota</button></div>`,true);
+  if($('#i_sh'))$('#i_sh').onchange=e=>{IMP.si=+e.target.value;dlgImpor()};
+  $('#i_hd').onchange=e=>{IMP.hdr=+e.target.value;IMP.map={};const H2=s.rows[IMP.hdr].map(c=>String(c||'').trim());IMP_FIELDS.forEach(([k,,,re])=>{IMP.map[k]=H2.findIndex(h=>re.test(h))});dlgImpor(true)};
+  $$('[data-f]').forEach(el=>el.onchange=()=>{IMP.map[el.dataset.f]=+el.value;dlgImpor(true)});
+  if($('#i_pad'))$('#i_pad').onchange=e=>{IMP.pad=+e.target.value;dlgImpor(true)};
+  $('#i_go').onclick=()=>{const mode=$('input[name=i_md]:checked').value;if(mode==='ganti'&&S.anggota.length&&!confirm(`Hapus ${S.anggota.length} data anggota lama dan ganti dengan ${ok.length} data dari berkas?`))return;
+    act(async()=>{const r=await api('POST','anggota/impor',{rows:IMP.rows,mode});S.anggota=r.anggota.sort((p,q)=>p.nama.localeCompare(q.nama));refreshDatalist();closeModal();go('anggota');toast(`Impor selesai: ${r.baru} baru, ${r.ubah} diperbarui`)})}}
+
+/* ================= Sambungan ke aplikasi KORTIPA ================= */
+let SYNC=null;
+function tplPPA(){const d=defaultData('perjanjian_pinjaman');const u=S.settings.unit.find(x=>x.k==='USP');if(u)d.unit=u.k;const k=S.settings.klas.find(x=>x.k==='04');if(k)d.kode=k.k;return d}
+async function refreshData(){const b=await api('GET','bootstrap');S.naskah=b.naskah;S.masuk=b.masuk;S.anggota=b.anggota||[];S.counters=b.counters||{};refreshDatalist()}
+function syncCard(){return `<div class="card" style="margin-top:14px" id="syncCard"><h2>Sambungan ke aplikasi KORTIPA</h2>
+  <p class="sub" style="margin-bottom:10px">e-Naskah membaca folder <code>data</code> aplikasi KORTIPA secara berkala (<b>hanya membaca</b>, tidak mengubah apa pun di aplikasi tersebut):<br>
+  • <b>members.json</b> → anggota baru ditambahkan, perubahan nama/status dicatat di riwayat anggota.<br>
+  • <b>applications.json</b> → setiap pengajuan pinjaman yang <b>disetujui</b> otomatis dibuatkan konsep <b>Perjanjian Pinjaman Anggota</b> untuk diperiksa & difinalkan Sekretaris.</p>
+  <div id="syncBody"><p class="sub">Memuat…</p></div></div>`}
+function loadSync(){act(async()=>{SYNC=await api('GET','sinkron');drawSync()})}
+function drawSync(){const c=SYNC.cfg,L=SYNC.log||[];const el=$('#syncBody');if(!el)return;
+  el.innerHTML=`<div class="fld"><label for="sy_f">Lokasi folder <code>data</code> aplikasi KORTIPA di komputer ini</label><div class="row"><input type="text" id="sy_f" class="grow mono" style="width:auto" value="${esc(c.folder)}" placeholder="mis. C:\\Users\\Anggaran\\Documents\\kortipa\\data"><button class="btn" id="sy_t">Uji folder</button></div>
+   <small>Salin alamat folder dari File Explorer (klik bilah alamat → Ctrl+C). Folder ini berisi members.json, applications.json, dst.</small></div><div id="sy_res"></div>
+   <div class="row" style="gap:18px;margin:6px 0 10px"><label class="row" style="gap:6px;font-weight:400"><input type="checkbox" id="sy_a" ${c.aktif?'checked':''}> Sinkron otomatis</label>
+   <label class="row" style="gap:6px;font-weight:400">setiap <select id="sy_i" style="width:auto">${[1,5,15,30,60].map(n=>`<option value="${n}" ${+c.interval===n?'selected':''}>${n} menit</option>`).join('')}</select></label>
+   <label class="row" style="gap:6px;font-weight:400"><input type="checkbox" id="sy_k" ${c.buatKonsep?'checked':''}> Buat konsep perjanjian untuk pinjaman yang disetujui</label></div>
+   <div class="row"><button class="btn pri" id="sy_s">Simpan</button><button class="btn" id="sy_r">Sinkronkan sekarang</button><span class="grow"></span>${c.last?`<span class="pill ${c.last.ok?'Terkirim':'Dibatalkan'}">${c.last.ok?'Berhasil':'Gagal'}</span> <small style="color:var(--muted)">terakhir ${fmtWaktu(c.last.ts)}</small>`:''}</div>
+   ${L.length?`<h3>Riwayat sinkronisasi</h3><table class="list"><tr><th>Waktu</th><th>Oleh</th><th>Hasil</th></tr>${L.slice(0,15).map(x=>`<tr><td style="white-space:nowrap">${fmtWaktu(x.ts)}</td><td>${esc(x.oleh)}</td><td><span style="color:${x.ok?'inherit':'var(--bad)'}">${esc(x.ringkas)}</span>${(x.detail||[]).length?`<details><summary style="cursor:pointer;color:var(--acc)">rincian (${x.detail.length})</summary><ul style="margin:4px 0;padding-left:18px;font-size:12.5px">${x.detail.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></details>`:''}</td></tr>`).join('')}</table>`:''}`;
+  const val=()=>({folder:$('#sy_f').value.trim().replace(/^"|"$/g,''),aktif:$('#sy_a').checked,interval:+$('#sy_i').value,buatKonsep:$('#sy_k').checked,tplPPA:tplPPA()});
+  $('#sy_t').onclick=()=>act(async()=>{const r=await api('POST','sinkron/uji',{folder:val().folder});
+    $('#sy_res').innerHTML=`<div class="okmsg">Folder ditemukan: <code>${esc(r.folder)}</code><br>members.json: <b>${esc(r['members.json'])}</b> anggota · applications.json: <b>${esc(r['applications.json']??'tidak ada')}</b> pengajuan · loan_payments.json: <b>${esc(r['loan_payments.json']??'tidak ada')}</b> pembayaran</div>`});
+  $('#sy_s').onclick=()=>act(async()=>{const r=await api('PUT','sinkron',val());SYNC.cfg=r.cfg;drawSync();toast(r.cfg.aktif?`Sinkron otomatis aktif tiap ${r.cfg.interval} menit`:'Pengaturan sinkron disimpan')});
+  $('#sy_r').onclick=()=>act(async()=>{$('#sy_r').disabled=true;$('#sy_r').textContent='Menyinkronkan…';
+    try{await api('PUT','sinkron',val());const r=await api('POST','sinkron/jalankan',{tplPPA:tplPPA()});await refreshData();SYNC=await api('GET','sinkron');drawSync();toast(r.ok?r.ringkas:'Gagal: '+r.ringkas)}
+    finally{const b=$('#sy_r');if(b){b.disabled=false;b.textContent='Sinkronkan sekarang'}}})}
+// perbarui data di latar setiap 2 menit agar hasil sinkron otomatis langsung terlihat
+setInterval(()=>{if(!ME||!S||document.hidden)return;if(view==='editor'||$('#modal').classList.contains('on'))return;
+  refreshData().then(()=>{if(['dasbor','arsip','anggota'].includes(view))render()}).catch(()=>{})},120000);
+
+/* ================= Pengaturan ================= */
+let _stT;
+function saveSettings(){clearTimeout(_stT);_stT=setTimeout(()=>act(()=>api('PUT','settings',S.settings)),500)}
+function listEditor(key,cols){const arr=S.settings[key];
+  return `<table class="list ledit"><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr>${arr.map((r,i)=>`<tr>${cols.map(c=>`<td${key==='pejabat'&&c[0]==='nama'?' style="min-width:230px"':''}><input type="text" value="${esc(r[c[0]])}" data-list="${key}" data-i="${i}" data-c="${c[0]}" aria-label="${c[1]}" ${key==='pejabat'&&c[0]==='nama'?memberAttrs()+' data-member="1"':''}></td>`).join('')}<td><button class="btn sm danger" onclick="rmRow('${key}',${i})" aria-label="Hapus baris">✕</button></td></tr>`).join('')}</table><button class="btn sm" style="margin-top:6px" onclick="addRow('${key}')">+ Tambah baris</button>`}
+function addRow(k){S.settings[k].push({});saveSettings();render()}
+function rmRow(k,i){S.settings[k].splice(i,1);saveSettings();render()}
+function vPengaturan(m){const st=S.settings;
+  const F=(k,l,ph='')=>`<div class="fld"><label for="s_${k}">${l}</label><input type="text" id="s_${k}" data-s="${k}" value="${esc(st[k])}" placeholder="${esc(ph)}"></div>`;
+  const bak=can('data.cadangan')?`<div class="card" style="margin-top:14px"><h2>Cadangan data</h2><p class="sub">Server juga membuat salinan otomatis harian di folder <code>data/backup/</code> (30 hari terakhir). Berkas cadangan berisi seluruh data <b>termasuk akun pengguna</b> — simpan di tempat aman.</p>
+   <div class="row"><button class="btn pri" onclick="backup()">Unduh cadangan (.json)</button><label class="btn" for="restoreFile">Pulihkan dari cadangan…</label><input type="file" id="restoreFile" accept=".json" style="display:none"><span class="grow"></span><button class="btn danger" onclick="resetAll()">Hapus semua data arsip</button></div></div>`:'';
+  if(!can('pengaturan.kelola')){m.innerHTML=`<h1>Pengaturan</h1>${bak}`;bindBak();return}
+  m.innerHTML=`<h1>Pengaturan</h1><p class="sub">Identitas kop surat, pejabat, unit kerja, klasifikasi arsip, dan format penomoran. Perubahan tersimpan otomatis.</p>
+  <div class="grid2"><div class="card"><h2>Kop surat &amp; identitas</h2>${F('nama','Nama instansi (baris 1 kop)')}${F('sub','Baris 2 kop')}${F('badanHukum','Nomor & tanggal badan hukum')}${F('alamat','Alamat')}${F('kontak','Telepon / pos-el / laman')}
+   ${F('namaPendek','Nama lengkap dalam kalimat')}${F('sebutan','Sebutan pada judul Keputusan/Peraturan (huruf kapital)')}
+   <div class="two">${F('singkatan','Singkatan pada nomor {instansi}')}${F('kota','Kota tempat penandatanganan')}</div>${F('labelNip','Label nomor pegawai (NPP/NIK/NIP)')}
+   <div class="fld"><label for="s_logo">Logo kop (PNG/JPG)</label><div class="row">${st.logo?`<img src="${st.logo}" alt="Logo" style="height:48px">`:''}<input type="file" id="s_logo" accept="image/*" style="width:auto">${st.logo?'<button class="btn sm danger" onclick="S.settings.logo=\'\';saveSettings();render()">Hapus logo</button>':''}</div></div>
+   <h3>Pratinjau kop</h3><div style="background:#d9dee4;padding:10px;border-radius:8px;overflow:hidden"><div class="page" style="min-height:0;zoom:.55;padding:1cm">${kopHTML(st)}</div></div></div>
+  <div class="card"><h2>Pejabat penanda tangan</h2>${S.anggota.length?'<p class="sub" style="margin-bottom:8px">Ketik/pilih nama dari Data Anggota — No. Anggota terisi otomatis.</p>':'<p class="sub" style="margin-bottom:8px">Impor <a href="#" onclick="go(\'anggota\');return false">Data Anggota</a> agar nama bisa dipilih dari daftar dan No. Anggota terisi otomatis.</p>'}${listEditor('pejabat',[['jab','Jabatan'],['nama','Nama'],['nip',st.labelNip]])}
+   <h2 style="margin-top:18px">Unit pengolah</h2>${listEditor('unit',[['k','Kode {unit}'],['n','Nama unit']])}</div></div>
+  <div class="grid2" style="margin-top:14px"><div class="card"><h2>Kode klasifikasi arsip</h2><p class="sub" style="margin-bottom:8px">Daftar contoh — sesuaikan dengan pedoman klasifikasi arsip yang berlaku di perusahaan.</p>${listEditor('klas',[['k','Kode {kode}'],['n','Uraian']])}</div>
+  <div class="card"><h2>Format penomoran</h2><p class="sub" style="margin-bottom:8px">Token: <code>{kode}</code> klasifikasi · <code>{urut}</code> nomor urut (reset tiap tahun per jenis) · <code>{unit}</code> · <code>{instansi}</code> · <code>{jenis}</code> kode jenis · <code>{bulan}</code> romawi · <code>{tahun}</code>.</p>
+   <table class="list ledit"><tr><th>Jenis</th><th>Kode jenis</th><th>Format</th></tr>${Object.entries(T).map(([j,t])=>`<tr><td>${esc(t.nama)}</td><td style="width:110px"><input type="text" data-kj="${j}" value="${esc(kodeJenis(j))}" aria-label="Kode jenis ${esc(t.nama)}"></td><td><input type="text" class="mono" data-fmt="${j}" value="${esc(fmtJenis(j))}" aria-label="Format nomor ${esc(t.nama)}"><small class="mono" style="color:var(--muted)" id="ex_${j}">${esc(buildNomor(j,defaultData(j),7))}</small></td></tr>`).join('')}</table></div></div>${syncCard()}${bak}`;
+  $$('[data-s]',m).forEach(el=>el.addEventListener('input',()=>{st[el.dataset.s]=el.value;saveSettings()}));
+  $$('[data-list]',m).forEach(el=>el.addEventListener('input',()=>{const row=st[el.dataset.list][+el.dataset.i];
+    if(el.dataset.member){const a=pickMember(el.value),nipEl=el.closest('tr').querySelector('[data-c=nip]');
+      if(a){el.value=a.nama;row.nip=a.no;if(nipEl)nipEl.value=a.no;toast(`${a.nama} — No. Anggota ${a.no}${a.status!=='Aktif'?` (status: ${a.status})`:''}`)}
+      else{if(staleNo(el.value,row.nip)){row.nip='';if(nipEl)nipEl.value=''}if(!row.nip)dupWarn(el.value)}}
+    row[el.dataset.c]=el.value;saveSettings()}));
+  const ex=j=>{$('#ex_'+j).textContent=buildNomor(j,defaultData(j),7)};
+  $$('[data-kj]',m).forEach(el=>el.addEventListener('input',()=>{st.kj[el.dataset.kj]=el.value.trim();saveSettings();ex(el.dataset.kj)}));
+  $$('[data-fmt]',m).forEach(el=>el.addEventListener('input',()=>{st.fmt[el.dataset.fmt]=el.value.trim();saveSettings();ex(el.dataset.fmt)}));
+  $('#s_logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1.5e6){alert('Logo terlalu besar (maks. 1,5 MB).');return}st.logo=await fileToDataURL(f);saveSettings();render()};
+  loadSync();
+  bindBak()}
+function bindBak(){const r=$('#restoreFile');if(r)r.onchange=e=>restore(e.target.files[0])}
+function backup(){act(async()=>{const o=await api('GET','backup');download(new Blob([JSON.stringify(o)],{type:'application/json'}),`cadangan-e-naskah-${today()}.json`);toast('Cadangan diunduh')})}
+function restore(f){if(!f)return;act(async()=>{const o=JSON.parse(await f.text());const st=o.versi===2?o:o.state;if(!st||!st.naskah)throw new Error('Berkas bukan cadangan e-Naskah');
+  if(!confirm(`Pulihkan cadangan tanggal ${o.dibuat||'?'}?\nData arsip saat ini akan DIGANTI (${st.naskah.length} naskah, ${(st.masuk||[]).length} surat masuk)${o.versi===2?', termasuk akun pengguna':''}.`))return;
+  await api('POST','restore',o);toast('Data dipulihkan');await loadAll()})}
+function resetAll(){if(prompt('Seluruh naskah, surat masuk, lampiran, dan template akan dihapus (akun & pengaturan tetap).\nKetik HAPUS untuk melanjutkan:')!=='HAPUS')return;
+  act(async()=>{await api('POST','reset',{konfirmasi:'HAPUS'});toast('Data arsip dihapus');await loadAll()})}
+
+/* ================= Mulai ================= */
+function normSettings(s){const o=Object.assign(clone(DEF_SETTINGS),s||{});o.fmt=o.fmt||{};o.kj=o.kj||{};return o}
+async function loadAll(){
+  const b=await api('GET','bootstrap');ME=b.me;PERMS=b.perms;ROLESDEF=b.roles;
+  if(ME.mustChange)return showForceChange();
+  S={settings:normSettings(b.settings),naskah:b.naskah,masuk:b.masuk,presets:b.presets,counters:b.counters||{},resetPending:b.resetPending||0,anggota:b.anggota||[]};refreshDatalist();
+  if(!b.settings&&can('pengaturan.kelola'))api('PUT','settings',S.settings).catch(()=>{});
+  $('#auth').style.display='none';$('.app').style.display='';renderSidebar();cur=null;go('dasbor')}
+window.addEventListener('beforeunload',e=>{if(view==='editor'&&cur&&cur.dirty){e.preventDefault();e.returnValue=''}});
+(async()=>{$('#docCss').textContent=DOC_CSS;
+  if(!location.protocol.startsWith('http')){authShell(`<h2>Jalankan lewat server</h2><p>Aplikasi ini memerlukan server Python agar login dan hak akses berfungsi.</p><p>Di VS Code, buka folder aplikasi lalu tekan <b>F5</b>, atau jalankan di terminal:</p><pre>python app.py</pre><p>Kemudian buka <b>http://127.0.0.1:8000</b>.</p>`);return}
+  try{const p=await (await fetch('/api/ping')).json();if(p.auth)await loadAll();else showLogin()}catch(e){authShell(`<h2>Server tidak terhubung</h2><p>Pastikan <code>python app.py</code> masih berjalan di terminal VS Code, lalu muat ulang halaman ini.</p>`)}})();
+
+</script>
+</body>
+</html>

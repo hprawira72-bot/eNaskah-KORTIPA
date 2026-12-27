@@ -1,0 +1,22 @@
+# Data aplikasi (berisi naskah, anggota, akun pengguna) — jangan pernah diunggah
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+cadangan-*.json
+
+# Rahasia & lingkungan lokal
+.env
+.env.*
+venv/
+.venv/
+
+# Hasil build / sementara
+__pycache__/
+*.pyc
+*.tmp
+*.zip
+.DS_Store
+Thumbs.db

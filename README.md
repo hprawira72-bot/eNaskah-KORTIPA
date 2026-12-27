@@ -1,1 +1,103 @@
-# eNaskah-KORTIPA
+# e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Karyawan PERUMDA Tirta Patriot
+
+Aplikasi lokal untuk membuat naskah koperasi dari template, memberi nomor otomatis, mengarsipkan
+naskah keluar, dan mencatat agenda surat masuk beserta lembar disposisi, dengan login dan hak akses per peran.
+
+## Menjalankan dengan VS Code
+
+1. Pasang **Python 3.8+** (python.org) dan ekstensi **Python** (Microsoft) di VS Code.
+2. **File → Open Folder…** lalu pilih folder yang berisi `app.py` ini.
+3. Tekan **F5** → **"Jalankan e-Naskah"**, atau di terminal VS Code:
+   ```
+   python app.py
+   ```
+4. Browser terbuka di **http://127.0.0.1:8001**. Hentikan dengan **Ctrl+C**.
+
+Tidak perlu `pip install` apa pun. Opsi: `python app.py --port 8080`, `python app.py --lan`
+(akses dari komputer lain di jaringan kantor).
+
+## Login & hak akses
+
+Akun awal: **`superadmin`** / **`adminsuper1234`**, segera ganti setelah masuk.
+Peran: Super Admin, Ketua, Sekretaris, Bendahara/Pengurus Unit, Staf/Karyawan Koperasi, dan Pengawas.
+Rincian ada di **MATRIKS-HAK-AKSES.md** dan menu **Matriks Hak Akses**.
+
+- Password minimal 6 karakter, kombinasi huruf dan angka. Ada tombol 👁 untuk menampilkan password.
+- **Lupa password:** klik *Lupa password?* di halaman masuk, lalu Super Admin memberi password sementara.
+- **Super Admin lupa password:** `python app.py --reset-password superadmin`
+
+## Data anggota
+
+Menu **Data Anggota** menyimpan daftar anggota (No. Anggota, nama, NPP, unit kerja, jabatan, status).
+Klik **Impor dari aplikasi KORTIPA lama**, lalu pilih berkas ekspor atau database anggota:
+
+- **Excel** (`.xlsx`), **CSV** (pemisah koma atau titik koma), **database SQLite** (`.db`/`.sqlite`), atau **JSON**
+- Tabel dan kolom nama/nomor anggota dikenali otomatis, dan bisa dipilih manual bila perlu
+- Bisa **digabung** (perbarui berdasarkan No. Anggota) atau **ganti semua**
+- Ada opsi melengkapi nol di depan (Excel sering mengubah `0012` menjadi `12`)
+
+Setelah diimpor, kolom nama di **Pengaturan → Pejabat penanda tangan** dan di template berubah menjadi dropdown.
+Contohnya penanda tangan, peminjam di Perjanjian Pinjaman, anggota di Surat Keterangan, dan notulis.
+Saat nama dipilih, **No. Anggota terisi otomatis**. Untuk peminjam, NPP dan unit kerja juga ikut terisi.
+Status mengikuti aplikasi lama: **Aktif**, **Perlu verifikasi**, dan **Nonaktif**. Dropdown menampilkan anggota Aktif dan Perlu verifikasi (dengan keterangan), sedangkan anggota Nonaktif tidak ditampilkan.
+Berkas `members.json` dari aplikasi KORTIPA lama dikenali otomatis (kolom `id` → No. Anggota, `name` → Nama, `status` → Status).
+Kolom pribadi seperti NIK, telepon, alamat, dan rekening bank **tidak diimpor**.
+
+## Sambungan otomatis ke aplikasi KORTIPA
+
+Di **Pengaturan → Sambungan ke aplikasi KORTIPA** (khusus Super Admin), isi lokasi folder `data` milik aplikasi KORTIPA,
+misalnya `C:\Users\Anggaran\Documents\kortipa\data`. Lalu klik **Uji folder**, centang **Sinkron otomatis**, dan klik **Simpan**.
+
+e-Naskah membaca folder itu setiap 1–60 menit, sesuai pilihan. **Hanya membaca, tidak mengubah apa pun** di aplikasi KORTIPA.
+
+| Sumber | Yang terjadi di e-Naskah |
+|---|---|
+| `members.json` | Anggota baru ditambahkan. Perubahan **nama/status** (Aktif / Perlu verifikasi / Nonaktif) diperbarui dan dicatat di riwayat anggota. NPP/unit/jabatan yang diisi di e-Naskah tidak ditimpa. |
+| `applications.json` | Setiap pengajuan pinjaman yang **Disetujui / Dicairkan** otomatis dibuatkan **konsep Perjanjian Pinjaman Anggota**: nama, No. Anggota, jumlah, jangka waktu, jasa, dan tujuan terisi. Konsep muncul di Dasbor Sekretaris untuk diperiksa & difinalkan. |
+| Status pengajuan berubah | Dicatat di riwayat perjanjian terkait. Jika **Lunas**, diberi catatan bahwa Surat Keterangan Lunas dapat dibuat. |
+
+Pengamanan:
+- Pengajuan yang menunggu, ditolak, dibatalkan, atau sudah lunas tidak dibuatkan konsep.
+- Kolom yang tidak dikenali tidak ditebak: pengajuan dilewati dan dicatat di **Riwayat sinkronisasi**.
+- Jasa > 3 dianggap % per tahun lalu dikonversi ke % per bulan, dengan catatan untuk diperiksa.
+- Jika berkas sedang ditulis aplikasi KORTIPA, sinkron dicoba lagi pada jadwal berikutnya.
+- e-Naskah harus berjalan di **komputer yang sama** dengan folder data aplikasi KORTIPA. Pengguna lain bisa membuka e-Naskah lewat jaringan (`python app.py --lan`).
+
+## Template (17 jenis)
+
+| Kelompok | Template |
+|---|---|
+| Naskah Pengurus | Peraturan Khusus, Keputusan Pengurus, Surat Edaran Pengurus, Surat Tugas |
+| Korespondensi | Surat Keluar, Surat Undangan (termasuk RAT), Memo Internal |
+| Keanggotaan & Simpan Pinjam | Surat Keterangan Anggota, Surat Keterangan Lunas, **Perjanjian Pinjaman Anggota** |
+| Naskah Khusus | Surat Kuasa, Berita Acara, Surat Pengantar, Pengumuman (mis. SHU), Laporan (termasuk LPJ Pengurus), Notula Rapat, **Perjanjian Kerja Sama** |
+
+Naskah pengurus dan surat keluar bisa ditandatangani **Ketua dan Sekretaris** bersama.
+Kosongkan "jabatan penanda tangan kedua" jika cukup satu tanda tangan.
+Format nomor bawaan: `001/SK-PENG/KORTIPA/XII/2026` (bisa diubah di Pengaturan).
+
+### Dasar hukum klausul perjanjian
+
+Klausul **Perjanjian Kerja Sama** dan **Perjanjian Pinjaman Anggota** disusun dengan merujuk:
+
+- KUHPerdata: Pasal 1313, 1320, 1338 (syarat sah & kebebasan berkontrak), 1754–1769 (pinjam-meminjam), dan 1266 (dikesampingkan untuk pengakhiran)
+- UU No. 25 Tahun 1992 tentang Perkoperasian beserta perubahannya, antara lain UU No. 6 Tahun 2023 (Cipta Kerja) dan UU No. 4 Tahun 2023 (P2SK). Koperasi yang hanya melayani anggota (*closed loop*) tetap diawasi Kementerian Koperasi.
+- PP No. 7 Tahun 2021 tentang Kemudahan, Pelindungan, dan Pemberdayaan Koperasi dan UMKM (kerja sama/kemitraan)
+- PP No. 36 Tahun 2021 tentang Pengupahan beserta perubahannya: potong gaji untuk cicilan utang harus berdasarkan perjanjian tertulis, dan total potongan paling banyak 50% upah
+- Permenkop UKM No. 8 Tahun 2023 tentang Usaha Simpan Pinjam oleh Koperasi: bunga pinjaman paling tinggi 24% per tahun. Aplikasi memberi peringatan bila jasa melebihi batas ini.
+- UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, dan UU No. 10 Tahun 2020 tentang Bea Meterai (meterai Rp10.000)
+- Anggaran Dasar, ART, dan Peraturan Khusus KORTIPA
+
+> **Penting:** template ini bukan nasihat hukum. Mohon ditelaah bagian hukum/notaris sebelum dipakai.
+> RUU Perkoperasian baru sedang dibahas DPR (ditargetkan terbit Januari 2027). Bila sudah diundangkan,
+> perbarui daftar "Dasar hukum" di kedua template perjanjian.
+
+## Data
+
+`data/kortipa.db` (SQLite) dan salinan otomatis harian di `data/backup/` (30 hari terakhir).
+Menu **Pengaturan → Unduh cadangan** menghasilkan satu berkas `.json` berisi semuanya.
+
+## Yang perlu disesuaikan dulu (menu Pengaturan)
+
+Nomor badan hukum, alamat sekretariat, logo, nama pengurus & pengawas, unit, kode klasifikasi,
+format nomor, serta isi Peraturan Khusus simpan pinjam (besaran simpanan, plafon, jasa, denda).
