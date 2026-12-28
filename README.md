@@ -63,6 +63,15 @@ Menu **Tanda Tangan Digital** (semua pengguna):
 - Ini **tanda tangan elektronik tidak tersertifikasi** (UU ITE & PP 71/2019), cocok untuk administrasi internal.
   Untuk dokumen dengan pihak luar yang butuh pembuktian kuat, gunakan TTE tersertifikasi dari PSrE resmi atau tanda tangan basah.
 
+## Logo
+
+Logo resmi KORTIPA (`assets/logo-kortipa.png`) sudah tertanam di aplikasi dan tampil otomatis di:
+- kop semua surat dan lembar disposisi;
+- bagian atas judul untuk naskah tanpa kop, seperti perjanjian;
+- halaman masuk dan halaman verifikasi QR.
+
+Di **Pengaturan → Logo pada surat**, logo bisa disembunyikan atau diganti dengan gambar lain.
+
 ## Dasar Akta & AD/ART
 
 Template dilengkapi dari **Akta Pendirian Nomor 02 tanggal 7 Juli 2011** (memuat Anggaran Dasar) dan
