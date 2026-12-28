@@ -299,7 +299,7 @@ def nk_view(u, r):
 
 def nk_edit(u, r):
     s = r.get("status")
-    if s == "Dibatalkan":
+    if s == "Dibatalkan" or r.get("ttdDigital"):     # naskah bertanda tangan elektronik dikunci
         return False
     if s != "Draf":
         return can(u, "naskah.nomor")
@@ -331,7 +331,9 @@ def mk_view(u, m):
 
 
 def public_user(u):
-    return {k: u.get(k) for k in ("username", "nama", "jabatan", "unit", "nip", "role", "aktif", "created", "lastLogin", "mustChange", "pw_default", "lockUntil")}
+    out = {k: u.get(k) for k in ("username", "nama", "jabatan", "unit", "nip", "role", "aktif", "created", "lastLogin", "mustChange", "pw_default", "lockUntil")}
+    out["adaTtd"] = bool(u.get("ttdImg"))
+    return out
 
 
 def build_nomor(rec):
@@ -522,6 +524,8 @@ def ep_naskah_update(h, u, b, nid):
         rec = db.get("naskah", nid)
         if not rec or not nk_view(u, rec):
             raise ApiError(404, "Naskah tidak ditemukan.")
+        if rec.get("ttdDigital"):
+            raise ApiError(403, "Naskah sudah ditandatangani secara elektronik sehingga isinya dikunci. Batalkan tanda tangan terlebih dahulu untuk mengoreksi.")
         if not nk_edit(u, rec):
             raise ApiError(403, "Naskah ini tidak dapat Anda ubah pada status " + rec["status"] + ".")
         _naskah_fields(rec, b)
@@ -1367,6 +1371,147 @@ def ep_sync_run(h, u, b):
     return run_sync(by=u["username"])
 
 
+# ======================================================================
+#  TANDA TANGAN ELEKTRONIK (spesimen, penandatanganan, verifikasi)
+# ======================================================================
+KODE_RE = re.compile(r"^[A-Z0-9]{5}-[A-Z0-9]{5}$")
+
+
+def _norm(s):
+    return re.sub(r"[^a-z0-9]", "", str(s or "").lower())
+
+
+def doc_hash(rec):
+    """Sidik digital isi naskah: berubah bila isi/nomor naskah diubah sedikit pun."""
+    payload = json.dumps({"jenis": rec.get("jenis"), "nomor": rec.get("nomor"), "data": rec.get("data")}, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def doc_slots(rec):
+    d = rec.get("data") or {}
+    out = {}
+    if (d.get("ttd_nama") or "").strip():
+        out["utama"] = {"nama": d.get("ttd_nama", ""), "jabatan": d.get("ttd_jab", ""), "nip": d.get("ttd_nip", "")}
+    if (d.get("t2_jab") or "").strip() and (d.get("t2_nama") or "").strip():
+        out["kedua"] = {"nama": d.get("t2_nama", ""), "jabatan": d.get("t2_jab", ""), "nip": d.get("t2_nip", "")}
+    return out
+
+
+def signer_match(u, sl):
+    if (u.get("nip") or "").strip() and (sl.get("nip") or "").strip():
+        return _norm(u["nip"]) == _norm(sl["nip"])
+    return bool(_norm(u.get("nama"))) and _norm(u.get("nama")) == _norm(sl.get("nama"))
+
+
+def ep_ttd_get(h, u, b):
+    return {"img": db.get("users", u["username"]).get("ttdImg") or ""}
+
+
+def ep_ttd_put(h, u, b):
+    img = str(b.get("img") or "")
+    if not re.match(r"^data:image/(png|jpeg);base64,", img):
+        raise ApiError(400, "Spesimen harus berupa gambar PNG atau JPG.")
+    if len(img) > 400_000:
+        raise ApiError(413, "Gambar tanda tangan terlalu besar (maks. ±300 KB). Perkecil atau potong gambarnya.")
+    with db.lock:
+        usr = db.get("users", u["username"])
+        usr["ttdImg"] = img
+        db.put("users", u["username"], usr)
+    db.log(u["username"], "Simpan spesimen tanda tangan")
+    return {"ok": True}
+
+
+def ep_ttd_delete(h, u, b):
+    with db.lock:
+        usr = db.get("users", u["username"])
+        usr.pop("ttdImg", None)
+        db.put("users", u["username"], usr)
+    db.log(u["username"], "Hapus spesimen tanda tangan")
+    return {"ok": True}
+
+
+def ep_naskah_ttd(h, u, b, nid):
+    slot = b.get("slot")
+    with db.lock:
+        rec = db.get("naskah", nid)
+        if not rec or not nk_view(u, rec):
+            raise ApiError(404, "Naskah tidak ditemukan.")
+        if rec.get("status") not in ("Final", "Terkirim"):
+            raise ApiError(400, "Naskah harus sudah Final (bernomor) sebelum ditandatangani secara elektronik.")
+        sl = doc_slots(rec).get(slot)
+        if not sl:
+            raise ApiError(400, "Penanda tangan pada naskah ini tidak ditemukan.")
+        if any(x.get("slot") == slot for x in rec.get("ttdDigital", [])):
+            raise ApiError(409, f"{sl['jabatan']} sudah menandatangani naskah ini.")
+        if not signer_match(u, sl):
+            raise ApiError(403, f"Hanya {sl['nama']} ({sl['jabatan']}) yang dapat menandatangani bagian ini. "
+                                "Pastikan nama/No. Anggota pada akun Anda sama dengan penanda tangan di naskah.")
+        usr = db.get("users", u["username"])
+        if not usr.get("ttdImg"):
+            raise ApiError(400, "Simpan spesimen tanda tangan Anda terlebih dahulu di menu Tanda Tangan Digital.")
+        if not check_pw(str(b.get("password") or ""), usr["pw"]):
+            db.log(u["username"], "Gagal tanda tangan elektronik", f"password salah — {rec.get('nomor')}", h.client_address[0])
+            raise ApiError(400, "Password salah. Tanda tangan dibatalkan.")
+        idx = db.kv_get("ttd_index", {}) or {}
+        while True:
+            raw = secrets.token_hex(5).upper()
+            kode = raw[:5] + "-" + raw[5:]
+            if kode not in idx:
+                break
+        entry = {"slot": slot, "nama": sl["nama"], "jabatan": sl["jabatan"], "nip": sl["nip"], "username": u["username"],
+                 "ts": time.time(), "kode": kode, "hash": doc_hash(rec), "img": usr["ttdImg"]}
+        rec.setdefault("ttdDigital", []).append(entry)
+        rec["riwayat"].append(hist(u, "Ditandatangani secara elektronik", f"{sl['jabatan']} · kode verifikasi {kode}"))
+        rec["updated"] = time.time() * 1000
+        db.put("naskah", nid, rec)
+        idx[kode] = nid
+        db.kv_set("ttd_index", idx)
+    db.log(u["username"], "Tanda tangan elektronik", f"{rec.get('nomor')} {rec.get('hal')} · {sl['jabatan']} · {kode}")
+    return rec
+
+
+def ep_naskah_ttd_batal(h, u, b, nid):
+    slot, alasan = b.get("slot"), str(b.get("alasan") or "").strip()[:500]
+    if not alasan:
+        raise ApiError(400, "Alasan pembatalan tanda tangan wajib diisi.")
+    with db.lock:
+        rec = db.get("naskah", nid)
+        if not rec or not nk_view(u, rec):
+            raise ApiError(404, "Naskah tidak ditemukan.")
+        e = next((x for x in rec.get("ttdDigital", []) if x.get("slot") == slot), None)
+        if not e:
+            raise ApiError(404, "Tanda tangan tidak ditemukan.")
+        if e.get("username") != u["username"] and not can(u, "pengguna.kelola"):
+            raise ApiError(403, "Hanya penanda tangan sendiri atau Super Admin yang dapat membatalkan tanda tangan.")
+        rec["ttdDigital"] = [x for x in rec["ttdDigital"] if x is not e]
+        rec["riwayat"].append(hist(u, f"Tanda tangan elektronik {e['jabatan']} dibatalkan", alasan))
+        rec["updated"] = time.time() * 1000
+        db.put("naskah", nid, rec)
+        idx = db.kv_get("ttd_index", {}) or {}
+        idx.pop(e["kode"], None)
+        db.kv_set("ttd_index", idx)
+    db.log(u["username"], "Batalkan tanda tangan elektronik", f"{rec.get('nomor')} · {e['jabatan']} · {e['kode']} · {alasan}")
+    return rec
+
+
+def ep_verifikasi(h, u, b, kode):
+    """Publik (tanpa login): untuk dipindai dari kode QR pada naskah."""
+    kode = kode.upper()
+    if not KODE_RE.match(kode):
+        return {"valid": False, "pesan": "Format kode verifikasi tidak dikenal."}
+    nid = (db.kv_get("ttd_index", {}) or {}).get(kode)
+    rec = db.get("naskah", nid) if nid else None
+    e = next((x for x in (rec or {}).get("ttdDigital", []) if x.get("kode") == kode), None)
+    if not rec or not e:
+        return {"valid": False, "pesan": "Kode tidak terdaftar, atau tanda tangan telah dibatalkan."}
+    st = settings()
+    return {"valid": True, "utuh": doc_hash(rec) == e["hash"], "instansi": st.get("namaPendek") or "KORTIPA",
+            "jenis": rec.get("jenis"), "nomor": rec.get("nomor"), "tanggal": rec.get("tanggal"), "hal": rec.get("hal"),
+            "status": rec.get("status"), "kode": kode,
+            "penandatangan": [{"nama": x["nama"], "jabatan": x["jabatan"], "ts": x["ts"], "kode": x["kode"], "ini": x is e}
+                              for x in rec.get("ttdDigital", [])]}
+
+
 SEG = r"([A-Za-z0-9_.-]{1,64})"
 ROUTES = [
     ("GET", r"/api/ping", ep_ping, False),
@@ -1405,6 +1550,12 @@ ROUTES = [
     ("PUT", r"/api/sinkron", ep_sync_put, True),
     ("POST", r"/api/sinkron/uji", ep_sync_test, True),
     ("POST", r"/api/sinkron/jalankan", ep_sync_run, True),
+    ("GET", r"/api/ttd-saya", ep_ttd_get, True),
+    ("PUT", r"/api/ttd-saya", ep_ttd_put, True),
+    ("DELETE", r"/api/ttd-saya", ep_ttd_delete, True),
+    ("POST", r"/api/naskah/" + SEG + "/ttd", ep_naskah_ttd, True),
+    ("POST", r"/api/naskah/" + SEG + "/ttd-batal", ep_naskah_ttd_batal, True),
+    ("GET", r"/api/verifikasi/" + SEG, ep_verifikasi, False),
 ]
 
 

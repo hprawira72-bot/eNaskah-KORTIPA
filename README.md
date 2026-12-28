@@ -43,6 +43,34 @@ Status mengikuti aplikasi lama: **Aktif**, **Perlu verifikasi**, dan **Nonaktif*
 Berkas `members.json` dari aplikasi KORTIPA lama dikenali otomatis (kolom `id` → No. Anggota, `name` → Nama, `status` → Status).
 Kolom pribadi seperti NIK, telepon, alamat, dan rekening bank **tidak diimpor**.
 
+## Tanda tangan digital
+
+Menu **Tanda Tangan Digital** (semua pengguna):
+
+1. **Buat spesimen** sekali saja: gambar tanda tangan di layar (bisa dengan jari di HP) atau unggah gambar.
+2. Setelah naskah **Final (bernomor)**, penanda tangan membuka naskah lalu klik **✍ Tanda tangan digital**.
+   Masukkan password sebagai konfirmasi, lalu centang pernyataan persetujuan.
+3. Surat menampilkan gambar tanda tangan, **kode QR**, waktu, dan **kode verifikasi** di bawah nama pejabat.
+
+- Yang bisa menandatangani hanya pejabat yang **nama/No. Anggota akunnya sama** dengan penanda tangan di naskah
+  (utama dan, bila ada, penanda tangan kedua seperti Sekretaris).
+- Saat ditandatangani, sidik digital (SHA-256) isi naskah direkam dan **isi naskah dikunci**.
+  Untuk mengoreksi, tanda tangan harus dibatalkan dulu (oleh penanda tangan atau Super Admin, wajib disertai alasan).
+- **Kode QR** berisi alamat `…/?verifikasi=KODE`. Saat dipindai, yang tampil **hanya ringkasan surat itu**:
+  nomor, tanggal, hal, penanda tangan, waktu, dan status utuh/berubah. Data anggota, data pegawai, isi surat,
+  dan gambar tanda tangan tidak ditampilkan. Isi **Alamat verifikasi QR** di Pengaturan (mis. alamat Tailscale server)
+  agar QR bisa dibuka dari HP.
+- Ini **tanda tangan elektronik tidak tersertifikasi** (UU ITE & PP 71/2019), cocok untuk administrasi internal.
+  Untuk dokumen dengan pihak luar yang butuh pembuktian kuat, gunakan TTE tersertifikasi dari PSrE resmi atau tanda tangan basah.
+
+## Format surat
+
+Isi surat otomatis dirapikan:
+- Seluruh teks rata kiri-kanan (justify), dengan jarak paragraf seragam.
+- Baris `label : isi` (mis. `hari/tanggal : Senin, 5 Januari 2027`) menjadi tabel yang titik duanya sejajar.
+- Baris yang diawali `1.`, `a.`, atau `-` menjadi daftar berindentasi.
+- **Pisahkan paragraf dengan satu baris kosong.**
+
 ## Sambungan otomatis ke aplikasi KORTIPA
 
 Di **Pengaturan → Sambungan ke aplikasi KORTIPA** (khusus Super Admin), isi lokasi folder `data` milik aplikasi KORTIPA,

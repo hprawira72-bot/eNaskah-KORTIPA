@@ -204,7 +204,18 @@ const DEF_SETTINGS={
 const DISPO_INSTR=['Untuk diketahui','Pelajari dan laporkan','Tindak lanjuti','Siapkan jawaban/konsep','Koordinasikan','Hadiri / wakili','Proses sesuai ketentuan','Untuk dibahas','Arsipkan'];
 
 /* ================= Komponen naskah ================= */
-const para=t=>String(t||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p class="j">${esc(p).replace(/\n/g,'<br>')}</p>`).join('');
+// Paragraf pintar: baris "label : isi" → tabel bertitik dua sejajar; baris "1." "a." "-" → daftar menggantung; selebihnya paragraf rata kiri-kanan
+const KV_RE=/^([A-Za-z][A-Za-z0-9 \/.\-()&]{0,32}?)\s*:\s*(.*)$/,LI_RE=/^(\(?\d{1,2}[.)]|\(?[a-z][.)]|[-•])\s+(.+)$/;
+function para(t){return String(t||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>{
+  let out='',txt=[],kvs=[],lis=[];
+  const fT=()=>{if(txt.length){out+=`<p class="j">${txt.map(esc).join(' ')}</p>`;txt=[]}};
+  const fK=()=>{if(kvs.length){out+=`<table class="m kvx">${kvs.map(([a,b])=>`<tr><td class="kl2">${esc(a)}</td><td class="col">:</td><td class="j">${esc(b)}</td></tr>`).join('')}</table>`;kvs=[]}};
+  const fL=()=>{if(lis.length){out+=`<table class="m w100 lst">${lis.map(([a,b])=>`<tr><td class="mk">${esc(a)}</td><td class="j">${esc(b)}</td></tr>`).join('')}</table>`;lis=[]}};
+  for(const x of p.split('\n').map(y=>y.trim()).filter(Boolean)){let m;
+    if((m=LI_RE.exec(x))){fT();fK();lis.push([m[1],m[2]])}
+    else if((m=KV_RE.exec(x))&&m[1].trim().split(/\s+/).length<=4&&!/[\d.,;]$/.test(m[1].trim())&&!m[2].startsWith('//')){fT();fL();kvs.push([m[1].trim(),m[2]])}
+    else{fK();fL();txt.push(x)}}
+  fT();fK();fL();return `<div class="par">${out}</div>`}).join('')}
 function listTbl(t,type){const L=lines(t);if(!L.length)return '<p>…</p>';
   return `<table class="m">${L.map((x,i)=>`<tr><td class="mk">${type==='alpha'?String.fromCharCode(97+i)+'.':type==='dash'?'-':(i+1)+'.'}</td><td class="j">${esc(x)}</td></tr>`).join('')}</table>`}
 const kv=(rows,w='4.2cm')=>`<table class="m w100">${rows.map(([a,b])=>`<tr><td style="width:${w}">${a}</td><td class="col">:</td><td>${b}</td></tr>`).join('')}</table>`;
@@ -232,8 +243,12 @@ function ttdBlock(d,st,opt={}){
   if(opt.mode==='date')top=`<div>${esc(st.kota)}, ${tglIndo(d.tanggal)}</div>`;
   if(opt.mode==='ditetapkan')top=`<table class="m"><tr><td>${opt.kata||'Ditetapkan'} di</td><td class="col">:</td><td>${esc(st.kota)}</td></tr><tr><td>pada tanggal</td><td class="col">:</td><td>${tglIndo(d.tanggal)}</td></tr></table><div style="height:6pt"></div>`;
   return `<div class="ttd">${top}${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}</div>`}
+let SIGS=[];   // tanda tangan elektronik naskah yang sedang dirender
 function sigInner(an,jab,nama,nip,st,label){
-  return `${label?`<div class="b">${esc(label)}</div>`:''}${an?`<div>${esc(an)},</div>`:''}<div>${esc((jab||'……………').toUpperCase())}${an?'':','}</div><div class="sp"></div><div class="b">${esc(nama||'(Nama Pejabat)')}</div>${nip?`<div>${esc(st.labelNip)}. ${esc(nip)}</div>`:''}`}
+  const e=SIGS.find(x=>nrm(x.nama)===nrm(nama)&&nrm(x.jabatan)===nrm(jab));
+  const sp=e?`<div class="sp sig"><img src="${e.img}" alt="Tanda tangan"></div>`:'<div class="sp"></div>';
+  const tte=e?`<table class="tte"><tr><td><img src="${QR.png(verifUrl(e.kode))}" alt="QR verifikasi" style="width:1.8cm;height:1.8cm"></td><td>Ditandatangani secara elektronik<br>${fmtWaktu(e.ts)}<br>Kode verifikasi: <b>${esc(e.kode)}</b></td></tr></table>`:'';
+  return `${label?`<div class="b">${esc(label)}</div>`:''}${an?`<div>${esc(an)},</div>`:''}<div>${esc((jab||'……………').toUpperCase())}${an?'':','}</div>${sp}<div class="b">${esc(nama||'(Nama Pejabat)')}</div>${nip?`<div>${esc(st.labelNip)}. ${esc(nip)}</div>`:''}${tte}`}
 function sigTop(d,st,mode,kata){if(mode==='date')return `<div>${esc(st.kota)}, ${tglIndo(d.tanggal)}</div>`;if(mode==='ditetapkan')return `<table class="m"><tr><td>${kata||'Ditetapkan'} di</td><td class="col">:</td><td>${esc(st.kota)}</td></tr><tr><td>pada tanggal</td><td class="col">:</td><td>${tglIndo(d.tanggal)}</td></tr></table>`;return ''}
 function ttdPengurus(d,st,mode,kata){
   if(!(d.t2_jab||'').trim())return ttdBlock(d,st,{mode,kata});
@@ -533,8 +548,8 @@ function nextUrut(j,tahun){const key=j+'|'+tahun;const mx=Math.max(S.counters[ke
 function nomorOf(j,d,urut){return d.nomorManual?(d.nomor||''):buildNomor(j,d,urut)}
 
 /* ================= Render naskah ================= */
-function renderDoc(j,d,urut){
-  const t=T[j],st=S.settings,no=esc(nomorOf(j,d,urut));let h='';
+function renderDoc(j,d,urut,sigs){
+  SIGS=sigs||[];const t=T[j],st=S.settings,no=esc(nomorOf(j,d,urut));let h='';
   if(d.kop)h+=kopHTML(st);
   if(t.pre)h+=t.pre(d,st);
   if(t.head==='surat'){
@@ -566,9 +581,12 @@ function renderDoc(j,d,urut){
   return `<div class="page">${h}</div>`;
 }
 
-const DOC_CSS=`.page{font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.35;color:#000;background:#fff;width:21cm;min-height:29.7cm;padding:1.6cm 2cm 2cm 2.5cm}
-.page p{margin:0 0 7pt}
-.page .j{text-align:justify}.page .c{text-align:center}.page .b{font-weight:bold}
+const DOC_CSS=`.page{font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#000;background:#fff;width:21cm;min-height:29.7cm;padding:1.6cm 2cm 2cm 2.5cm}
+.page p{margin:0 0 6pt}
+.page .j,.page .body,.page .body td,.page .temb{text-align:justify}.page .c{text-align:center!important}.page .b{font-weight:bold}
+.page .par{margin:0 0 8pt}.page .par p,.page .par table{margin:0 0 4pt}.page .par>*:last-child{margin-bottom:0}
+.page table.kvx{margin-left:.6cm}.page td.kl2{width:3cm;white-space:nowrap}
+.page .body>table.m{margin-bottom:6pt}.page table.m table.m{margin:0}
 .page table{border-collapse:collapse}.page .w100{width:100%}
 .page table.m td{vertical-align:top;padding:0 3pt 1pt 0}
 .page td.col{width:.35cm;text-align:center}.page td.mk{width:.75cm}
@@ -576,16 +594,18 @@ const DOC_CSS=`.page{font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-
 .page .kop .kl{width:2.6cm;text-align:center}.page .kop .kt{text-align:center}
 .page .kop .n1{font-size:12pt;font-weight:bold;letter-spacing:.2pt}.page .kop .n2{font-size:13pt;font-weight:bold}.page .kop .n3{font-size:9.5pt}
 .page .kopline{border-top:3pt double #000;margin:5pt 0 10pt}
-.page .title{text-align:center;font-weight:bold;margin:12pt 0 12pt}
+.page .title{text-align:center;font-weight:bold;margin:10pt 0 14pt;line-height:1.3}
 .page .title .t1{font-size:13pt}
 .page .hr{border-top:1.5pt solid #000;margin:6pt 0 12pt}
-.page .ttd{margin:18pt 0 0 55%;page-break-inside:avoid}
+.page .ttd{margin:16pt 0 0 55%;page-break-inside:avoid;text-align:left}
 .page .sp{height:62pt}
 .page table.ttd2{width:100%;margin-top:18pt;page-break-inside:avoid}.page table.ttd2 td{width:50%;vertical-align:top;padding:0 6pt 0 0}
 .page table.ttd2 td:last-child{padding-left:10%}
 .page table.ttd2.bot td{vertical-align:bottom}.page table.ttd3{width:100%;margin-top:18pt;page-break-inside:avoid}.page table.ttd3 td{vertical-align:bottom;width:33%;padding:0 6pt 0 0}
 .page .tbl{width:100%;border-collapse:collapse;margin:4pt 0 8pt}.page .tbl th,.page .tbl td{border:1px solid #000;padding:3pt 5pt;vertical-align:top}
-.page .temb{margin-top:20pt;font-size:11pt}
+.page .temb{margin-top:18pt;font-size:11pt;text-align:left}
+.page .sp.sig{display:flex;align-items:center;height:62pt}.page .sp.sig img{max-height:60pt;max-width:5.5cm}
+.page table.tte{margin-top:4pt;font-size:7.5pt;line-height:1.25;color:#222;width:auto!important}.page table.tte td{vertical-align:middle;padding:0 6pt 0 0!important;width:auto!important;text-align:left}.page table.tte td:first-child{width:1.9cm!important}
 .page .dbox{border:1px solid #000;width:100%;border-collapse:collapse}.page .dbox td{border:1px solid #000;padding:5pt 7pt;vertical-align:top}`;
 
 /* ================= Lembar disposisi ================= */
@@ -604,7 +624,7 @@ function renderDisposisi(m){
 const can=p=>PERMS.includes(p);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const STATUS_NK=['Draf','Diajukan','Disetujui','Final','Terkirim','Dibatalkan'];
-function nkEdit(r){if(!r)return can('naskah.buat');const s=r.status;if(s==='Dibatalkan')return false;if(s!=='Draf')return can('naskah.nomor');
+function nkEdit(r){if(!r)return can('naskah.buat');const s=r.status;if(s==='Dibatalkan'||r.ttdDigital?.length)return false;if(s!=='Draf')return can('naskah.nomor');
   return can('naskah.ubah_semua')||can('naskah.nomor')||(can('naskah.ubah_unit')&&r.unit===ME.unit)||(can('naskah.buat')&&r.createdBy===ME.username)}
 const nkApprove=r=>can('naskah.setujui_semua')||(can('naskah.setujui_unit')&&r.unit===ME.unit);
 const nkDelete=r=>(r.urut||r.status!=='Draf')?can('naskah.hapus'):nkEdit(r);
@@ -666,13 +686,13 @@ async function logout(){try{await api('POST','logout')}catch(e){}ME=null;S=null;
 let view='dasbor',cur=null;
 const MENU=[['dasbor','▦','Dasbor',()=>true],['template','✎','Buat Naskah',()=>can('naskah.buat')],['arsip','🗄','Arsip Naskah Keluar',()=>can('naskah.lihat_semua')||can('naskah.lihat_unit')||can('naskah.buat')],
   ['masuk','📥','Agenda Surat Masuk',()=>can('masuk.lihat_semua')||can('masuk.lihat_dispo')],['pengguna','👥','Pengguna',()=>can('pengguna.kelola')],
-  ['anggota','🪪','Data Anggota',()=>can('anggota.kelola')||can('pengaturan.kelola')],['matriks','▤','Matriks Hak Akses',()=>true],['log','🕘','Log Aktivitas',()=>can('log.lihat')],['pengaturan','⚙','Pengaturan',()=>can('pengaturan.kelola')||can('data.cadangan')]];
+  ['anggota','🪪','Data Anggota',()=>can('anggota.kelola')||can('pengaturan.kelola')],['ttd','✍','Tanda Tangan Digital',()=>true],['matriks','▤','Matriks Hak Akses',()=>true],['log','🕘','Log Aktivitas',()=>can('log.lihat')],['pengaturan','⚙','Pengaturan',()=>can('pengaturan.kelola')||can('data.cadangan')]];
 function renderSidebar(){
   $('#nav').innerHTML=MENU.filter(m=>m[3]()).map(([v,i,l])=>`<button data-v="${v}"><span aria-hidden="true">${i}</span> ${l}${v==='pengguna'&&S.resetPending?` <span class="badge" title="Permintaan reset password">${S.resetPending}</span>`:''}</button>`).join('');
   $$('#nav button').forEach(b=>b.onclick=()=>{if(view==='editor'&&cur&&cur.dirty&&!confirm('Perubahan naskah belum disimpan. Tinggalkan halaman?'))return;go(b.dataset.v)});
   $('#who').innerHTML=`<div class="wn">${esc(ME.nama)}</div><div class="wr">${esc(roleName(ME.role))}${ME.unit?' · '+esc(ME.unit):''}</div><div class="row" style="gap:6px;margin-top:8px"><button class="sbtn" onclick="openGantiPw()">Ganti password</button><button class="sbtn" onclick="logout()">Keluar</button></div>`}
 function go(v){const m=MENU.find(x=>x[0]===v);if(v!=='editor'&&(!m||!m[3]()))v='dasbor';view=v;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='editor'&&b.dataset.v==='template')));render()}
-function render(){const m=$('#main');({dasbor:vDasbor,template:vTemplate,editor:vEditor,arsip:vArsip,masuk:vMasuk,pengguna:vPengguna,anggota:vAnggota,matriks:vMatriks,log:vLog,pengaturan:vPengaturan})[view](m);m.scrollTop=0}
+function render(){const m=$('#main');({dasbor:vDasbor,template:vTemplate,editor:vEditor,arsip:vArsip,masuk:vMasuk,pengguna:vPengguna,anggota:vAnggota,ttd:vTtd,matriks:vMatriks,log:vLog,pengaturan:vPengaturan})[view](m);m.scrollTop=0}
 function openModal(html,wide){$('#modalBox').className='box'+(wide?' wide':'');$('#modalBox').innerHTML=html;$('#modal').classList.add('on')}
 function closeModal(){$('#modal').classList.remove('on')}
 $('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeModal()});
@@ -684,7 +704,8 @@ function exportWord(html,name){
 
 /* ================= Dasbor ================= */
 function tugasSaya(){const t=[];
-  S.naskah.forEach(r=>{if(r.status==='Diajukan'&&nkApprove(r))t.push([r,'Perlu diperiksa/disetujui']);
+  S.naskah.forEach(r=>{if(mySlots(r).length)t.push([r,'Menunggu tanda tangan digital Anda']);
+    else if(r.status==='Diajukan'&&nkApprove(r))t.push([r,'Perlu diperiksa/disetujui']);
     else if(r.status==='Disetujui'&&can('naskah.nomor'))t.push([r,'Siap difinalkan & diberi nomor']);
     else if(r.status==='Final'&&can('naskah.status'))t.push([r,'Bernomor, belum ditandai terkirim']);
     else if(r.status==='Draf'&&r.createdBy==='sinkron'&&(can('naskah.nomor')||nkEdit(r)))t.push([r,`Konsep otomatis dari pengajuan ${r.sumber?.pengajuan||''} (aplikasi KORTIPA) — periksa & finalkan`]);
@@ -742,6 +763,8 @@ function fieldHTML(f,v){
   return `<div class="fld"><label for="${id}">${esc(f.l)}</label>${inp}</div>`}
 function editorButtons(){
   const r=cur.rec,s=cur.status,b=[],ed=nkEdit(r);
+  if(mySlots(r).length)b.push(`<button class="btn ok" onclick="openTtd()">✍ Tanda tangan digital</button>`);
+  if((r?.ttdDigital||[]).some(e=>e.username===ME.username||can('pengguna.kelola')))b.push(`<button class="btn danger" onclick="batalTtd()">Batalkan tanda tangan</button>`);
   if(ed)b.push(`<button class="btn" onclick="act(()=>saveDoc())">Simpan konsep</button>`);
   if(ed&&s==='Draf')b.push(`<button class="btn" onclick="doAksi('ajukan')">Ajukan untuk diperiksa</button>`);
   if(r&&s==='Diajukan'&&nkApprove(r))b.push(`<button class="btn ok" onclick="doAksi('setujui')">Setujui (paraf)</button>`);
@@ -750,7 +773,7 @@ function editorButtons(){
   if(r&&s==='Final'&&can('naskah.status'))b.push(`<button class="btn" onclick="doAksi('kirim')">Tandai terkirim</button>`);
   if(r&&s!=='Dibatalkan'&&can('naskah.status'))b.push(`<button class="btn danger" onclick="doAksi('batal')">Batalkan</button>`);
   if(can('naskah.buat'))b.push(`<button class="btn" onclick="savePreset()" title="Simpan isian sebagai template yang bisa dipakai ulang">Simpan sbg template</button>`);
-  b.push(`<button class="btn" onclick="exportWord(renderDoc(cur.jenis,cur.data,cur.urut),docName())">Unduh Word</button><button class="btn pri" onclick="printPages(renderDoc(cur.jenis,cur.data,cur.urut))">Cetak / PDF</button>`);
+  b.push(`<button class="btn" onclick="exportWord(renderDoc(cur.jenis,cur.data,cur.urut,cur.rec?.ttdDigital),docName())">Unduh Word</button><button class="btn pri" onclick="printPages(renderDoc(cur.jenis,cur.data,cur.urut,cur.rec?.ttdDigital))">Cetak / PDF</button>`);
   return b.join('')}
 function vEditor(m){
   if(!cur){go('template');return}
@@ -759,8 +782,9 @@ function vEditor(m){
   const units=st.unit.filter(u=>unitAllowed(u.k)||u.k===d.unit);
   const rw=(cur.rec?.riwayat||[]).slice().reverse();
   m.innerHTML=`<div class="edbar"><button class="btn sm" onclick="go('${cur.rec?'arsip':'template'}')">← Kembali</button><h1 class="grow" style="margin:0">${esc(t.nama)} <span class="pill ${cur.status}">${cur.id?cur.status:'Baru'}</span></h1>${editorButtons()}</div>
+  ${cur.rec?ttdStatusHTML(cur.rec):''}
   ${cur.rec?.sumber?`<div class="note">Konsep ini dibuat <b>otomatis</b> dari pengajuan <b>${esc(cur.rec.sumber.pengajuan)}</b> di aplikasi KORTIPA (status: ${esc(cur.rec.sumber.status)}). Periksa nama, jumlah, jangka waktu, dan jasa sebelum difinalkan.</div>`:''}
-  ${ro?`<div class="note">Mode baca saja — naskah berstatus <b>${esc(cur.status)}</b> tidak dapat Anda ubah sesuai hak akses peran ${esc(roleName(ME.role))}.</div>`:''}
+  ${ro?`<div class="note">Mode baca saja — ${cur.rec?.ttdDigital?.length?'naskah sudah ditandatangani secara elektronik sehingga isinya dikunci.':`naskah berstatus <b>${esc(cur.status)}</b> tidak dapat Anda ubah sesuai hak akses peran ${esc(roleName(ME.role))}.`}</div>`:''}
   <div class="editor"><form class="ed-form" id="edForm" onsubmit="return false"><fieldset ${ro?'disabled':''} style="border:0;padding:0;margin:0;min-width:0">
    <div class="sec">Identitas naskah</div>
    <div class="nomorbox">Nomor: <code id="nomorPrev"></code><br><span id="nomorNote"></span></div><div class="note bad" id="warnBox" role="status" style="display:none"></div>
@@ -793,7 +817,7 @@ function vEditor(m){
   updPrev()}
 let _pv;function schedPrev(){clearTimeout(_pv);_pv=setTimeout(updPrev,120)}
 function updPrev(){if(!$('#prev'))return;const d=cur.data;
-  $('#prev').innerHTML=renderDoc(cur.jenis,d,cur.urut);
+  $('#prev').innerHTML=renderDoc(cur.jenis,d,cur.urut,cur.rec?.ttdDigital);
   const wt=T[cur.jenis].warn?T[cur.jenis].warn(d):'';$('#warnBox').style.display=wt?'':'none';$('#warnBox').textContent=wt?'⚠ '+wt:'';
   const nx=nextUrut(cur.jenis,tahunOf(d.tanggal));
   $('#nomorPrev').textContent=d.nomorManual?(d.nomor||'(kosong)'):buildNomor(cur.jenis,d,cur.urut||nx);
@@ -842,7 +866,7 @@ function tblArsip(){const L=filtArsip();
    <td style="white-space:nowrap"><button class="btn sm" onclick="viewRec('${r.id}')">Lihat</button> <button class="btn sm" onclick="editRec('${r.id}')">${nkEdit(r)||nkApprove(r)||can('naskah.nomor')||can('naskah.status')?'Buka':'Detail'}</button>${can('naskah.buat')?` <button class="btn sm" onclick="dupRec('${r.id}')">Salin</button>`:''}${nkDelete(r)?` <button class="btn sm danger" onclick="delRec('${r.id}')">Hapus</button>`:''}</td></tr>`).join('')}</table><div style="padding:8px 12px;color:var(--muted);font-size:12.5px">${L.length} naskah</div>`:'<div class="empty">Tidak ada naskah yang cocok.</div>'}
 function delRec(id){const r=S.naskah.find(x=>x.id===id);if(!r||!confirm(`Hapus permanen naskah "${r.hal}" (${r.nomor})?\nNomor urutnya tidak akan dipakai ulang.`))return;
   act(async()=>{await api('DELETE','naskah/'+id);S.naskah=S.naskah.filter(x=>x.id!==id);closeModal();render();toast('Naskah dihapus')})}
-function viewRec(id){const r=S.naskah.find(x=>x.id===id);if(!r)return;const html=renderDoc(r.jenis,r.data,r.urut);
+function viewRec(id){const r=S.naskah.find(x=>x.id===id);if(!r)return;const html=renderDoc(r.jenis,r.data,r.urut,r.ttdDigital);
   openModal(`<div class="row" style="margin-bottom:10px"><h2 class="grow" style="margin:0">${esc(T[r.jenis].nama)} · <span class="mono">${esc(r.nomor)}</span> <span class="pill ${r.status}">${r.status}</span></h2><button class="btn" onclick="editRec('${r.id}')">Buka</button><button class="btn" id="mw">Unduh Word</button><button class="btn pri" id="mp">Cetak / PDF</button><button class="btn" onclick="closeModal()">Tutup</button></div><div class="mprev"><div id="mpv">${html}</div></div>`,true);
   $('#mp').onclick=()=>printPages(html);$('#mw').onclick=()=>exportWord(html,`${T[r.jenis].nama} ${r.nomor} ${r.hal}`);
   const pg=$('#mpv .page');pg.style.zoom=Math.min(1,($('.mprev').clientWidth-30)/793.7);pg.style.margin='0 auto'}
@@ -1090,6 +1114,128 @@ function drawSync(){const c=SYNC.cfg,L=SYNC.log||[];const el=$('#syncBody');if(!
 setInterval(()=>{if(!ME||!S||document.hidden)return;if(view==='editor'||$('#modal').classList.contains('on'))return;
   refreshData().then(()=>{if(['dasbor','arsip','anggota'].includes(view))render()}).catch(()=>{})},120000);
 
+/* ================= Kode QR (pembuat lokal, tanpa internet; byte mode, koreksi galat M) ================= */
+const QR=(()=>{
+  const ECC=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+  const BLK=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+  const dataCw=v=>Math.floor(raw(v)/8)-ECC[v]*BLK[v];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+  const rsDiv=deg=>{const r=Array(deg).fill(0);r[deg-1]=1;let root=1;for(let i=0;i<deg;i++){for(let j=0;j<r.length;j++){r[j]=mul(r[j],root);if(j+1<r.length)r[j]^=r[j+1]}root=mul(root,2)}return r};
+  const rsRem=(data,div)=>{const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))}return r};
+  function encode(text){
+    const bytes=[...new TextEncoder().encode(text)];let ver;
+    for(ver=1;ver<=40;ver++)if(4+(ver<10?8:16)+bytes.length*8<=dataCw(ver)*8)break;
+    if(ver>40)throw new Error('Teks QR terlalu panjang');
+    const cap=dataCw(ver)*8,bb=[],app=(v,n)=>{for(let i=n-1;i>=0;i--)bb.push((v>>>i)&1)};
+    app(4,4);app(bytes.length,ver<10?8:16);bytes.forEach(b=>app(b,8));app(0,Math.min(4,cap-bb.length));app(0,(8-bb.length%8)%8);
+    for(let p=0xEC;bb.length<cap;p^=0xEC^0x11)app(p,8);
+    const data=[];for(let i=0;i<bb.length;i+=8){let v=0;for(let j=0;j<8;j++)v=(v<<1)|bb[i+j];data.push(v)}
+    const nb=BLK[ver],el=ECC[ver],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),div=rsDiv(el),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const e=rsRem(d,div);if(i<ns)d.push(0);blocks.push(d.concat(e))}
+    const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)all.push(b[i])});
+    const n=ver*4+17,M=[...Array(n)].map(()=>Array(n).fill(false)),F=[...Array(n)].map(()=>Array(n).fill(false));
+    const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+    for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<n&&yy>=0&&yy<n)set(xx,yy,d!==2&&d!==4)}};
+    finder(3,3);finder(n-4,3);finder(3,n-4);
+    if(ver>1){const na=Math.floor(ver/7)+2,step=ver===32?26:Math.ceil((ver*4+4)/(na*2-2))*2,pos=[6];for(let p=n-7;pos.length<na;p-=step)pos.splice(1,0,p);
+      pos.forEach((a,i)=>pos.forEach((b,j)=>{if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}))}
+    const fmt=mask=>{const d=mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const bits=(d<<10|r)^0x5412,g=i=>((bits>>>i)&1)!==0;
+      for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+      for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,true)};
+    fmt(0);
+    if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const bits=ver<<12|r;for(let i=0;i<18;i++){const c=((bits>>>i)&1)!==0,a=n-11+i%3,b=Math.floor(i/3);set(a,b,c);set(b,a,c)}}
+    let bi=0;for(let right=n-1;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<n;v++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?n-1-v:v;if(!F[y][x]&&bi<all.length*8){M[y][x]=((all[bi>>>3]>>>(7-(bi&7)))&1)!==0;bi++}}}
+    const MF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const flip=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MF[m](x,y))M[y][x]=!M[y][x]};
+    const pen=()=>{let p=0,dark=0;for(let a=0;a<2;a++)for(let i=0;i<n;i++){let run=1;for(let j=1;j<n;j++){const c=a?M[j][i]:M[i][j],pc=a?M[j-1][i]:M[i][j-1];if(c===pc){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+      for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+      for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])dark++;return p+Math.floor(Math.abs(dark*20-n*n*10)/(n*n))*10};
+    let best=0,bp=Infinity;for(let m=0;m<8;m++){flip(m);fmt(m);const p=pen();if(p<bp){bp=p;best=m}flip(m)}
+    flip(best);fmt(best);return M}
+  const cache=new Map();
+  // gambar PNG (data URL) agar ikut tercetak di PDF dan terbaca di Word
+  function png(text,scale=4){if(cache.has(text))return cache.get(text);const M=encode(text),n=M.length,q=4,c=document.createElement('canvas');c.width=c.height=(n+q*2)*scale;
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])g.fillRect((x+q)*scale,(y+q)*scale,scale,scale);
+    const u=c.toDataURL('image/png');cache.set(text,u);return u}
+  return {encode,png}})();
+
+/* ================= Tanda tangan elektronik ================= */
+const nrm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const verifUrl=kode=>((S?.settings?.alamatVerifikasi||location.origin).trim().replace(/\/+$/,''))+'/?verifikasi='+kode;
+function docSlots(r){const d=r.data||{},o={};if((d.ttd_nama||'').trim())o.utama={nama:d.ttd_nama,jabatan:d.ttd_jab,nip:d.ttd_nip||''};
+  if((d.t2_jab||'').trim()&&(d.t2_nama||'').trim())o.kedua={nama:d.t2_nama,jabatan:d.t2_jab,nip:d.t2_nip||''};return o}
+const signerMatch=sl=>(ME.nip||'').trim()&&(sl.nip||'').trim()?nrm(ME.nip)===nrm(sl.nip):!!nrm(ME.nama)&&nrm(ME.nama)===nrm(sl.nama);
+// slot yang dapat saya tandatangani sekarang
+function mySlots(r){if(!r||!['Final','Terkirim'].includes(r.status))return[];const done=(r.ttdDigital||[]).map(x=>x.slot);
+  return Object.entries(docSlots(r)).filter(([k,sl])=>!done.includes(k)&&signerMatch(sl)).map(([k,sl])=>({slot:k,...sl}))}
+function ttdStatusHTML(r){const S2=docSlots(r),done=r.ttdDigital||[];if(!done.length&&!['Final','Terkirim'].includes(r.status))return '';
+  const rows=Object.entries(S2).map(([k,sl])=>{const e=done.find(x=>x.slot===k);return `<li>${e?'✅':'⏳'} <b>${esc(sl.nama)}</b> (${esc(sl.jabatan)}) — ${e?`ditandatangani ${fmtWaktu(e.ts)} · kode <code>${esc(e.kode)}</code>`:'belum ditandatangani'}</li>`}).join('');
+  return rows?`<div class="note" style="background:#eef6fb;color:#0b3c5a"><b>Tanda tangan elektronik</b><ul style="margin:4px 0 0;padding-left:18px">${rows}</ul>${done.length?'<small>Isi naskah dikunci setelah ditandatangani. Untuk koreksi, tanda tangan harus dibatalkan dulu.</small>':''}</div>`:''}
+function openTtd(){const sl=mySlots(cur.rec);if(!sl.length)return;
+  act(async()=>{const {img}=await api('GET','ttd-saya');
+    openModal(`<h2>Tanda tangan digital</h2><p class="sub" style="margin-bottom:10px">${esc(T[cur.jenis].nama)} · <b class="mono">${esc(cur.rec.nomor)}</b><br>${esc(cur.rec.hal)}</p>
+     ${img?`<div class="fld"><label>Spesimen tanda tangan Anda</label><div style="border:1px dashed var(--line);border-radius:8px;padding:8px;background:#fff;text-align:center"><img src="${img}" alt="Spesimen" style="max-height:90px;max-width:100%"></div></div>`
+       :`<div class="note bad">Anda belum menyimpan spesimen tanda tangan. <a href="#" onclick="closeModal();go('ttd');return false">Buat spesimen di menu Tanda Tangan Digital</a>.</div>`}
+     ${sl.length>1?`<div class="fld"><label for="tt_sl">Tandatangani sebagai</label><select id="tt_sl">${sl.map(x=>`<option value="${x.slot}">${esc(x.jabatan)} — ${esc(x.nama)}</option>`).join('')}</select></div>`:`<p>Sebagai: <b>${esc(sl[0].jabatan)}</b> — ${esc(sl[0].nama)}</p><input type="hidden" id="tt_sl" value="${sl[0].slot}">`}
+     ${pwField('tt_pw','Masukkan password akun Anda untuk konfirmasi')}
+     <label class="row" style="gap:8px;font-weight:400;align-items:flex-start;margin-bottom:10px"><input type="checkbox" id="tt_ok" style="margin-top:3px"> Saya telah membaca dan menyetujui isi naskah ini, serta menandatanganinya secara elektronik. Setelah ditandatangani, isi naskah dikunci.</label>
+     <div class="err" id="tt_err" role="alert"></div>
+     <div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeModal()">Batal</button><button class="btn ok" id="tt_go" ${img?'':'disabled'}>✍ Tandatangani</button></div>`);
+    $('#tt_go').onclick=async()=>{if(!$('#tt_ok').checked){$('#tt_err').textContent='Centang pernyataan persetujuan terlebih dahulu.';return}
+      if(!$('#tt_pw').value){$('#tt_err').textContent='Masukkan password Anda.';return}
+      $('#tt_go').disabled=true;try{const r=await api('POST',`naskah/${cur.id}/ttd`,{slot:$('#tt_sl').value,password:$('#tt_pw').value});
+        upsert(S.naskah,r);setCur(r);closeModal();render();toast('Naskah berhasil ditandatangani secara elektronik')}catch(e){$('#tt_err').textContent=e.message;$('#tt_go').disabled=false}}})}
+function batalTtd(){const mine=(cur.rec.ttdDigital||[]).filter(e=>e.username===ME.username||can('pengguna.kelola'));if(!mine.length)return;
+  const e=mine.length===1?mine[0]:mine.find(x=>x.jabatan===prompt('Batalkan tanda tangan jabatan apa? ('+mine.map(x=>x.jabatan).join(' / ')+')',mine[0].jabatan));if(!e)return;
+  const alasan=prompt(`Alasan membatalkan tanda tangan ${e.jabatan} (${e.nama}):`,'');if(!alasan||!alasan.trim())return;
+  act(async()=>{const r=await api('POST',`naskah/${cur.id}/ttd-batal`,{slot:e.slot,alasan});upsert(S.naskah,r);setCur(r);render();toast('Tanda tangan dibatalkan')})}
+
+/* ---- Halaman: Tanda Tangan Digital ---- */
+function vTtd(m){
+  const tunggu=S.naskah.filter(r=>mySlots(r).length),sudah=S.naskah.filter(r=>(r.ttdDigital||[]).some(e=>e.username===ME.username));
+  m.innerHTML=`<h1>Tanda Tangan Digital</h1><p class="sub">Tanda tangani naskah yang sudah Final secara elektronik. Setiap tanda tangan dilengkapi kode QR untuk verifikasi keaslian dokumen.</p>
+  <div class="grid2"><div class="card"><h2>Spesimen tanda tangan saya</h2><div id="spCur"><p class="sub">Memuat…</p></div>
+    <p class="sub" style="margin:10px 0 6px">Gambar tanda tangan di kotak bawah (bisa dengan mouse, pena, atau jari di HP), atau unggah gambar tanda tangan berlatar putih/transparan.</p>
+    <canvas id="pad" width="560" height="200" style="width:100%;max-width:560px;height:auto;aspect-ratio:560/200;border:1px dashed #9aa8b6;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair"></canvas>
+    <div class="row" style="margin-top:8px"><button class="btn" id="padClr">Bersihkan</button><label class="btn" for="spUp">Unggah gambar…</label><input type="file" id="spUp" accept="image/png,image/jpeg" style="display:none"><span class="grow"></span><button class="btn pri" id="padSave">Simpan spesimen</button></div></div>
+  <div class="card"><h2>Menunggu tanda tangan Anda (${tunggu.length})</h2>${tunggu.length?`<table class="list">${tunggu.map(r=>`<tr><td><b>${esc(T[r.jenis]?.nama)}</b><br><span class="mono">${esc(r.nomor)}</span> · ${esc(r.hal)}</td><td style="text-align:right"><button class="btn sm ok" onclick="editRec('${r.id}')">Buka &amp; tandatangani</button></td></tr>`).join('')}</table>`:`<div class="empty">Tidak ada naskah yang menunggu tanda tangan Anda.<br><small>Naskah muncul di sini bila sudah Final dan nama/No. Anggota penanda tangannya sama dengan akun Anda (${esc(ME.nama)}${ME.nip?' · '+esc(ME.nip):''}).</small></div>`}
+   <h3>Sudah Anda tandatangani</h3>${sudah.length?`<table class="list">${sudah.slice(0,20).map(r=>{const e=r.ttdDigital.find(x=>x.username===ME.username);return `<tr><td><span class="mono">${esc(r.nomor)}</span> · ${esc(r.hal)}<br><small>${fmtWaktu(e.ts)} · kode <code>${esc(e.kode)}</code></small></td><td style="text-align:right"><button class="btn sm" onclick="viewRec('${r.id}')">Lihat</button></td></tr>`}).join('')}</table>`:'<div class="empty">Belum ada.</div>'}</div></div>
+  <div class="card" style="margin-top:14px"><h2>Tentang tanda tangan elektronik ini</h2><ul class="ul">
+   <li>Penandatanganan memerlukan <b>password akun</b> sebagai konfirmasi, dan tercatat di riwayat naskah serta Log Aktivitas.</li>
+   <li>Saat ditandatangani, aplikasi merekam <b>sidik digital (SHA-256)</b> isi naskah. Isi naskah kemudian dikunci. Pemindaian kode QR menunjukkan apakah dokumen masih utuh atau sudah berubah.</li>
+   <li>Ini adalah <b>tanda tangan elektronik tidak tersertifikasi</b> menurut UU ITE dan PP No. 71 Tahun 2019. Tanda tangan ini sah untuk administrasi internal koperasi. Untuk dokumen yang memerlukan kekuatan pembuktian lebih tinggi (mis. perjanjian dengan pihak luar), gunakan tanda tangan elektronik tersertifikasi dari Penyelenggara Sertifikasi Elektronik (PSrE) berinduk Kominfo/Komdigi, atau tanda tangan basah.</li>
+   <li>Agar kode QR bisa dibuka dari HP, isi <b>Alamat verifikasi QR</b> di Pengaturan, mis. alamat Tailscale komputer server.</li></ul></div>`;
+  act(async()=>{const {img}=await api('GET','ttd-saya');$('#spCur').innerHTML=img?`<div style="border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:#fff"><img src="${img}" alt="Spesimen" style="max-height:90px;max-width:100%"></div><div class="row" style="margin-top:6px"><small style="color:var(--ok)">✓ Spesimen tersimpan</small><span class="grow"></span><button class="btn sm danger" id="spDel">Hapus spesimen</button></div>`:'<div class="note">Belum ada spesimen. Buat di bawah ini.</div>';
+    const del=$('#spDel');if(del)del.onclick=()=>{if(confirm('Hapus spesimen tanda tangan? Naskah yang sudah ditandatangani tidak berubah.'))act(async()=>{await api('DELETE','ttd-saya');ME.adaTtd=false;render()})}});
+  // kanvas tanda tangan
+  const c=$('#pad'),g=c.getContext('2d');let drawing=false,dirty=false,last=null;g.lineWidth=3;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#0a1f44';
+  const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+  c.onpointerdown=e=>{drawing=true;dirty=true;last=pt(e);c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!drawing)return;const p=pt(e);g.beginPath();g.moveTo(...last);g.lineTo(...p);g.stroke();last=p};
+  c.onpointerup=c.onpointercancel=()=>{drawing=false};
+  $('#padClr').onclick=()=>{g.clearRect(0,0,c.width,c.height);dirty=false};
+  // potong ruang kosong agar tanda tangan pas di surat
+  const trimmed=()=>{const d=g.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>0){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+    if(x1<=x0)return null;const pad=6,o=document.createElement('canvas');o.width=x1-x0+pad*2;o.height=y1-y0+pad*2;o.getContext('2d').drawImage(c,x0-pad,y0-pad,o.width,o.height,0,0,o.width,o.height);return o.toDataURL('image/png')};
+  const saveImg=img=>act(async()=>{await api('PUT','ttd-saya',{img});ME.adaTtd=true;toast('Spesimen tanda tangan tersimpan');render()});
+  $('#padSave').onclick=()=>{if(!dirty){alert('Gambar tanda tangan terlebih dahulu, atau unggah gambar.');return}const img=trimmed();if(img)saveImg(img)};
+  $('#spUp').onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await fileToDataURL(f);const im=new Image();im.onload=()=>{const k=Math.min(1,500/im.width,200/im.height),o=document.createElement('canvas');o.width=Math.round(im.width*k);o.height=Math.round(im.height*k);o.getContext('2d').drawImage(im,0,0,o.width,o.height);saveImg(o.toDataURL('image/png'))};im.src=url}}
+
+/* ---- Halaman verifikasi publik (dibuka dari kode QR, tanpa login) ---- */
+async function showVerifikasi(kode){
+  authShell(`<h2>Verifikasi tanda tangan elektronik</h2><p class="sub">Memeriksa kode <b class="mono">${esc(kode)}</b>…</p>`);
+  try{const r=await (await fetch('/api/verifikasi/'+encodeURIComponent(kode))).json();
+    const nama=(T[r.jenis]||{}).nama||r.jenis;
+    $('.authbox').innerHTML=`<div class="authhead"><b>e-Naskah KORTIPA</b><span>Verifikasi Tanda Tangan Elektronik</span></div>`+(!r.valid?`<div class="note bad"><b>✗ Tidak valid.</b> ${esc(r.pesan||'')}</div>`:
+     `<div class="${r.utuh?'okmsg':'note bad'}" style="font-size:14px"><b>${r.utuh?'✓ Tanda tangan sah dan dokumen utuh.':'⚠ Tanda tangan terdaftar, tetapi isi dokumen telah berubah setelah ditandatangani.'}</b></div>
+      <table class="list" style="font-size:13px"><tr><td style="width:38%">Instansi</td><td>${esc(r.instansi)}</td></tr><tr><td>Jenis naskah</td><td>${esc(nama)}</td></tr><tr><td>Nomor</td><td class="mono">${esc(r.nomor)}</td></tr><tr><td>Tanggal</td><td>${tglIndo(r.tanggal)}</td></tr><tr><td>Hal</td><td>${esc(r.hal)}</td></tr><tr><td>Status</td><td>${esc(r.status)}</td></tr>
+      ${r.penandatangan.map(p=>`<tr${p.ini?' style="background:#eef6fb"':''}><td>Ditandatangani oleh</td><td><b>${esc(p.nama)}</b><br>${esc(p.jabatan)}<br><small>${fmtWaktu(p.ts)} · kode ${esc(p.kode)}</small></td></tr>`).join('')}</table>`)+
+     `<p class="hint">Halaman ini hanya menampilkan ringkasan dokumen. Isi lengkap dapat dilihat oleh pengguna berwenang setelah masuk.</p><div style="text-align:center"><a href="/">Masuk ke e-Naskah</a></div>`}
+  catch(e){$('.authbox').innerHTML+=`<div class="note bad">Server tidak dapat dihubungi.</div>`}}
+
 /* ================= Pengaturan ================= */
 let _stT;
 function saveSettings(){clearTimeout(_stT);_stT=setTimeout(()=>act(()=>api('PUT','settings',S.settings)),500)}
@@ -1103,7 +1249,7 @@ function vPengaturan(m){const st=S.settings;
    <div class="row"><button class="btn pri" onclick="backup()">Unduh cadangan (.json)</button><label class="btn" for="restoreFile">Pulihkan dari cadangan…</label><input type="file" id="restoreFile" accept=".json" style="display:none"><span class="grow"></span><button class="btn danger" onclick="resetAll()">Hapus semua data arsip</button></div></div>`:'';
   if(!can('pengaturan.kelola')){m.innerHTML=`<h1>Pengaturan</h1>${bak}`;bindBak();return}
   m.innerHTML=`<h1>Pengaturan</h1><p class="sub">Identitas kop surat, pejabat, unit kerja, klasifikasi arsip, dan format penomoran. Perubahan tersimpan otomatis.</p>
-  <div class="grid2"><div class="card"><h2>Kop surat &amp; identitas</h2>${F('nama','Nama instansi (baris 1 kop)')}${F('sub','Baris 2 kop')}${F('badanHukum','Nomor & tanggal badan hukum')}${F('alamat','Alamat')}${F('kontak','Telepon / pos-el / laman')}
+  <div class="grid2"><div class="card"><h2>Kop surat &amp; identitas</h2>${F('nama','Nama instansi (baris 1 kop)')}${F('sub','Baris 2 kop')}${F('badanHukum','Nomor & tanggal badan hukum')}${F('alamat','Alamat')}${F('kontak','Telepon / pos-el / laman')}${F('alamatVerifikasi','Alamat verifikasi QR tanda tangan (mis. http://100.101.102.103:8001)','kosongkan = alamat yang sedang dipakai')}
    ${F('namaPendek','Nama lengkap dalam kalimat')}${F('sebutan','Sebutan pada judul Keputusan/Peraturan (huruf kapital)')}
    <div class="two">${F('singkatan','Singkatan pada nomor {instansi}')}${F('kota','Kota tempat penandatanganan')}</div>${F('labelNip','Label nomor pegawai (NPP/NIK/NIP)')}
    <div class="fld"><label for="s_logo">Logo kop (PNG/JPG)</label><div class="row">${st.logo?`<img src="${st.logo}" alt="Logo" style="height:48px">`:''}<input type="file" id="s_logo" accept="image/*" style="width:auto">${st.logo?'<button class="btn sm danger" onclick="S.settings.logo=\'\';saveSettings();render()">Hapus logo</button>':''}</div></div>
@@ -1143,6 +1289,7 @@ async function loadAll(){
   $('#auth').style.display='none';$('.app').style.display='';renderSidebar();cur=null;go('dasbor')}
 window.addEventListener('beforeunload',e=>{if(view==='editor'&&cur&&cur.dirty){e.preventDefault();e.returnValue=''}});
 (async()=>{$('#docCss').textContent=DOC_CSS;
+  const vk=new URLSearchParams(location.search).get('verifikasi');if(vk&&location.protocol.startsWith('http')){showVerifikasi(vk);return}
   if(!location.protocol.startsWith('http')){authShell(`<h2>Jalankan lewat server</h2><p>Aplikasi ini memerlukan server Python agar login dan hak akses berfungsi.</p><p>Di VS Code, buka folder aplikasi lalu tekan <b>F5</b>, atau jalankan di terminal:</p><pre>python app.py</pre><p>Kemudian buka <b>http://127.0.0.1:8000</b>.</p>`);return}
   try{const p=await (await fetch('/api/ping')).json();if(p.auth)await loadAll();else showLogin()}catch(e){authShell(`<h2>Server tidak terhubung</h2><p>Pastikan <code>python app.py</code> masih berjalan di terminal VS Code, lalu muat ulang halaman ini.</p>`)}})();
 

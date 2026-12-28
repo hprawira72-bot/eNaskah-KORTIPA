@@ -74,6 +74,7 @@ Draf ──Ajukan──▶ Diajukan ──Setujui (paraf)──▶ Disetujui ─
 - **Password:** minimal 6 karakter, kombinasi huruf dan angka, disimpan sebagai hash PBKDF2-SHA256. Akun dikunci 5 menit setelah 5 kali salah. Sesi berakhir setelah 10 jam tanpa aktivitas.
 - **Lupa password:** pengguna mengirim permintaan dari halaman masuk, lalu Super Admin memberi password sementara yang wajib diganti saat masuk berikutnya. Super Admin yang lupa password menjalankan `python app.py --reset-password superadmin` di terminal.
 - **Pengawas** sengaja dibuat baca saja agar fungsi pengawasan terpisah dari pengurus yang menjalankan.
+- **Tanda tangan digital** dapat dilakukan pengguna peran apa pun, asalkan nama/No. Anggota akunnya sama dengan penanda tangan pada naskah yang sudah Final, dan dikonfirmasi dengan password. Naskah bertanda tangan dikunci dari perubahan. Pembatalan tanda tangan hanya oleh penanda tangan sendiri atau Super Admin, dengan alasan.
 - **Data anggota** dapat dipakai semua pengguna sebagai dropdown nama (No. Anggota terisi otomatis), tetapi hanya Super Admin dan Sekretaris yang dapat mengimpor atau mengubahnya.
 - **Minimal satu Super Admin aktif** harus selalu ada. Super Admin tidak dapat menghapus akunnya sendiri.
 - **Jejak audit:** masuk/keluar, percobaan gagal, perubahan naskah, disposisi, akun, pengaturan, dan cadangan tercatat di Log Aktivitas.
