@@ -189,11 +189,13 @@ const ARAHAN_FMT=DEF_FMT;
 const DEF_SETTINGS={
   nama:'KOPERASI KARYAWAN PERUMDA TIRTA PATRIOT',
   sub:'(KORTIPA)',
-  badanHukum:'Badan Hukum Nomor: …………………… Tanggal ……………………',
+  badanHukum:'Akta Pendirian No. 02 Tgl. 7 Juli 2011 · Badan Hukum No. ………………',
+  akta:'badan hukum koperasi primer yang didirikan dengan nama Koperasi Karyawan Perusahaan Air Minum Tirta Patriot Kota Bekasi berdasarkan Akta Pendirian Nomor 02 tanggal 7 Juli 2011 yang dibuat di hadapan Titik Krisna Murti Wikaningsih Hastuti, S.H., M.Kn., Notaris di Kota Bekasi, beserta perubahannya',
+  kedudukan:'Jalan Perjuangan Nomor 99, Kelurahan Marga Mulya, Kecamatan Bekasi Utara, Kota Bekasi',
   namaPendek:'Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA)',
   sebutan:'KOPERASI KARYAWAN PERUMDA TIRTA PATRIOT',
   singkatan:'KORTIPA',
-  alamat:'Sekretariat: Jalan ………………………………, Kota Bekasi, Jawa Barat',
+  alamat:'Jalan Perjuangan Nomor 99, Kelurahan Marga Mulya, Kecamatan Bekasi Utara, Kota Bekasi, Jawa Barat',
   kontak:'Telepon ……… · Pos-el ……………… · WhatsApp ………………',
   kota:'Bekasi', labelNip:'No. Anggota', logo:'',
   pejabat:[{jab:'Ketua',nama:'',nip:''},{jab:'Sekretaris',nama:'',nip:''},{jab:'Bendahara',nama:'',nip:''},{jab:'Ketua Pengawas',nama:'',nip:''},{jab:'Manajer',nama:'',nip:''}],
@@ -253,6 +255,7 @@ function sigTop(d,st,mode,kata){if(mode==='date')return `<div>${esc(st.kota)}, $
 function ttdPengurus(d,st,mode,kata){
   if(!(d.t2_jab||'').trim())return ttdBlock(d,st,{mode,kata});
   const top=sigTop(d,st,mode,kata);
+  if((d.t3_jab||'').trim())return `${top?`<div class="ttd" style="margin-bottom:0">${top}</div>`:''}<div class="c b" style="margin-top:14pt;page-break-inside:avoid">PENGURUS ${esc(st.sebutan)},</div><table class="ttd3" style="margin-top:4pt"><tr><td style="vertical-align:top">${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}</td><td style="vertical-align:top">${sigInner('',d.t2_jab,d.t2_nama,d.t2_nip,st)}</td><td style="vertical-align:top">${sigInner('',d.t3_jab,d.t3_nama,d.t3_nip,st)}</td></tr></table>`;
   return `${top?`<div class="ttd" style="margin-bottom:0">${top}</div>`:''}<div class="c b" style="margin-top:14pt;page-break-inside:avoid">PENGURUS ${esc(st.sebutan)},</div>`+ttdDua(sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st),sigInner('',d.t2_jab,d.t2_nama,d.t2_nip,st)).replace('margin-top:18pt','margin-top:4pt')}
 function ttdDua(left,right){return `<table class="ttd2"><tr><td>${left}</td><td>${right}</td></tr></table>`}
 function tembusanHTML(t){const L=lines(t);if(!L.length)return '';
@@ -269,8 +272,12 @@ const DI={k:'di',l:'di (tempat)',t:'text',def:'Tempat'};
 const TEMB={k:'tembusan',l:'Tembusan (satu per baris, kosongkan bila tidak ada)',t:'textarea',rows:2,def:''};
 const H=l=>({t:'h',l});
 const TTD2=(jab='Sekretaris')=>[H('Penanda tangan kedua (kosongkan jabatan bila cukup satu penanda tangan)'),{k:'t2_jab',l:'Jabatan',t:'text',def:jab},{k:'t2_nama',l:'Nama',t:'text',def:''},{k:'t2_nip',l:'No. Anggota (opsional)',t:'text',def:''}];
+// Rujukan dokumen dasar koperasi (Akta Pendirian No. 02/2011 memuat Anggaran Dasar; ART disahkan Rapat Anggota 25-09-2013)
+const AD_REF='Anggaran Dasar Koperasi sebagaimana termuat dalam Akta Pendirian Nomor 02 tanggal 7 Juli 2011 yang dibuat di hadapan Titik Krisna Murti Wikaningsih Hastuti, S.H., M.Kn., Notaris di Kota Bekasi, beserta perubahannya';
+const ART_REF='Anggaran Rumah Tangga Koperasi yang disahkan dalam Rapat Anggota tanggal 25 September 2013 beserta perubahannya';
+const kopId=st=>`${esc(st.namaPendek)}${st.akta?', '+esc(st.akta):''}${st.kedudukan?', berkedudukan di '+esc(st.kedudukan):''}`;
 const MENIMBANG={k:'menimbang',l:'Menimbang (satu butir per baris)',t:'textarea',rows:4,def:'bahwa dalam rangka meningkatkan pelayanan kepada anggota, perlu …;\nbahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a, perlu menetapkan Keputusan Pengurus tentang …;'};
-const MENGINGAT={k:'mengingat',l:'Mengingat (satu dasar per baris)',t:'textarea',rows:4,def:'Undang-Undang Nomor 25 Tahun 1992 tentang Perkoperasian beserta perubahannya;\nAnggaran Dasar Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA);\nAnggaran Rumah Tangga Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA);\nKeputusan Rapat Anggota Tahunan Tahun Buku …;'};
+const MENGINGAT={k:'mengingat',l:'Mengingat (satu dasar per baris)',t:'textarea',rows:4,def:'Undang-Undang Nomor 25 Tahun 1992 tentang Perkoperasian beserta perubahannya;\n'+AD_REF+';\n'+ART_REF+';\nKeputusan Rapat Anggota Tahunan Tahun Buku …;'};
 const RP=n=>'Rp'+Math.round(+n||0).toLocaleString('id-ID');
 const num=v=>+String(v||'').replace(/[^\d,]/g,'').replace(',','.')||0;
 const pct=v=>parseFloat(String(v||'').replace(',','.').replace(/[^\d.]/g,''))||0;
@@ -281,12 +288,12 @@ const UU_KOP='Undang-Undang Nomor 25 Tahun 1992 tentang Perkoperasian beserta pe
 const DASAR_PKS=['Kitab Undang-Undang Hukum Perdata, khususnya Pasal 1313, Pasal 1320, dan Pasal 1338;',UU_KOP,
  'Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi;','Undang-Undang Nomor 10 Tahun 2020 tentang Bea Meterai;',
  'Peraturan Pemerintah Nomor 7 Tahun 2021 tentang Kemudahan, Pelindungan, dan Pemberdayaan Koperasi dan Usaha Mikro, Kecil, dan Menengah;',
- 'Anggaran Dasar dan Anggaran Rumah Tangga Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA);','Keputusan Rapat Anggota Tahunan Tahun Buku … tentang Rencana Kerja Koperasi.'].join('\n');
+ AD_REF+', khususnya Pasal 4 tentang tujuan Koperasi, Pasal 5 ayat (1) huruf p dan ayat (4) tentang kerja sama usaha, serta Pasal 23 tentang tugas dan kewenangan Pengurus;',ART_REF+';','Keputusan Rapat Anggota Tahunan Tahun Buku … tentang Rencana Kerja Koperasi.'].join('\n');
 const DASAR_PINJAM=['Kitab Undang-Undang Hukum Perdata, khususnya Pasal 1320, Pasal 1338, dan Pasal 1754 sampai dengan Pasal 1769 tentang pinjam-meminjam;',UU_KOP,
  'Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi;','Undang-Undang Nomor 10 Tahun 2020 tentang Bea Meterai;',
  'Peraturan Pemerintah Nomor 36 Tahun 2021 tentang Pengupahan beserta perubahannya, khususnya ketentuan pemotongan upah untuk pembayaran utang berdasarkan perjanjian tertulis;',
  'Peraturan Menteri Koperasi dan Usaha Kecil dan Menengah Nomor 8 Tahun 2023 tentang Usaha Simpan Pinjam oleh Koperasi;',
- 'Anggaran Dasar, Anggaran Rumah Tangga, dan Peraturan Khusus KORTIPA tentang Simpan Pinjam Anggota.'].join('\n');
+ AD_REF+', khususnya Pasal 5 ayat (6) tentang Unit Simpan Pinjam dan Pasal 23 tentang tugas dan kewenangan Pengurus;',ART_REF+', khususnya Pasal 4 tentang Simpanan Anggota dan Pasal 5 tentang Ketentuan Pinjaman Anggota;','Peraturan Khusus Koperasi tentang Simpan Pinjam Anggota (bila ada).'].join('\n');
 const PASAL_PKS=`Pasal 3
 HAK DAN KEWAJIBAN PIHAK PERTAMA
 (1) PIHAK PERTAMA berhak menerima barang/jasa sesuai jenis, mutu, jumlah, dan waktu yang disepakati.
@@ -344,56 +351,69 @@ PENUTUP
 Perjanjian ini dibuat dalam rangkap 2 (dua), masing-masing bermeterai cukup sesuai Undang-Undang tentang Bea Meterai dan mempunyai kekuatan hukum yang sama, serta mulai berlaku sejak ditandatangani oleh PARA PIHAK.`;
 const PASAL_PINJAM=`Pasal 3
 JAMINAN
-(1) PIHAK KEDUA menjaminkan simpanan pokok, simpanan wajib, simpanan sukarela, dan Sisa Hasil Usaha yang menjadi haknya pada PIHAK PERTAMA sebagai jaminan pelunasan pinjaman.
+(1) PIHAK KEDUA menjaminkan simpanan pokok, simpanan wajib, simpanan sukarela (SIMPATI PATRIOT), dan bagian Sisa Hasil Usaha yang menjadi haknya pada PIHAK PERTAMA sebagai jaminan pelunasan pinjaman.
 (2) Apabila diperlukan sesuai Peraturan Khusus Koperasi, PIHAK KEDUA menyerahkan jaminan tambahan berupa … yang dikembalikan setelah pinjaman lunas.
 Pasal 4
-PELUNASAN DIPERCEPAT
-PIHAK KEDUA dapat melunasi sisa pinjaman sebelum jatuh tempo, dengan jasa dihitung sampai dengan bulan pelunasan sesuai Peraturan Khusus Koperasi.
+PELUNASAN DIPERCEPAT DAN PINJAMAN BERIKUTNYA
+(1) PIHAK KEDUA dapat melunasi sisa pinjaman sebelum jatuh tempo, dengan jasa dihitung sampai dengan bulan pelunasan sesuai Peraturan Khusus Koperasi.
+(2) Sesuai Anggaran Rumah Tangga Pasal 5 ayat (4), PIHAK KEDUA yang akan mengajukan pinjaman pada periode berikutnya harus memiliki sisa angsuran minimal 3 (tiga) bulan dan terlebih dahulu mengisi daftar antrian pinjaman.
 Pasal 5
 KETERLAMBATAN DAN WANPRESTASI
 (1) Apabila angsuran tidak terpotong dari gaji atau tidak dibayar tepat waktu, PIHAK KEDUA wajib membayar angsuran tersebut secara langsung kepada PIHAK PERTAMA.
 (2) Keterlambatan pembayaran angsuran dikenakan denda sesuai Peraturan Khusus Koperasi yang berlaku.
-(3) PIHAK KEDUA dinyatakan wanprestasi apabila tidak membayar angsuran selama 3 (tiga) bulan berturut-turut setelah diberikan teguran tertulis, dan PIHAK PERTAMA berhak menagih seluruh sisa pinjaman sekaligus.
+(3) PIHAK KEDUA yang melalaikan kewajiban membayar angsuran diberikan peringatan/teguran tertulis, dan apabila tidak diindahkan dapat diberhentikan dari keanggotaan sesuai Anggaran Rumah Tangga Pasal 22 dan Anggaran Dasar Pasal 46.
+(4) PIHAK KEDUA dinyatakan wanprestasi apabila tidak membayar angsuran selama 3 (tiga) bulan berturut-turut setelah diberikan teguran tertulis, dan PIHAK PERTAMA berhak menagih seluruh sisa pinjaman sekaligus.
 Pasal 6
-BERHENTI BEKERJA, KELUAR DARI KEANGGOTAAN, ATAU MENINGGAL DUNIA
-(1) Apabila PIHAK KEDUA berhenti bekerja dari PERUMDA Tirta Patriot atau keluar dari keanggotaan Koperasi, seluruh sisa pinjaman menjadi jatuh tempo dan diperhitungkan terlebih dahulu dengan simpanan serta hak-hak PIHAK KEDUA pada Koperasi.
-(2) Apabila PIHAK KEDUA meninggal dunia, penyelesaian sisa pinjaman diperhitungkan dengan simpanan dan hak-hak PIHAK KEDUA serta manfaat asuransi pinjaman (bila ada), dan selebihnya diselesaikan bersama ahli waris secara kekeluargaan.
+BERAKHIRNYA KEANGGOTAAN, BERHENTI BEKERJA, ATAU MENINGGAL DUNIA
+(1) Apabila keanggotaan PIHAK KEDUA berakhir sebagaimana dimaksud dalam Anggaran Dasar Pasal 12, termasuk karena berhenti bekerja dari PERUMDA Tirta Patriot, seluruh sisa pinjaman menjadi jatuh tempo dan diperhitungkan terlebih dahulu dengan simpanan serta hak-hak PIHAK KEDUA pada Koperasi.
+(2) Sesuai Anggaran Rumah Tangga Pasal 22 ayat (3), simpanan PIHAK KEDUA baru dikembalikan setelah PIHAK KEDUA menyelesaikan seluruh kewajiban utang-piutangnya kepada Koperasi.
+(3) Apabila PIHAK KEDUA meninggal dunia, penyelesaian sisa pinjaman diperhitungkan dengan simpanan dan hak-hak PIHAK KEDUA serta manfaat asuransi pinjaman (bila ada), dan selebihnya diselesaikan bersama ahli waris secara kekeluargaan.
 Pasal 7
 PELINDUNGAN DATA PRIBADI
 PIHAK PERTAMA hanya menggunakan data pribadi PIHAK KEDUA untuk keperluan pemberian, penagihan, dan pemotongan angsuran pinjaman, serta menjaga kerahasiaannya sesuai Undang-Undang tentang Pelindungan Data Pribadi.
 Pasal 8
 PENYELESAIAN PERSELISIHAN
-(1) Perselisihan yang timbul diselesaikan secara musyawarah untuk mufakat berdasarkan asas kekeluargaan, dengan melibatkan Pengawas Koperasi apabila diperlukan.
+(1) Perselisihan yang timbul diselesaikan secara musyawarah untuk mufakat berdasarkan asas kekeluargaan sebagaimana dimaksud dalam Anggaran Dasar Pasal 2, dengan melibatkan Pengawas Koperasi apabila diperlukan.
 (2) Apabila musyawarah tidak mencapai mufakat, PARA PIHAK sepakat memilih domisili hukum di Kepaniteraan Pengadilan Negeri Bekasi.
 Pasal 9
 PENUTUP
-(1) Hal-hal yang belum diatur dalam perjanjian ini tunduk pada Anggaran Dasar, Anggaran Rumah Tangga, Peraturan Khusus Koperasi, dan peraturan perundang-undangan yang berlaku.
+(1) Hal-hal yang belum diatur dalam perjanjian ini tunduk pada Anggaran Dasar, Anggaran Rumah Tangga, Peraturan Khusus Koperasi, keputusan Rapat Anggota, dan peraturan perundang-undangan yang berlaku.
 (2) Perubahan perjanjian ini hanya dapat dilakukan dengan adendum tertulis yang disepakati PARA PIHAK.
 (3) Perjanjian ini dibuat rangkap 2 (dua), masing-masing bermeterai cukup sesuai Undang-Undang tentang Bea Meterai dan mempunyai kekuatan hukum yang sama.`;
 
 const T={
 /* ---------- Naskah Pengurus (Arahan) ---------- */
 peraturan:{nama:'Peraturan Khusus',kat:'Arahan',kode:'PK',head:'title',sig:'ditetapkan',defTtd:0,
-  desc:'Penjabaran Anggaran Dasar/ART yang berlaku umum (bab & pasal), mis. ketentuan simpan pinjam.',
+  desc:'Peraturan pelaksanaan AD/ART yang ditetapkan dengan persetujuan Rapat Anggota (AD Pasal 48; ART Pasal 25), mis. simpan pinjam.',
   title:(d,st,no)=>['PERATURAN KHUSUS',esc(st.sebutan),'NOMOR '+no,'TENTANG',esc((d.hal||'').toUpperCase())],
-  fields:[HAL('Ketentuan Simpan Pinjam Anggota'),MENIMBANG,MENGINGAT,{k:'batang',l:'Batang tubuh (baris "BAB …"/"Pasal …"/huruf kapital otomatis rata tengah)',t:'textarea',rows:12,
-    def:'BAB I\nKETENTUAN UMUM\nPasal 1\nDalam Peraturan Khusus ini yang dimaksud dengan:\n1. Koperasi adalah Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA).\n2. Anggota adalah karyawan PERUMDA Tirta Patriot yang telah terdaftar sebagai anggota Koperasi.\n3. Pengurus adalah Pengurus Koperasi yang dipilih oleh Rapat Anggota.\nBAB II\nSIMPANAN ANGGOTA\nPasal 2\n(1) Setiap anggota wajib membayar simpanan pokok sebesar Rp… dan simpanan wajib sebesar Rp… setiap bulan.\n(2) Simpanan wajib dipotong dari gaji anggota setiap bulan.\nBAB III\nPINJAMAN ANGGOTA\nPasal 3\n(1) Pinjaman diberikan paling banyak … kali gaji pokok dengan jangka waktu paling lama … bulan.\n(2) Jasa pinjaman ditetapkan sebesar …% per bulan.\nBAB IV\nKETENTUAN PENUTUP\nPasal 4\nPeraturan Khusus ini mulai berlaku pada tanggal ditetapkan.'},...TTD2()],
-  body:(d,st)=>`<p class="c b" style="margin:10pt 0">PENGURUS ${esc(st.sebutan)},</p>${kv([['Menimbang',listTbl(d.menimbang,'alpha')],['Mengingat',listTbl(d.mengingat,'num')]],'2.8cm')}<p class="c b" style="margin:10pt 0">MEMUTUSKAN:</p>${kv([['Menetapkan','PERATURAN KHUSUS TENTANG '+esc((d.hal||'').toUpperCase())+'.']],'2.8cm')}<div style="margin-top:8pt">${batang(d.batang)}</div>`},
+  warn:d=>/rapat anggota/i.test(d.memperhatikan||'')?'':'Peraturan Khusus ditetapkan oleh/atas persetujuan Rapat Anggota (AD Pasal 48; ART Pasal 25). Cantumkan keputusan Rapat Anggotanya pada kolom "Memperhatikan".',
+  fields:[{t:'note',l:'Menurut AD Pasal 48 dan ART Pasal 25, Peraturan Khusus ditetapkan oleh Rapat Anggota dan tidak boleh bertentangan dengan Anggaran Dasar. Isi angka yang masih "…" sesuai keputusan Rapat Anggota.'},
+    HAL('Ketentuan Simpan Pinjam Anggota'),
+    {...MENIMBANG,def:'bahwa untuk memberikan kepastian dan pelayanan yang adil kepada anggota dalam kegiatan simpan pinjam, perlu disusun ketentuan pelaksanaan Anggaran Dasar dan Anggaran Rumah Tangga Koperasi;\nbahwa berdasarkan Anggaran Dasar Pasal 48 dan Anggaran Rumah Tangga Pasal 25, ketentuan yang belum diatur dalam Anggaran Rumah Tangga diatur dengan Peraturan Khusus atas persetujuan Rapat Anggota;\nbahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a dan huruf b, perlu menetapkan Peraturan Khusus tentang Ketentuan Simpan Pinjam Anggota;'},
+    MENGINGAT,{k:'memperhatikan',l:'Memperhatikan',t:'textarea',rows:2,def:'Keputusan Rapat Anggota tanggal … yang menyetujui Peraturan Khusus ini.'},
+    {k:'batang',l:'Batang tubuh (baris "BAB …"/"Pasal …"/huruf kapital otomatis rata tengah)',t:'textarea',rows:16,
+    def:'BAB I\nKETENTUAN UMUM\nPasal 1\nDalam Peraturan Khusus ini yang dimaksud dengan:\n1. Koperasi adalah Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA), koperasi primer yang didirikan berdasarkan Akta Pendirian Nomor 02 tanggal 7 Juli 2011.\n2. Anggota adalah karyawan PERUMDA Tirta Patriot (dahulu PDAM Tirta Patriot) yang berstatus calon pegawai dan/atau pegawai dan telah memenuhi persyaratan keanggotaan sesuai Anggaran Dasar Pasal 6 dan Pasal 7 serta Anggaran Rumah Tangga Pasal 2.\n3. Anggota Luar Biasa adalah mantan karyawan yang telah pensiun dan/atau karyawan perusahaan lain yang terikat kontrak kerja sama dengan PERUMDA Tirta Patriot.\n4. Pengurus adalah Pengurus Koperasi yang dipilih dari dan oleh anggota dalam Rapat Anggota.\n5. SIMPATI PATRIOT adalah simpanan sukarela anggota pada Koperasi.\nBAB II\nSIMPANAN ANGGOTA\nPasal 2\n(1) Simpanan pokok sebesar Rp500.000,00 (lima ratus ribu rupiah) sesuai Anggaran Dasar Pasal 6, dan dapat dicicil paling banyak 10 (sepuluh) kali angsuran dalam 10 (sepuluh) bulan sesuai Anggaran Rumah Tangga Pasal 4 ayat (2).\n(2) Simpanan wajib sebesar Rp… setiap bulan sesuai Keputusan Rapat Anggota, dibayarkan melalui pemotongan gaji.\n(3) Simpanan pokok dan simpanan wajib tidak dapat diambil kembali selama yang bersangkutan masih menjadi anggota.\n(4) Simpanan sukarela SIMPATI PATRIOT mendapatkan imbalan jasa sebesar …% yang ditetapkan berdasarkan Keputusan Rapat Anggota.\nBAB III\nPINJAMAN ANGGOTA\nPasal 3\n(1) Yang berhak meminjam adalah anggota yang telah melunasi simpanan pokok.\n(2) Besarnya pinjaman paling banyak Rp… sesuai keputusan Rapat Anggota.\n(3) Besarnya pinjaman yang diajukan dianalisis oleh Pengurus berdasarkan kemampuan keuangan Koperasi.\n(4) Anggota yang akan melakukan peminjaman pada periode berikutnya harus memiliki sisa angsuran minimal 3 (tiga) bulan dan terlebih dahulu mengisi daftar antrian pinjaman.\n(5) Jasa pinjaman sebesar …% per bulan dengan jangka waktu paling lama … bulan.\n(6) Angsuran dipotong dari gaji melalui Bagian Keuangan PERUMDA Tirta Patriot berdasarkan persetujuan tertulis anggota.\nPasal 4\n(1) Keterlambatan pembayaran angsuran dikenakan denda sebesar ….\n(2) Anggota yang melalaikan kewajiban membayar simpanan dan angsurannya diberikan peringatan/teguran, dan apabila tidak diindahkan dapat diberhentikan sesuai Anggaran Rumah Tangga Pasal 22.\nBAB IV\nKETENTUAN PENUTUP\nPasal 5\n(1) Hal-hal yang belum diatur dalam Peraturan Khusus ini ditetapkan oleh Pengurus dan dilaporkan pada Rapat Anggota berikutnya.\n(2) Peraturan Khusus ini mulai berlaku pada tanggal ditetapkan.'},...TTD2()],
+  body:(d,st)=>{const rows=[['Menimbang',listTbl(d.menimbang,'alpha')],['Mengingat',listTbl(d.mengingat,'num')]];if(lines(d.memperhatikan).length)rows.push(['Memperhatikan',listTbl(d.memperhatikan,'num')]);
+    return `<p class="c b" style="margin:10pt 0">PENGURUS ${esc(st.sebutan)},<br>DENGAN PERSETUJUAN RAPAT ANGGOTA,</p>${kv(rows,'2.8cm')}<p class="c b" style="margin:10pt 0">MEMUTUSKAN:</p>${kv([['Menetapkan','PERATURAN KHUSUS TENTANG '+esc((d.hal||'').toUpperCase())+'.']],'2.8cm')}<div style="margin-top:8pt">${batang(d.batang)}</div>`}},
 keputusan:{nama:'Keputusan Pengurus',kat:'Arahan',kode:'SK-PENG',head:'title',sig:'ditetapkan',defTtd:0,
-  desc:'Penetapan pengurus (tim, besaran jasa, pengangkatan karyawan koperasi, dsb.) dengan diktum.',
+  desc:'Keputusan dalam wewenang Pengurus (mis. pengangkatan Manajer/karyawan — AD Pasal 24; ART Pasal 19) dengan diktum.',
   title:(d,st,no)=>['KEPUTUSAN PENGURUS',esc(st.sebutan),'NOMOR '+no,'TENTANG',esc((d.hal||'').toUpperCase())],
-  fields:[HAL('Penetapan Besaran Jasa Pinjaman Anggota'),MENIMBANG,MENGINGAT,{k:'memperhatikan',l:'Memperhatikan (opsional)',t:'textarea',rows:2,def:'Hasil Rapat Pengurus dan Pengawas tanggal ….'},
-    {k:'diktum',l:'Diktum (satu diktum per baris → KESATU, KEDUA, …)',t:'textarea',rows:5,def:'Menetapkan besaran jasa pinjaman anggota sebesar …% (… persen) per bulan.\nKetentuan sebagaimana dimaksud dalam Diktum KESATU berlaku untuk pinjaman yang diajukan sejak tanggal ….\nHal-hal yang belum diatur dalam Keputusan ini akan diatur kemudian oleh Pengurus.\nKeputusan Pengurus ini mulai berlaku pada tanggal ditetapkan.'},...TTD2(),TEMB],
+  fields:[HAL('Pengangkatan Manajer Koperasi'),
+    {...MENIMBANG,def:'bahwa untuk mengelola usaha Koperasi secara profesional, Pengurus dapat mengangkat Manajer yang diberi wewenang dan kuasa untuk mengelola usaha Koperasi sebagaimana diatur dalam Anggaran Dasar Pasal 22 ayat (4) dan Pasal 32;\nbahwa berdasarkan Anggaran Rumah Tangga Pasal 19 ayat (2), Manajer, pengelola usaha, kepala bagian, dan karyawan diangkat melalui Surat Keputusan Pengurus Koperasi dan dilaporkan pada Rapat Anggota;\nbahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a dan huruf b, perlu menetapkan Keputusan Pengurus tentang Pengangkatan Manajer Koperasi;'},
+    MENGINGAT,{k:'memperhatikan',l:'Memperhatikan (opsional)',t:'textarea',rows:2,def:'Persetujuan Rapat Anggota tanggal … mengenai pengangkatan Manajer sesuai Anggaran Dasar Pasal 32 ayat (3);\nHasil Rapat Pengurus tanggal ….'},
+    {k:'diktum',l:'Diktum (satu diktum per baris → KESATU, KEDUA, …)',t:'textarea',rows:6,def:'Mengangkat Saudara/i … sebagai Manajer Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA) terhitung mulai tanggal ….\nManajer sebagaimana dimaksud dalam Diktum KESATU mempunyai tugas dan kewajiban sebagaimana diatur dalam Anggaran Dasar Pasal 33 serta bertanggung jawab kepada Pengurus sesuai Anggaran Dasar Pasal 32 ayat (5).\nPenghasilan, jangka waktu, hak dan kewajiban, serta konsekuensi pelanggaran diatur dalam kontrak kerja tertulis bermeterai yang ditandatangani Pengurus atas nama Koperasi dan Manajer sesuai Anggaran Rumah Tangga Pasal 19 ayat (5) sampai dengan ayat (7).\nPengangkatan ini dilaporkan pada Rapat Anggota berikutnya.\nKeputusan Pengurus ini mulai berlaku pada tanggal ditetapkan, dengan ketentuan apabila di kemudian hari terdapat kekeliruan akan diperbaiki sebagaimana mestinya.'},...TTD2(),TEMB],
   body:(d,st)=>{const L=lines(d.diktum);const rows=[['Menimbang',listTbl(d.menimbang,'alpha')],['Mengingat',listTbl(d.mengingat,'num')]];if(lines(d.memperhatikan).length)rows.push(['Memperhatikan',listTbl(d.memperhatikan,'num')]);
     return `<p class="c b" style="margin:10pt 0">PENGURUS ${esc(st.sebutan)},</p>${kv(rows,'2.8cm')}<p class="c b" style="margin:10pt 0">MEMUTUSKAN:</p>${kv([['Menetapkan','KEPUTUSAN PENGURUS TENTANG '+esc((d.hal||'').toUpperCase())+'.'],...L.map((x,i)=>[ORD[i]||('KE-'+(i+1)),`<span class="j">${esc(x)}</span>`])],'2.8cm')}`}},
 surat_edaran:{nama:'Surat Edaran Pengurus',kat:'Arahan',kode:'SE-PENG',head:'title',sig:'ditetapkan',defTtd:0,
-  desc:'Pemberitahuan atau petunjuk pelaksanaan kepada seluruh anggota.',
+  desc:'Pemberitahuan atau petunjuk pelaksanaan kepada seluruh anggota (mis. tata cara pinjaman sesuai ART Pasal 4–5).',
   pre:d=>ythBlock(d),
   title:(d,st,no)=>['SURAT EDARAN PENGURUS','NOMOR '+no,'TENTANG',esc((d.hal||'').toUpperCase())],
   fields:[YTH('Seluruh Anggota\nKoperasi Karyawan PERUMDA Tirta Patriot (KORTIPA)'),{k:'di',l:'di (tempat)',t:'text',def:''},HAL('Tata Cara Pengajuan Pinjaman Anggota'),
-    {k:'latar',l:'1. Latar Belakang',t:'textarea',rows:3,def:'Dalam rangka tertib administrasi pengajuan pinjaman anggota, …'},{k:'maksud',l:'2. Maksud dan Tujuan',t:'textarea',rows:2,def:'Surat Edaran ini dimaksudkan sebagai pedoman bagi anggota dalam …'},
-    {k:'ruang',l:'3. Ruang Lingkup',t:'textarea',rows:2,def:'Ruang lingkup Surat Edaran ini meliputi …'},{k:'dasar',l:'4. Dasar',t:'textarea',rows:3,def:'Peraturan Khusus Nomor … tentang Ketentuan Simpan Pinjam Anggota.'},
-    {k:'isi',l:'5. Isi Edaran',t:'textarea',rows:5,def:'Sehubungan dengan hal tersebut di atas, anggota yang akan mengajukan pinjaman agar:\na. mengisi formulir permohonan pinjaman;\nb. melampirkan fotokopi slip gaji terakhir;\nc. …\n\nDemikian Surat Edaran ini untuk menjadi perhatian dan dilaksanakan.'},...TTD2(),TEMB],
+    {k:'latar',l:'1. Latar Belakang',t:'textarea',rows:3,def:'Dalam rangka tertib administrasi serta pelayanan pinjaman yang adil bagi seluruh anggota, perlu disampaikan tata cara pengajuan pinjaman sesuai Anggaran Dasar dan Anggaran Rumah Tangga Koperasi.'},
+    {k:'maksud',l:'2. Maksud dan Tujuan',t:'textarea',rows:2,def:'Surat Edaran ini dimaksudkan sebagai pedoman bagi anggota dalam mengajukan pinjaman, dengan tujuan agar proses pinjaman berjalan tertib, transparan, dan sesuai kemampuan keuangan Koperasi.'},
+    {k:'ruang',l:'3. Ruang Lingkup',t:'textarea',rows:2,def:'Ruang lingkup Surat Edaran ini meliputi persyaratan, tata cara pengajuan, dan pembayaran angsuran pinjaman anggota.'},
+    {k:'dasar',l:'4. Dasar',t:'textarea',rows:3,def:'a. Anggaran Dasar Koperasi Pasal 6 dan Pasal 7 tentang keanggotaan serta Pasal 38 tentang simpanan;\nb. Anggaran Rumah Tangga Koperasi Pasal 4 tentang Simpanan Anggota dan Pasal 5 tentang Ketentuan Pinjaman Anggota;\nc. Peraturan Khusus Nomor … tentang Ketentuan Simpan Pinjam Anggota.'},
+    {k:'isi',l:'5. Isi Edaran',t:'textarea',rows:8,def:'Sehubungan dengan hal tersebut di atas, disampaikan ketentuan sebagai berikut:\na. Pinjaman hanya dapat diberikan kepada anggota yang telah melunasi simpanan pokok (Anggaran Rumah Tangga Pasal 4 ayat (2) huruf b).\nb. Besarnya pinjaman paling banyak sesuai keputusan Rapat Anggota dan dianalisis oleh Pengurus berdasarkan kemampuan keuangan Koperasi (Anggaran Rumah Tangga Pasal 5).\nc. Anggota yang akan meminjam kembali harus memiliki sisa angsuran minimal 3 (tiga) bulan dan terlebih dahulu mengisi daftar antrian pinjaman.\nd. Permohonan diajukan dengan mengisi formulir permohonan pinjaman dan melampirkan fotokopi slip gaji terakhir.\ne. Angsuran dipotong dari gaji melalui Bagian Keuangan PERUMDA Tirta Patriot berdasarkan persetujuan tertulis anggota.\n\nDemikian Surat Edaran ini untuk menjadi perhatian dan dilaksanakan.'},...TTD2(),TEMB],
   body:d=>sections(d,[['latar','Latar Belakang'],['maksud','Maksud dan Tujuan'],['ruang','Ruang Lingkup'],['dasar','Dasar'],['isi','Isi Edaran']],'num')},
 surat_tugas:{nama:'Surat Tugas',kat:'Arahan',kode:'ST',head:'title',sig:'date',
   desc:'Penugasan pengurus/karyawan koperasi untuk rapat, pelatihan, kunjungan, dsb.',
@@ -410,12 +430,16 @@ surat_dinas:{nama:'Surat Keluar',kat:'Korespondensi',kode:'SKEL',head:'surat',si
     {k:'isi',l:'Isi surat (pisahkan paragraf dengan baris kosong)',t:'textarea',rows:10,def:'Dengan hormat,\n\nSehubungan dengan …, bersama ini kami mohon bantuan Bapak/Ibu untuk melakukan pemotongan gaji anggota Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA) atas simpanan wajib dan angsuran pinjaman bulan … sebagaimana daftar terlampir.\n\nDemikian kami sampaikan, atas perhatian dan kerja sama Bapak/Ibu kami ucapkan terima kasih.'},...TTD2(),TEMB],
   body:d=>para(d.isi)},
 undangan:{nama:'Surat Undangan',kat:'Korespondensi',kode:'UND',head:'surat',sig:'plain',
-  desc:'Undangan Rapat Anggota Tahunan (RAT), rapat pengurus, atau kegiatan koperasi.',
-  fields:[{...SIFAT,def:'Penting'},LAMP,HAL('Undangan Rapat Anggota Tahunan Tahun Buku …'),YTH('Seluruh Anggota\nKoperasi Karyawan PERUMDA Tirta Patriot (KORTIPA)'),{...DI,def:''},
-    {k:'pembuka',l:'Paragraf pembuka',t:'textarea',rows:3,def:'Berdasarkan Anggaran Dasar Koperasi, dengan hormat kami mengundang Saudara/i untuk hadir pada Rapat Anggota Tahunan (RAT) Tahun Buku … yang akan dilaksanakan pada:'},
+  desc:'Undangan Rapat Anggota Tahunan (RAT) sesuai AD Pasal 13–18, rapat pengurus, atau kegiatan koperasi.',
+  warn:d=>{const w=[];const rat=/rapat anggota/i.test((d.hal||'')+' '+(d.acara||''));const a=parts(d.acara_tgl),t=parts(d.tanggal);
+    if(rat&&a&&t){const hari=Math.round((new Date(a[0],a[1]-1,a[2])-new Date(t[0],t[1]-1,t[2]))/864e5);if(hari<14)w.push(`Undangan dan materi Rapat Anggota harus disampaikan paling lambat 14 hari sebelum rapat (AD Pasal 16; ART Pasal 15 ayat (2): 14 hari kerja). Saat ini hanya ${hari} hari.`)}
+    if(/tahunan|RAT\b/i.test(d.hal||'')&&a&&a[1]>6)w.push('RAT diadakan paling lambat 6 bulan sesudah tutup buku 31 Desember (AD Pasal 18 ayat (1)); periksa kembali tanggal rapat.');return w.join(' ')},
+  fields:[{...SIFAT,def:'Penting'},{...LAMP,def:'1 (satu) berkas bahan dan tata tertib rapat'},HAL('Undangan Rapat Anggota Tahunan Tahun Buku …'),YTH('Seluruh Anggota\nKoperasi Karyawan PERUMDA Tirta Patriot (KORTIPA)'),{...DI,def:''},
+    {k:'pembuka',l:'Paragraf pembuka',t:'textarea',rows:3,def:'Berdasarkan Anggaran Dasar Koperasi Pasal 13 dan Pasal 18, dengan hormat kami mengundang Saudara/i untuk hadir pada Rapat Anggota Tahunan (RAT) Tahun Buku … yang akan dilaksanakan pada:'},
     {k:'acara_tgl',l:'Tanggal acara',t:'date',def:''},{k:'waktu',l:'Waktu',t:'text',def:'09.00 WIB s.d. selesai'},
-    {k:'tempat',l:'Tempat',t:'text',def:'Aula Kantor PERUMDA Tirta Patriot'},{k:'acara',l:'Acara',t:'text',def:'Laporan Pertanggungjawaban Pengurus dan Pengawas, Pengesahan Neraca, Pembagian SHU, Rencana Kerja Tahun Buku berikutnya'},
-    {k:'penutup',l:'Paragraf penutup',t:'textarea',rows:2,def:'Mengingat pentingnya acara tersebut, kami harapkan kehadiran Saudara/i tepat pada waktunya. Atas perhatiannya kami ucapkan terima kasih.'},...TTD2(),TEMB],
+    {k:'tempat',l:'Tempat',t:'text',def:'Aula Kantor PERUMDA Tirta Patriot, Jalan Perjuangan Nomor 99, Bekasi'},
+    {k:'acara',l:'Acara (sesuai AD Pasal 18 ayat (2) dan (3))',t:'text',def:'Laporan Pertanggungjawaban Pengurus; Neraca dan Perhitungan Hasil Usaha Tahun Buku yang berakhir 31 Desember …; Penggunaan dan Pembagian Sisa Hasil Usaha; Pertanggungjawaban Tugas Pengawas; Rencana Kerja dan Rencana Anggaran Pendapatan dan Belanja Tahun Buku berikutnya'},
+    {k:'penutup',l:'Paragraf penutup',t:'textarea',rows:3,def:'Bahan dan tata tertib rapat kami sampaikan bersama surat ini. Mengingat Rapat Anggota sah apabila dihadiri lebih dari ½ (satu per dua) jumlah anggota (Anggaran Dasar Pasal 14 ayat (1)), kami sangat mengharapkan kehadiran Saudara/i tepat pada waktunya. Atas perhatiannya kami ucapkan terima kasih.'},...TTD2(),TEMB],
   body:d=>`${para(d.pembuka)}<div style="margin:4pt 0 10pt 1.2cm">${kv([['hari, tanggal',`${hariIndo(d.acara_tgl)}, ${tglIndo(d.acara_tgl)}`],['waktu',esc(d.waktu)],['tempat',esc(d.tempat)],['acara',esc(d.acara)]],'3cm')}</div>${para(d.penutup)}`},
 memo:{nama:'Memo Internal',kat:'Korespondensi',kode:'MEMO',head:'nota',sig:'plain',noteTitle:'MEMO INTERNAL',rows:['yth','dari','tanggal','nomor','hal'],
   desc:'Catatan singkat antarpengurus, pengawas, dan karyawan koperasi.',
@@ -425,12 +449,13 @@ memo:{nama:'Memo Internal',kat:'Korespondensi',kode:'MEMO',head:'nota',sig:'plai
 
 /* ---------- Khusus, Keanggotaan & Simpan Pinjam ---------- */
 surat_keterangan:{nama:'Surat Keterangan Anggota',kat:'Khusus',kode:'SKET',head:'title',sig:'date',
-  desc:'Keterangan status keanggotaan, saldo simpanan, atau keperluan lain anggota.',
+  desc:'Keterangan status keanggotaan (Anggota / Anggota Luar Biasa — AD Pasal 7; ART Pasal 2) atau keperluan lain.',
   title:(d,st,no)=>['SURAT KETERANGAN','NOMOR '+no],
   fields:[HAL('Keterangan Keanggotaan'),H('Anggota yang diterangkan'),{k:'ket_nama',l:'Nama',t:'text',def:'Nama Anggota'},{k:'ket_nip',l:'No. Anggota',t:'text',def:'0000'},
+    {k:'ket_status',l:'Status keanggotaan',t:'select',o:['Anggota','Anggota Luar Biasa'],def:'Anggota'},
     {k:'ket_jabatan',l:'NPP / Jabatan di PERUMDA',t:'text',def:'… / Staf Bagian …'},{k:'ket_unit',l:'Unit kerja',t:'text',def:'Bagian …'},
-    {k:'isi',l:'Isi keterangan',t:'textarea',rows:4,def:'adalah benar anggota Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA) sejak tanggal … dan sampai dengan saat ini berstatus anggota aktif.\n\nDemikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.'},...TTD2(''),TEMB],
-  body:(d,st)=>`<p>Yang bertanda tangan di bawah ini Pengurus ${esc(st.namaPendek)}, dengan ini menerangkan bahwa:</p><div style="margin-left:.6cm">${kv([['Nama',esc(d.ket_nama)],['No. Anggota',esc(d.ket_nip)],['NPP / Jabatan',esc(d.ket_jabatan)],['Unit kerja',esc(d.ket_unit)]],'3.6cm')}</div><div style="margin-top:8pt">${para(d.isi)}</div>`},
+    {k:'isi',l:'Isi keterangan',t:'textarea',rows:4,def:'adalah benar terdaftar dalam Buku Daftar Anggota Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA) sejak tanggal …, telah melunasi simpanan pokok, dan sampai dengan saat ini berstatus aktif.\n\nDemikian surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.'},...TTD2(''),TEMB],
+  body:(d,st)=>`<p>Yang bertanda tangan di bawah ini Pengurus ${esc(st.namaPendek)}, dengan ini menerangkan bahwa:</p><div style="margin-left:.6cm">${kv([['Nama',esc(d.ket_nama)],['No. Anggota',esc(d.ket_nip)],['Status keanggotaan',esc(d.ket_status||'Anggota')],['NPP / Jabatan',esc(d.ket_jabatan)],['Unit kerja',esc(d.ket_unit)]],'3.8cm')}</div><div style="margin-top:8pt">${para(d.isi)}</div>`},
 ket_lunas:{nama:'Surat Keterangan Lunas',kat:'Khusus',kode:'SKL',head:'title',sig:'date',
   desc:'Keterangan bahwa anggota telah melunasi pinjaman/kewajibannya.',
   title:(d,st,no)=>['SURAT KETERANGAN LUNAS','NOMOR '+no],
@@ -443,7 +468,7 @@ perjanjian_pinjaman:{nama:'Perjanjian Pinjaman Anggota',kat:'Khusus',kode:'PPA',
   desc:'Perjanjian pinjaman koperasi–anggota: hitung angsuran otomatis, potong gaji, dasar hukum lengkap.',
   title:(d,st,no)=>['SURAT PERJANJIAN PINJAMAN ANGGOTA','NOMOR '+no],
   warn:d=>{const j=Math.round(pct(d.jasa)*12*100)/100;const w=[];if(j>24)w.push(`Jasa ${pct(d.jasa)}% per bulan = ${j}% per tahun, melebihi batas suku bunga pinjaman 24% per tahun (Permenkop UKM No. 8 Tahun 2023 Pasal 27 ayat (3)).`);return w.join(' ')},
-  fields:[{t:'note',l:'Klausul disusun berdasarkan KUHPerdata, UU Perkoperasian beserta perubahannya, PP Pengupahan, Permenkop UKM 8/2023, UU PDP, dan UU Bea Meterai. Mohon ditelaah bagian hukum/notaris sebelum dipakai, dan perbarui dasar hukum bila UU Perkoperasian baru sudah diundangkan.'},
+  fields:[{t:'note',l:'Klausul disusun berdasarkan Akta Pendirian/AD (No. 02/2011), ART (2013), KUHPerdata, UU Perkoperasian beserta perubahannya, PP Pengupahan, Permenkop UKM 8/2023, UU PDP, dan UU Bea Meterai. Mohon ditelaah bagian hukum/notaris sebelum dipakai, dan perbarui dasar hukum bila UU Perkoperasian baru sudah diundangkan.'},
     HAL('Pinjaman Uang Anggota'),{k:'tempat',l:'Tempat penandatanganan',t:'text',def:'Sekretariat KORTIPA'},
     H('Anggota peminjam (Pihak Kedua)'),{k:'p_nama',l:'Nama',t:'text',def:'Nama Anggota'},{k:'p_noang',l:'No. Anggota',t:'text',def:'0000'},{k:'p_npp',l:'NPP',t:'text',def:'…'},
     {k:'p_unit',l:'Jabatan / unit kerja di PERUMDA',t:'text',def:'Staf Bagian …'},{k:'p_nik',l:'NIK (KTP)',t:'text',def:'…'},{k:'p_alamat',l:'Alamat',t:'text',def:'…'},
@@ -456,7 +481,7 @@ perjanjian_pinjaman:{nama:'Perjanjian Pinjaman Anggota',kat:'Khusus',kode:'PPA',
     {k:'tahu_jab',l:'Mengetahui — jabatan (mis. Kepala Bagian Keuangan PERUMDA, untuk potong gaji)',t:'text',def:''},{k:'tahu_nama',l:'Mengetahui — nama',t:'text',def:''}],
   body:(d,st)=>{const x=pinjam(d);return `<p class="j" style="margin-top:8pt">Pada hari ini ${sebutHari(d.tanggal).replace(/^pada hari ini /,'')}, bertempat di ${esc(d.tempat)}, yang bertanda tangan di bawah ini:</p>
    <table class="m w100"><tr><td class="mk">1.</td><td style="width:3.8cm">Nama</td><td class="col">:</td><td><b>${esc(d.ttd_nama||'…')}</b></td></tr><tr><td></td><td>Jabatan</td><td class="col">:</td><td>${esc(d.ttd_jab)} ${esc(st.namaPendek)}</td></tr>
-   <tr><td></td><td colspan="3" class="j">dalam hal ini bertindak untuk dan atas nama ${esc(st.namaPendek)} berdasarkan Anggaran Dasar Koperasi, selanjutnya disebut <b>PIHAK PERTAMA</b>.</td></tr><tr><td colspan="4" style="height:5pt"></td></tr>
+   <tr><td></td><td colspan="3" class="j">selaku Pengurus yang berwenang mewakili Koperasi di dalam dan di luar pengadilan berdasarkan Anggaran Dasar Pasal 23, dalam hal ini bertindak untuk dan atas nama ${kopId(st)}, selanjutnya disebut <b>PIHAK PERTAMA</b>.</td></tr><tr><td colspan="4" style="height:5pt"></td></tr>
    <tr><td class="mk">2.</td><td>Nama</td><td class="col">:</td><td><b>${esc(d.p_nama)}</b></td></tr><tr><td></td><td>No. Anggota / NPP</td><td class="col">:</td><td>${esc(d.p_noang)} / ${esc(d.p_npp)}</td></tr>
    <tr><td></td><td>Jabatan / unit kerja</td><td class="col">:</td><td>${esc(d.p_unit)}</td></tr><tr><td></td><td>NIK</td><td class="col">:</td><td>${esc(d.p_nik)}</td></tr><tr><td></td><td>Alamat</td><td class="col">:</td><td>${esc(d.p_alamat)}</td></tr>
    <tr><td></td><td colspan="3" class="j">dalam hal ini bertindak untuk dan atas nama diri sendiri sebagai anggota Koperasi, selanjutnya disebut <b>PIHAK KEDUA</b>.</td></tr></table>
@@ -464,7 +489,7 @@ perjanjian_pinjaman:{nama:'Perjanjian Pinjaman Anggota',kat:'Khusus',kode:'PPA',
    <p class="j">sepakat mengadakan Perjanjian Pinjaman Anggota dengan ketentuan sebagai berikut:</p>
    <p class="c b" style="margin:8pt 0 0">Pasal 1</p><p class="c b" style="margin:0 0 4pt">JUMLAH DAN TUJUAN PINJAMAN</p>
    <table class="m w100"><tr><td class="mk">(1)</td><td class="j">PIHAK PERTAMA memberikan pinjaman kepada PIHAK KEDUA sebesar <b>${RP(x.P)}</b> (${terbilangRp(x.P)}), dan PIHAK KEDUA mengakui telah menerima uang tersebut dengan cukup.</td></tr>
-   <tr><td class="mk">(2)</td><td class="j">Pinjaman dipergunakan untuk ${esc(d.tujuan_pinjam)}, dan PIHAK KEDUA menjamin tidak menggunakannya untuk kegiatan yang bertentangan dengan peraturan perundang-undangan.</td></tr></table>
+   <tr><td class="mk">(2)</td><td class="j">Pinjaman dipergunakan untuk ${esc(d.tujuan_pinjam)}, dan PIHAK KEDUA menjamin tidak menggunakannya untuk kegiatan yang bertentangan dengan peraturan perundang-undangan.</td></tr><tr><td class="mk">(3)</td><td class="j">PIHAK KEDUA menyatakan telah melunasi simpanan pokok sehingga berhak memperoleh pinjaman sesuai Anggaran Rumah Tangga Pasal 4 ayat (2) huruf b, dan besarnya pinjaman telah dianalisis oleh Pengurus berdasarkan kemampuan keuangan Koperasi sesuai Anggaran Rumah Tangga Pasal 5 ayat (3).</td></tr></table>
    <p class="c b" style="margin:8pt 0 0">Pasal 2</p><p class="c b" style="margin:0 0 4pt">JANGKA WAKTU, JASA, DAN ANGSURAN</p>
    <table class="m w100"><tr><td class="mk">(1)</td><td class="j">Jangka waktu pinjaman ${x.n} (${terbilang(x.n)}) bulan, dengan jasa pinjaman sebesar ${esc(String(d.jasa))}% per bulan dihitung tetap (flat) dari pokok pinjaman, sesuai ketentuan Koperasi dan batas suku bunga pinjaman yang ditetapkan peraturan perundang-undangan.</td></tr>
    <tr><td class="mk">(2)</td><td class="j">PIHAK KEDUA wajib membayar angsuran setiap bulan sebesar <b>${RP(x.angs)}</b> (${terbilangRp(x.angs)}), terdiri atas pokok ${RP(x.pokok)} dan jasa ${RP(x.jasa)}, mulai bulan ${esc(d.mulai)} sampai lunas.</td></tr>
@@ -494,30 +519,38 @@ surat_pengantar:{nama:'Surat Pengantar',kat:'Khusus',kode:'SP',head:'title',sig:
     {k:'penerima',l:'Kolom penerima (opsional): Jabatan',t:'text',def:''}],
   body:d=>`${ythBlock(d)}<table class="tbl"><tr><th style="width:1cm">No.</th><th>Naskah / Barang yang Dikirimkan</th><th style="width:3.2cm">Banyaknya</th><th style="width:4cm">Keterangan</th></tr>${lines(d.item).map((x,i)=>{const c=x.split('|').map(s=>esc((s||'').trim()));return `<tr><td class="c">${i+1}.</td><td>${c[0]||''}</td><td>${c[1]||''}</td><td>${c[2]||''}</td></tr>`}).join('')||'<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>'}</table>`},
 pengumuman:{nama:'Pengumuman',kat:'Khusus',kode:'PENG',head:'title',sig:'date',
-  desc:'Pemberitahuan kepada anggota: pembagian SHU, jadwal RAT, layanan unit usaha.',
+  desc:'Pemberitahuan kepada anggota: pembagian SHU (AD Pasal 40–41; ART Pasal 14), jadwal RAT, layanan unit usaha.',
   title:(d,st,no)=>['PENGUMUMAN','NOMOR '+no,'TENTANG',esc((d.hal||'').toUpperCase())],
-  fields:[HAL('Pembagian Sisa Hasil Usaha (SHU) Tahun Buku …'),{k:'isi',l:'Isi pengumuman',t:'textarea',rows:9,def:'Berdasarkan keputusan Rapat Anggota Tahunan Tahun Buku …, diberitahukan kepada seluruh anggota bahwa Sisa Hasil Usaha (SHU) akan dibagikan pada:\nhari/tanggal : …\nwaktu : …\ntempat : …\n\nAnggota diharap membawa kartu anggota. Pengambilan dapat diwakilkan dengan surat kuasa.\n\nDemikian pengumuman ini disampaikan untuk menjadi perhatian.'},...TTD2()],
+  fields:[HAL('Pembagian Sisa Hasil Usaha (SHU) Tahun Buku …'),{k:'isi',l:'Isi pengumuman',t:'textarea',rows:10,def:'Berdasarkan keputusan Rapat Anggota Tahunan Tahun Buku …, diberitahukan kepada seluruh anggota bahwa Sisa Hasil Usaha (SHU) bagian anggota dibagikan secara adil sebanding dengan besarnya jasa usaha masing-masing anggota, sesuai Anggaran Dasar Pasal 3 ayat (1) huruf c dan Anggaran Rumah Tangga Pasal 14, pada:\nhari/tanggal : …\nwaktu : …\ntempat : …\n\nAnggota diharap membawa kartu atau buku anggota. Pengambilan dapat diwakilkan dengan surat kuasa.\n\nDemikian pengumuman ini disampaikan untuk menjadi perhatian.'},...TTD2()],
   body:d=>para(d.isi)},
-laporan:{nama:'Laporan',kat:'Khusus',kode:'LAP',head:'title',sig:'date',
-  desc:'Laporan kegiatan atau laporan pertanggungjawaban pengurus/pengawas (sistematika A–E).',
+laporan:{nama:'Laporan / LPJ Pengurus',kat:'Khusus',kode:'LAP',head:'title',sig:'date',
+  desc:'Laporan kegiatan atau Laporan Pertanggungjawaban Pengurus untuk RAT (AD Pasal 18 & 36; ART Pasal 10), ditandatangani seluruh Pengurus.',
   title:(d,st,no)=>['LAPORAN','TENTANG',esc((d.hal||'').toUpperCase())],noNomorTitle:true,
-  fields:[HAL('Pertanggungjawaban Pengurus Tahun Buku …'),{k:'pendahuluan',l:'A. Pendahuluan (umum, maksud & tujuan, ruang lingkup, dasar)',t:'textarea',rows:4,def:'1. Umum: …\n2. Maksud dan tujuan: …\n3. Ruang lingkup: kelembagaan, keanggotaan, usaha, dan keuangan.\n4. Dasar: Anggaran Dasar dan Anggaran Rumah Tangga Koperasi.'},
-    {k:'kegiatan',l:'B. Kegiatan yang Dilaksanakan',t:'textarea',rows:3,def:'1. Kelembagaan: …\n2. Keanggotaan: jumlah anggota per 31 Desember … sebanyak … orang.\n3. Usaha simpan pinjam dan unit usaha: …'},{k:'hasil',l:'C. Hasil yang Dicapai',t:'textarea',rows:3,def:'Total aset Rp…; simpanan anggota Rp…; pinjaman beredar Rp…; SHU Rp….'},
-    {k:'simpulan',l:'D. Simpulan dan Saran',t:'textarea',rows:3,def:'…'},{k:'penutup',l:'E. Penutup',t:'textarea',rows:2,def:'Demikian laporan ini disampaikan untuk mendapatkan pengesahan Rapat Anggota.'},...TTD2(),TEMB],
+  fields:[{t:'note',l:'AD Pasal 36 ayat (3): Laporan Tahunan disusun paling lambat 3 bulan setelah tutup buku dan ditandatangani oleh semua anggota Pengurus. Isi penanda tangan kedua (Sekretaris) dan ketiga (Bendahara) di bawah.'},
+    HAL('Pertanggungjawaban Pengurus Tahun Buku …'),{k:'pendahuluan',l:'A. Pendahuluan (umum, maksud & tujuan, ruang lingkup, dasar)',t:'textarea',rows:5,def:'1. Umum: Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA) adalah koperasi primer yang didirikan berdasarkan Akta Pendirian Nomor 02 tanggal 7 Juli 2011. Tahun buku Koperasi berlangsung dari tanggal 1 Januari sampai dengan 31 Desember.\n2. Maksud dan tujuan: mempertanggungjawabkan pelaksanaan tugas kepengurusan selama Tahun Buku … kepada Rapat Anggota.\n3. Ruang lingkup: kelembagaan, keanggotaan, usaha, dan keuangan Koperasi.\n4. Dasar: Anggaran Dasar Pasal 18 ayat (2) dan Pasal 36 ayat (3), serta Anggaran Rumah Tangga Pasal 10 angka 1.'},
+    {k:'kegiatan',l:'B. Kegiatan yang Dilaksanakan',t:'textarea',rows:4,def:'1. Kelembagaan: susunan Pengurus, Pengawas, Manajer dan karyawan; rapat-rapat yang telah dilaksanakan.\n2. Keanggotaan: per 31 Desember … tercatat … anggota dan … anggota luar biasa; anggota masuk … orang dan keluar … orang.\n3. Usaha: Unit Simpan Pinjam dan unit usaha lain sesuai Anggaran Dasar Pasal 5.'},
+    {k:'hasil',l:'C. Hasil yang Dicapai',t:'textarea',rows:12,def:'Total aset Rp…; simpanan pokok Rp…; simpanan wajib Rp…; simpanan sukarela (SIMPATI PATRIOT) Rp…; pinjaman beredar Rp…; Sisa Hasil Usaha Rp….\n\nUsulan pembagian Sisa Hasil Usaha sesuai Anggaran Rumah Tangga Pasal 14 ayat (3):\nJasa Modal : 10%\nJasa Anggota : 35%\nInsentif Pengurus : 10%\nInsentif Badan Pengawas : 10%\nDana Sosial : 5%\nDana Pendidikan : 5%\nDana Resiko : 5%\nDana Aktivitas Anggota : 15%\nDana Pengelola : 5%'},
+    {k:'simpulan',l:'D. Simpulan dan Saran',t:'textarea',rows:3,def:'…'},{k:'penutup',l:'E. Penutup',t:'textarea',rows:2,def:'Laporan ini ditandatangani oleh seluruh anggota Pengurus sesuai Anggaran Dasar Pasal 36 ayat (3) dan disampaikan kepada Rapat Anggota untuk mendapatkan pengesahan.'},
+    ...TTD2(),H('Penanda tangan ketiga (mis. Bendahara)'),{k:'t3_jab',l:'Jabatan',t:'text',def:'Bendahara'},{k:'t3_nama',l:'Nama',t:'text',def:''},{k:'t3_nip',l:'No. Anggota (opsional)',t:'text',def:''},TEMB],
   body:d=>sections(d,[['pendahuluan','Pendahuluan'],['kegiatan','Kegiatan yang Dilaksanakan'],['hasil','Hasil yang Dicapai'],['simpulan','Simpulan dan Saran'],['penutup','Penutup']],'alpha')},
-notulen:{nama:'Notula Rapat',kat:'Khusus',kode:'NOT',head:'title',sig:'notulen',
-  desc:'Catatan rapat pengurus, rapat gabungan pengurus–pengawas, atau Rapat Anggota.',
-  title:()=>['NOTULA RAPAT'],noNomorTitle:true,
-  fields:[HAL('Rapat Pengurus dan Pengawas'),{k:'waktu',l:'Waktu',t:'text',def:'13.00 – 15.00 WIB'},{k:'tempat',l:'Tempat',t:'text',def:'Sekretariat KORTIPA'},
-    {k:'pimpinan',l:'Pimpinan rapat',t:'text',def:'Ketua'},{k:'notulis',l:'Notulis (nama)',t:'text',def:'Nama Notulis'},{k:'notulis_nip',l:'No. Anggota notulis',t:'text',def:''},
+notulen:{nama:'Notula / Berita Acara Rapat',kat:'Khusus',kode:'NOT',head:'title',sig:'notulen',
+  desc:'Catatan Rapat Anggota (AD Pasal 14 & 17: kuorum otomatis; ditandatangani Pimpinan & Sekretaris Rapat), rapat pengurus, atau rapat gabungan.',
+  title:d=>[/rapat anggota/i.test(d.hal||'')?'BERITA ACARA RAPAT':'NOTULA RAPAT'],noNomorTitle:true,
+  fields:[{t:'note',l:'Untuk Rapat Anggota: isi jumlah anggota dan jumlah yang hadir agar kuorum dihitung otomatis (AD Pasal 14 ayat (1): sah bila dihadiri lebih dari ½ jumlah anggota). Berita Acara Rapat Anggota ditandatangani Pimpinan dan Sekretaris Rapat (AD Pasal 17 ayat (4)).'},
+    HAL('Rapat Pengurus dan Pengawas'),{k:'waktu',l:'Waktu',t:'text',def:'13.00 – 15.00 WIB'},{k:'tempat',l:'Tempat',t:'text',def:'Sekretariat KORTIPA'},
+    {k:'pimpinan',l:'Pimpinan rapat',t:'text',def:'Ketua'},{k:'notulis_lbl',l:'Sebutan pencatat',t:'select',o:['Notulis','Sekretaris Rapat'],def:'Notulis'},{k:'notulis',l:'Nama pencatat',t:'text',def:'Nama Notulis'},{k:'notulis_nip',l:'No. Anggota pencatat',t:'text',def:''},
+    {k:'jml_anggota',l:'Jumlah seluruh anggota (untuk Rapat Anggota)',t:'text',def:''},{k:'jml_hadir',l:'Jumlah anggota yang hadir',t:'text',def:''},
     {k:'peserta',l:'Peserta (satu per baris)',t:'textarea',rows:3,def:'Ketua\nSekretaris\nBendahara\nPengawas'},
     {k:'acara',l:'Acara / agenda',t:'textarea',rows:2,def:'1. Evaluasi pinjaman anggota\n2. Persiapan RAT'},{k:'pembahasan',l:'Pembahasan',t:'textarea',rows:5,def:'1. …\n2. …'},
-    {k:'kesimpulan',l:'Kesimpulan / keputusan rapat',t:'textarea',rows:3,def:'1. …\n2. …'}],
-  body:d=>`${kv([['Rapat',esc(d.hal)],['Hari, tanggal',`${hariIndo(d.tanggal)}, ${tglIndo(d.tanggal)}`],['Waktu',esc(d.waktu)],['Tempat',esc(d.tempat)],['Pimpinan rapat',esc(d.pimpinan)],['Notulis',esc(d.notulis)],['Peserta',listTbl(d.peserta,'num')],['Acara',para(d.acara)]],'3.6cm')}<p class="b" style="margin-top:10pt">Pembahasan:</p>${para(d.pembahasan)}<p class="b">Kesimpulan / Keputusan:</p>${para(d.kesimpulan)}`},
+    {k:'kesimpulan',l:'Kesimpulan / keputusan rapat (diambil secara musyawarah untuk mufakat atau suara terbanyak — AD Pasal 15)',t:'textarea',rows:3,def:'1. …\n2. …'}],
+  body:d=>{const A=parseInt(d.jml_anggota)||0,Hd=parseInt(d.jml_hadir)||0;const rows=[['Rapat',esc(d.hal)],['Hari, tanggal',`${hariIndo(d.tanggal)}, ${tglIndo(d.tanggal)}`],['Waktu',esc(d.waktu)],['Tempat',esc(d.tempat)],['Pimpinan rapat',esc(d.pimpinan)],[esc(d.notulis_lbl||'Notulis'),esc(d.notulis)]];
+    if(A&&Hd)rows.push(['Kehadiran',`${Hd} (${terbilang(Hd)}) dari ${A} (${terbilang(A)}) anggota (${(Math.round(Hd/A*1000)/10).toLocaleString('id-ID')}%). ${Hd>A/2?'Berdasarkan Anggaran Dasar Pasal 14 ayat (1), rapat dinyatakan <b>sah</b> dan berhak mengambil keputusan.':'Kuorum lebih dari ½ jumlah anggota <b>belum tercapai</b>; sesuai Anggaran Dasar Pasal 14 ayat (2) rapat ditunda paling lama 7 (tujuh) hari untuk rapat kedua.'}`]);
+    rows.push(['Peserta',listTbl(d.peserta,'num')],['Acara',para(d.acara)]);
+    return `${kv(rows,'3.6cm')}<p class="b" style="margin-top:10pt">Pembahasan:</p>${para(d.pembahasan)}<p class="b">Kesimpulan / Keputusan:</p>${para(d.kesimpulan)}`}},
 perjanjian:{nama:'Perjanjian Kerja Sama',kat:'Khusus',kode:'PKS',head:'title',sig:'pks',kop:false,
   desc:'Kerja sama koperasi dengan mitra usaha, pemasok, bank, atau PERUMDA, dengan klausul & dasar hukum lengkap.',
   title:(d,st,no)=>['PERJANJIAN KERJA SAMA','ANTARA',esc(st.sebutan),'DENGAN',esc((d.mitra||'').toUpperCase()),'TENTANG',esc((d.hal||'').toUpperCase()),`<span style="font-weight:normal">NOMOR: ${no}</span>`,`<span style="font-weight:normal">NOMOR: ${esc(d.no_mitra||'…')}</span>`],
-  fields:[{t:'note',l:'Klausul disusun berdasarkan KUHPerdata, UU Perkoperasian beserta perubahannya, PP 7/2021, UU PDP, dan UU Bea Meterai. Mohon ditelaah bagian hukum/notaris sebelum dipakai, dan perbarui dasar hukum bila UU Perkoperasian baru sudah diundangkan.'},
+  fields:[{t:'note',l:'Klausul disusun berdasarkan Akta Pendirian/AD (No. 02/2011; kerja sama: AD Pasal 5 ayat (1) huruf p dan ayat (4)), ART (2013), KUHPerdata, UU Perkoperasian beserta perubahannya, PP 7/2021, UU PDP, dan UU Bea Meterai. Kerja sama simpan pinjam dengan koperasi lain wajib dibuat tertulis (AD Pasal 5 ayat (7)). Mohon ditelaah bagian hukum/notaris sebelum dipakai, dan perbarui dasar hukum bila UU Perkoperasian baru sudah diundangkan.'},
     HAL('Kerja Sama Penyediaan Barang Unit Usaha'),{k:'tempat',l:'Tempat penandatanganan',t:'text',def:'Sekretariat KORTIPA'},
     H('Pihak Kedua (mitra)'),{k:'mitra',l:'Nama mitra',t:'text',def:'PT …'},{k:'no_mitra',l:'Nomor naskah dari mitra',t:'text',def:''},
     {k:'p2_nama',l:'Nama wakil mitra',t:'text',def:'Nama Wakil Mitra'},{k:'p2_jab',l:'Jabatan wakil mitra',t:'text',def:'Direktur'},{k:'p2_dasar',l:'Dasar kewenangan wakil mitra',t:'text',def:'Akta Pendirian/Perubahan Nomor … tanggal … yang dibuat di hadapan Notaris …'},{k:'p2_alamat',l:'Alamat mitra',t:'text',def:'…'},
@@ -526,13 +559,46 @@ perjanjian:{nama:'Perjanjian Kerja Sama',kat:'Khusus',kode:'PKS',head:'title',si
     {k:'durasi',l:'Jangka waktu (dipakai di Pasal 6)',t:'text',def:'1 (satu) tahun'},
     {k:'dasar',l:'Dasar hukum (satu per baris)',t:'textarea',rows:7,def:DASAR_PKS},
     {k:'pasal',l:'Pasal 3 dst. — hak, kewajiban & klausul umum (baris "Pasal …"/huruf kapital otomatis rata tengah)',t:'textarea',rows:16,def:PASAL_PKS},...TTD2()],
-  body:(d,st)=>`<p class="j" style="margin-top:8pt">Pada hari ini ${sebutHari(d.tanggal).replace(/^pada hari ini /,'')}, bertempat di ${esc(d.tempat)}, yang bertanda tangan di bawah ini:</p><table class="m w100"><tr><td class="mk">1.</td><td style="width:4cm"><b>${esc(d.ttd_nama||'…')}</b>${d.t2_jab&&d.t2_nama?`<br><b>${esc(d.t2_nama)}</b>`:''}</td><td class="col">:</td><td class="j">masing-masing selaku ${esc(d.ttd_jab)}${d.t2_jab?' dan '+esc(d.t2_jab):''} ${esc(st.namaPendek)}, dalam hal ini bertindak untuk dan atas nama Pengurus ${esc(st.namaPendek)} berdasarkan Anggaran Dasar Koperasi, selanjutnya disebut <b>PIHAK PERTAMA</b>;</td></tr><tr><td class="mk">2.</td><td><b>${esc(d.p2_nama)}</b></td><td class="col">:</td><td class="j">${esc(d.p2_jab)} ${esc(d.mitra)}, berkedudukan di ${esc(d.p2_alamat)}, berdasarkan ${esc(d.p2_dasar)}, dalam hal ini bertindak untuk dan atas nama ${esc(d.mitra)}, selanjutnya disebut <b>PIHAK KEDUA</b>.</td></tr></table>
+  body:(d,st)=>`<p class="j" style="margin-top:8pt">Pada hari ini ${sebutHari(d.tanggal).replace(/^pada hari ini /,'')}, bertempat di ${esc(d.tempat)}, yang bertanda tangan di bawah ini:</p><table class="m w100"><tr><td class="mk">1.</td><td style="width:4cm"><b>${esc(d.ttd_nama||'…')}</b>${d.t2_jab&&d.t2_nama?`<br><b>${esc(d.t2_nama)}</b>`:''}</td><td class="col">:</td><td class="j">masing-masing selaku ${esc(d.ttd_jab)}${d.t2_jab?' dan '+esc(d.t2_jab):''} ${esc(st.namaPendek)}, yang berwenang melakukan perbuatan hukum atas nama Koperasi berdasarkan Anggaran Dasar Pasal 23, dalam hal ini bertindak untuk dan atas nama ${kopId(st)}, selanjutnya disebut <b>PIHAK PERTAMA</b>;</td></tr><tr><td class="mk">2.</td><td><b>${esc(d.p2_nama)}</b></td><td class="col">:</td><td class="j">${esc(d.p2_jab)} ${esc(d.mitra)}, berkedudukan di ${esc(d.p2_alamat)}, berdasarkan ${esc(d.p2_dasar)}, dalam hal ini bertindak untuk dan atas nama ${esc(d.mitra)}, selanjutnya disebut <b>PIHAK KEDUA</b>.</td></tr></table>
   <p class="j">PIHAK PERTAMA dan PIHAK KEDUA, yang selanjutnya secara bersama-sama disebut PARA PIHAK, dengan memperhatikan:</p>${listTbl(d.dasar,'num')}
   <p class="j">sepakat mengadakan Perjanjian Kerja Sama dengan ketentuan sebagai berikut:</p>
   <p class="c b" style="margin:8pt 0 0">Pasal 1</p><p class="c b" style="margin:0 0 4pt">MAKSUD DAN TUJUAN</p>
-  <table class="m w100"><tr><td class="mk">(1)</td><td class="j">Maksud Perjanjian ini adalah sebagai pedoman PARA PIHAK dalam melaksanakan kerja sama tentang ${esc(d.hal)}.</td></tr><tr><td class="mk">(2)</td><td class="j">Tujuan Perjanjian ini adalah meningkatkan pelayanan dan kesejahteraan anggota Koperasi, serta memberikan manfaat yang saling menguntungkan bagi PARA PIHAK berdasarkan asas kekeluargaan, kesetaraan, dan itikad baik.</td></tr></table>
+  <table class="m w100"><tr><td class="mk">(1)</td><td class="j">Maksud Perjanjian ini adalah sebagai pedoman PARA PIHAK dalam melaksanakan kerja sama tentang ${esc(d.hal)}.</td></tr><tr><td class="mk">(2)</td><td class="j">Tujuan Perjanjian ini adalah meningkatkan kesejahteraan dan taraf hidup anggota Koperasi sejalan dengan tujuan Koperasi dalam Anggaran Dasar Pasal 4, serta memberikan manfaat yang saling menguntungkan bagi PARA PIHAK berdasarkan asas kekeluargaan, kesetaraan, dan itikad baik.</td></tr></table>
   <p class="c b" style="margin:8pt 0 0">Pasal 2</p><p class="c b" style="margin:0 0 4pt">RUANG LINGKUP</p><p class="j">Ruang lingkup Perjanjian ini meliputi ${esc(d.objek)}.</p>
   ${batang(d.pasal.replace(/\{nilai\}/g,d.nilai||'…').replace(/\{durasi\}/g,d.durasi||'…'))}`},
+peringatan:{nama:'Surat Peringatan Anggota',kat:'Khusus',kode:'SPER',head:'title',sig:'date',
+  desc:'Peringatan/teguran tertulis ke-1, ke-2, ke-3 bagi anggota yang melalaikan kewajiban (ART Pasal 22; AD Pasal 46).',
+  title:(d,st,no)=>['SURAT PERINGATAN '+esc((d.ke||'Pertama').toUpperCase()),'NOMOR '+no],
+  fields:[HAL('Peringatan Tertulis'),{k:'ke',l:'Peringatan ke-',t:'select',o:['Pertama','Kedua','Ketiga'],def:'Pertama'},
+    H('Anggota yang diberi peringatan'),{k:'ket_nama',l:'Nama',t:'text',def:'Nama Anggota'},{k:'ket_nip',l:'No. Anggota',t:'text',def:'0000'},{k:'ket_unit',l:'Unit kerja',t:'text',def:'Bagian …'},
+    {k:'pelanggaran',l:'Uraian kelalaian/pelanggaran',t:'textarea',rows:3,def:'belum memenuhi kewajiban membayar angsuran pinjaman dan/atau simpanan wajib sejak bulan … sampai dengan bulan … dengan jumlah tunggakan sebesar Rp….'},
+    {k:'tindakan',l:'Yang harus dilakukan anggota',t:'textarea',rows:2,def:'menyelesaikan seluruh tunggakan tersebut atau menghubungi Pengurus untuk membuat kesepakatan penyelesaian'},
+    {k:'batas',l:'Batas waktu',t:'text',def:'14 (empat belas) hari sejak surat ini diterima'},...TTD2(),{...TEMB,def:'Pengawas Koperasi\nArsip'}],
+  body:(d,st)=>`<p>Kepada Yth.</p><div style="margin-left:.6cm">${kv([['Nama',`<b>${esc(d.ket_nama)}</b>`],['No. Anggota',esc(d.ket_nip)],['Unit kerja',esc(d.ket_unit)]],'3cm')}</div>
+   ${para(`Berdasarkan catatan Pengurus ${st.namaPendek}, Saudara/i ${d.pelanggaran||'…'} Hal tersebut tidak sesuai dengan kewajiban anggota sebagaimana diatur dalam Anggaran Dasar Pasal 8 dan Anggaran Rumah Tangga Pasal 8.\n\nSehubungan dengan itu, sesuai Anggaran Rumah Tangga Pasal 22 ayat (1) dan Anggaran Dasar Pasal 46 ayat (1), Pengurus memberikan Peringatan Tertulis ${d.ke||'Pertama'} dan meminta Saudara/i untuk ${d.tindakan||'…'} dalam waktu ${d.batas||'…'}.`)}
+   ${para(d.ke==='Ketiga'?'Apabila peringatan ini tidak diindahkan, Pengurus dapat memberhentikan Saudara/i dari keanggotaan Koperasi sesuai Anggaran Rumah Tangga Pasal 22 ayat (2) dan Anggaran Dasar Pasal 46 ayat (1) huruf f, dan keputusan tersebut akan dibahas dalam Rapat Anggota berikutnya. Simpanan Saudara/i dikembalikan setelah seluruh kewajiban utang-piutang diselesaikan (Anggaran Rumah Tangga Pasal 22 ayat (3)).':'Apabila peringatan ini tidak diindahkan, Pengurus akan memberikan peringatan berikutnya sesuai ketentuan Anggaran Rumah Tangga Pasal 22.')}
+   ${para('Demikian surat peringatan ini disampaikan untuk menjadi perhatian dan dilaksanakan.')}`},
+kontrak_kerja:{nama:'Perjanjian Kerja Manajer/Karyawan',kat:'Khusus',kode:'PKK',head:'title',sig:'kerja',
+  desc:'Kontrak kerja tertulis bermeterai antara Pengurus dan Manajer/karyawan koperasi (AD Pasal 32–34; ART Pasal 19).',
+  title:(d,st,no)=>['PERJANJIAN KERJA','ANTARA',esc(st.sebutan),'DENGAN',esc((d.k_nama||'').toUpperCase()),'NOMOR '+no],
+  fields:[{t:'note',l:'Sesuai ART Pasal 19 ayat (6)–(7), kontrak kerja dibuat tertulis di atas kertas bermeterai, ditandatangani Pengurus atas nama Koperasi dan pejabat yang bersangkutan, serta memuat gaji, jangka waktu, hak dan kewajiban, dan konsekuensi pelanggaran. Pastikan juga sesuai peraturan ketenagakerjaan (PKWT). Mohon ditelaah bagian hukum sebelum dipakai.'},
+    HAL('Perjanjian Kerja'),{k:'tempat',l:'Tempat penandatanganan',t:'text',def:'Sekretariat KORTIPA'},
+    H('Pihak Kedua (pekerja)'),{k:'k_nama',l:'Nama',t:'text',def:'Nama Pekerja'},{k:'k_nik',l:'NIK (KTP)',t:'text',def:'…'},{k:'k_alamat',l:'Alamat',t:'text',def:'…'},
+    {k:'k_jabatan',l:'Jabatan',t:'text',def:'Manajer'},{k:'k_sk',l:'Dasar pengangkatan',t:'text',def:'Keputusan Pengurus Nomor … tanggal … tentang Pengangkatan Manajer Koperasi'},
+    H('Ketentuan kerja'),{k:'k_mulai',l:'Mulai bekerja',t:'date',def:''},{k:'k_durasi',l:'Jangka waktu',t:'text',def:'1 (satu) tahun'},
+    {k:'k_gaji',l:'Gaji pokok per bulan (angka)',t:'text',def:'5000000'},{k:'k_tunjangan',l:'Tunjangan/imbalan lain',t:'text',def:'tunjangan … dan imbalan jasa sesuai peraturan yang berlaku di Koperasi'},
+    {k:'dasar',l:'Dasar hukum (satu per baris)',t:'textarea',rows:6,def:'Undang-Undang Nomor 13 Tahun 2003 tentang Ketenagakerjaan beserta perubahannya;\nPeraturan Pemerintah Nomor 35 Tahun 2021 tentang Perjanjian Kerja Waktu Tertentu, Alih Daya, Waktu Kerja dan Waktu Istirahat, dan Pemutusan Hubungan Kerja;\n'+AD_REF+', khususnya Pasal 24 angka 2 serta Pasal 32 sampai dengan Pasal 34;\n'+ART_REF+', khususnya Pasal 19;'},
+    {k:'pasal',l:'Pasal 3 dst. (baris "Pasal …"/huruf kapital otomatis rata tengah)',t:'textarea',rows:14,def:'Pasal 3\nTUGAS DAN KEWAJIBAN\nPIHAK KEDUA wajib:\n1. melaksanakan kebijaksanaan Pengurus dalam pengelolaan usaha Koperasi;\n2. mengendalikan dan mengkoordinasikan kegiatan usaha yang dilaksanakan para karyawan serta membagi tugas secara jelas;\n3. menaati Anggaran Dasar, Anggaran Rumah Tangga, keputusan Rapat Anggota, perjanjian ini, dan ketentuan lain yang berlaku di Koperasi;\n4. melaporkan tugas dan tanggung jawabnya kepada Pengurus secara periodik dan sewaktu-waktu diminta (Anggaran Rumah Tangga Pasal 19 ayat (3)).\nPasal 4\nHAK\nPIHAK KEDUA berhak menerima penghasilan sesuai Pasal 2, mengembangkan kemampuan diri dalam melaksanakan tugas, dan membela diri atas tuntutan yang ditujukan kepadanya (Anggaran Dasar Pasal 34).\nPasal 5\nKONSEKUENSI PELANGGARAN\n(1) PIHAK KEDUA menanggung kerugian usaha Koperasi yang timbul akibat kelalaian dan/atau kesengajaan atas pelaksanaan tugas yang dilimpahkan (Anggaran Dasar Pasal 33 angka 5).\n(2) Pelanggaran terhadap perjanjian ini dikenakan teguran tertulis sampai dengan pemutusan perjanjian sesuai peraturan perundang-undangan ketenagakerjaan.\nPasal 6\nLARANGAN HUBUNGAN KELUARGA\nPIHAK KEDUA menyatakan tidak mempunyai hubungan keluarga sedarah dan semenda sampai derajat ketiga dengan Pengurus (Anggaran Dasar Pasal 32 ayat (4) huruf e).\nPasal 7\nPERPANJANGAN DAN BERAKHIRNYA PERJANJIAN\n(1) Kesepakatan perpanjangan dibuat paling lambat 3 (tiga) bulan sebelum perjanjian berakhir (Anggaran Rumah Tangga Pasal 19 ayat (7) huruf e).\n(2) Perjanjian berakhir karena jangka waktu habis, kesepakatan PARA PIHAK, atau pelanggaran berat sesuai peraturan perundang-undangan.\nPasal 8\nKERAHASIAAN\nPIHAK KEDUA wajib menjaga kerahasiaan data anggota dan informasi Koperasi, termasuk setelah perjanjian berakhir, sesuai Undang-Undang tentang Pelindungan Data Pribadi.\nPasal 9\nPENYELESAIAN PERSELISIHAN DAN PENUTUP\n(1) Perselisihan diselesaikan secara musyawarah; apabila tidak tercapai, diselesaikan sesuai mekanisme penyelesaian perselisihan hubungan industrial.\n(2) Perjanjian ini dibuat rangkap 2 (dua) di atas kertas bermeterai cukup dan mempunyai kekuatan hukum yang sama.'},...TTD2()],
+  body:(d,st)=>`<p class="j" style="margin-top:8pt">Pada hari ini ${sebutHari(d.tanggal).replace(/^pada hari ini /,'')}, bertempat di ${esc(d.tempat)}, yang bertanda tangan di bawah ini:</p>
+   <table class="m w100"><tr><td class="mk">1.</td><td style="width:4cm"><b>${esc(d.ttd_nama||'…')}</b>${d.t2_jab&&d.t2_nama?`<br><b>${esc(d.t2_nama)}</b>`:''}</td><td class="col">:</td><td class="j">masing-masing selaku ${esc(d.ttd_jab)}${d.t2_jab?' dan '+esc(d.t2_jab):''}, yang berhak mengangkat dan memberhentikan Manajer dan karyawan Koperasi berdasarkan Anggaran Dasar Pasal 24 angka 2, dalam hal ini bertindak untuk dan atas nama ${kopId(st)}, selanjutnya disebut <b>PIHAK PERTAMA</b>;</td></tr>
+   <tr><td class="mk">2.</td><td><b>${esc(d.k_nama)}</b></td><td class="col">:</td><td class="j">pemegang NIK ${esc(d.k_nik)}, bertempat tinggal di ${esc(d.k_alamat)}, dalam hal ini bertindak untuk dan atas nama diri sendiri, selanjutnya disebut <b>PIHAK KEDUA</b>.</td></tr></table>
+   <p class="j">PARA PIHAK, dengan memperhatikan:</p>${listTbl(d.dasar,'num')}<p class="j">sepakat mengadakan Perjanjian Kerja dengan ketentuan sebagai berikut:</p>
+   <p class="c b" style="margin:8pt 0 0">Pasal 1</p><p class="c b" style="margin:0 0 4pt">JABATAN DAN JANGKA WAKTU</p>
+   <table class="m w100"><tr><td class="mk">(1)</td><td class="j">PIHAK PERTAMA mempekerjakan PIHAK KEDUA sebagai <b>${esc(d.k_jabatan)}</b> berdasarkan ${esc(d.k_sk)}, dan PIHAK KEDUA bertanggung jawab kepada Pengurus.</td></tr>
+   <tr><td class="mk">(2)</td><td class="j">Perjanjian ini berlaku selama ${esc(d.k_durasi)} terhitung mulai tanggal ${tglIndo(d.k_mulai)}.</td></tr></table>
+   <p class="c b" style="margin:8pt 0 0">Pasal 2</p><p class="c b" style="margin:0 0 4pt">GAJI DAN IMBALAN</p>
+   <p class="j">PIHAK KEDUA menerima gaji pokok sebesar <b>${RP(num(d.k_gaji))}</b> (${terbilangRp(num(d.k_gaji))}) per bulan, serta ${esc(d.k_tunjangan)}, sesuai Anggaran Rumah Tangga Pasal 19 ayat (4).</p>
+   ${batang(d.pasal)}`},
 };
 const KAT={Arahan:'Naskah Pengurus (Arahan)',Korespondensi:'Korespondensi',Khusus:'Keanggotaan, Simpan Pinjam & Naskah Khusus'};
 
@@ -574,7 +640,7 @@ function renderDoc(j,d,urut,sigs){
   else if(sig==='ba'){if(d.t2_nama)h+=ttdDua(`<div class="b">${esc(d.l2)},</div>${sigInner('',d.t2_jab,d.t2_nama,d.t2_nip,st)}`,`<div class="b">${esc(d.l1)},</div>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}`);else h+=ttdBlock(d,st,{mode:'date'})}
   else if(sig==='pengantar')h+=ttdDua(`<div>Diterima tanggal ……………</div><div>Penerima,</div>${d.penerima?`<div>${esc(d.penerima.toUpperCase())},</div>`:''}<div class="sp"></div><div>(………………………………)</div>`,`<div>${esc(st.kota)}, ${tglIndo(d.tanggal)}</div><div>Pengirim,</div>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}`);
   else if(sig==='notulen')h+=ttdDua(`<div>Notulis,</div><div class="sp"></div><div class="b">${esc(d.notulis)}</div>${d.notulis_nip?`<div>${esc(st.labelNip)}. ${esc(d.notulis_nip)}</div>`:''}`,`<div>${esc(st.kota)}, ${tglIndo(d.tanggal)}</div><div>Pimpinan Rapat,</div>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}`);
-  else if(sig==='pks'){const mitra=`<div class="sp" style="height:50pt"></div><div style="font-size:9pt;color:#555">Meterai Rp10.000</div><div class="b">${esc(d.p2_nama)}</div>`;
+  else if(sig==='pks'||sig==='kerja'){const kerja=sig==='kerja';if(kerja)d={...d,mitra:'',p2_jab:d.k_jabatan,p2_nama:d.k_nama};const mitra=`<div class="sp" style="height:50pt"></div><div style="font-size:9pt;color:#555">Meterai Rp10.000</div><div class="b">${esc(d.p2_nama)}</div>`;
     if((d.t2_jab||'').trim())h+=`<table class="ttd3"><tr><td style="vertical-align:top"><div class="b">PIHAK KEDUA,</div><div>${esc(d.mitra)}</div></td><td colspan="2" style="vertical-align:top"><div class="b">PIHAK PERTAMA,</div><div>Pengurus ${esc(st.namaPendek)}</div></td></tr><tr><td><div>${esc((d.p2_jab||'').toUpperCase())},</div>${mitra}</td><td>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}</td><td>${sigInner('',d.t2_jab,d.t2_nama,d.t2_nip,st)}</td></tr></table>`;
     else h+=ttdDua(`<div class="b">PIHAK KEDUA,</div><div>${esc(d.mitra)}</div><div>${esc((d.p2_jab||'').toUpperCase())},</div>${mitra}`,`<div class="b">PIHAK PERTAMA,</div><div>Pengurus ${esc(st.namaPendek)}</div>${sigInner(d.an,d.ttd_jab,d.ttd_nama,d.ttd_nip,st)}`).replace('class="ttd2"','class="ttd2 bot"')}
   if(t.head!=='nota')h+=tembusanHTML(d.tembusan);
@@ -743,6 +809,7 @@ function defaultData(j){
   const p=st.pejabat[+d.ttd_idx]||{};d.ttd_jab=p.jab||'';d.ttd_nama=p.nama||'';d.ttd_nip=p.nip||'';
   t.fields.forEach(f=>{if(f.k)d[f.k]=f.def??''});
   if(d.t2_jab&&t.sig!=='ba'){const q=st.pejabat.find(x=>x.jab===d.t2_jab);if(q){d.t2_nama=q.nama||'';d.t2_nip=q.nip||''}}
+  if(d.t3_jab){const q=st.pejabat.find(x=>x.jab===d.t3_jab);if(q){d.t3_nama=q.nama||'';d.t3_nip=q.nip||''}}
   return d}
 function setCur(rec){cur={id:rec.id,jenis:rec.jenis,data:clone(rec.data),urut:rec.urut||null,status:rec.status,rec,dirty:false}}
 function newDoc(j,presetId){
@@ -1004,7 +1071,7 @@ function csvLog(){download(new Blob([toCSV([['Waktu','Pengguna','Aksi','Detail',
 
 /* ================= Data anggota: dropdown & halaman ================= */
 // Kolom nama yang memakai dropdown anggota → kolom nomor (dan kolom lain) yang terisi otomatis
-const MEMBER_MAP={ttd_nama:{no:'ttd_nip'},t2_nama:{no:'t2_nip'},p_nama:{no:'p_noang',npp:'p_npp',unit:'p_unit'},ket_nama:{no:'ket_nip',unit:'ket_unit',jabatan:'ket_jabatan'},
+const MEMBER_MAP={ttd_nama:{no:'ttd_nip'},t2_nama:{no:'t2_nip'},t3_nama:{no:'t3_nip'},p_nama:{no:'p_noang',npp:'p_npp',unit:'p_unit'},ket_nama:{no:'ket_nip',unit:'ket_unit',jabatan:'ket_jabatan'},
   notulis:{no:'notulis_nip'},pen_nama:{no:'pen_nip',jabatan:'pen_jabatan'}};
 const SEP=' — No. ';
 const ST_ANG=['Aktif','Perlu verifikasi','Nonaktif'];const isNon=a=>/nonaktif|keluar/i.test(a.status||'');const pillAng=s=>/nonaktif|keluar/i.test(s)?'Dibatalkan':/verif/i.test(s)?'Draf':'Terkirim';
@@ -1166,7 +1233,8 @@ const QR=(()=>{
 const nrm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const verifUrl=kode=>((S?.settings?.alamatVerifikasi||location.origin).trim().replace(/\/+$/,''))+'/?verifikasi='+kode;
 function docSlots(r){const d=r.data||{},o={};if((d.ttd_nama||'').trim())o.utama={nama:d.ttd_nama,jabatan:d.ttd_jab,nip:d.ttd_nip||''};
-  if((d.t2_jab||'').trim()&&(d.t2_nama||'').trim())o.kedua={nama:d.t2_nama,jabatan:d.t2_jab,nip:d.t2_nip||''};return o}
+  if((d.t2_jab||'').trim()&&(d.t2_nama||'').trim())o.kedua={nama:d.t2_nama,jabatan:d.t2_jab,nip:d.t2_nip||''};
+  if((d.t3_jab||'').trim()&&(d.t3_nama||'').trim())o.ketiga={nama:d.t3_nama,jabatan:d.t3_jab,nip:d.t3_nip||''};return o}
 const signerMatch=sl=>(ME.nip||'').trim()&&(sl.nip||'').trim()?nrm(ME.nip)===nrm(sl.nip):!!nrm(ME.nama)&&nrm(ME.nama)===nrm(sl.nama);
 // slot yang dapat saya tandatangani sekarang
 function mySlots(r){if(!r||!['Final','Terkirim'].includes(r.status))return[];const done=(r.ttdDigital||[]).map(x=>x.slot);
@@ -1241,6 +1309,9 @@ let _stT;
 function saveSettings(){clearTimeout(_stT);_stT=setTimeout(()=>act(()=>api('PUT','settings',S.settings)),500)}
 function listEditor(key,cols){const arr=S.settings[key];
   return `<table class="list ledit"><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr>${arr.map((r,i)=>`<tr>${cols.map(c=>`<td${key==='pejabat'&&c[0]==='nama'?' style="min-width:230px"':''}><input type="text" value="${esc(r[c[0]])}" data-list="${key}" data-i="${i}" data-c="${c[0]}" aria-label="${c[1]}" ${key==='pejabat'&&c[0]==='nama'?memberAttrs()+' data-member="1"':''}></td>`).join('')}<td><button class="btn sm danger" onclick="rmRow('${key}',${i})" aria-label="Hapus baris">✕</button></td></tr>`).join('')}</table><button class="btn sm" style="margin-top:6px" onclick="addRow('${key}')">+ Tambah baris</button>`}
+function terapkanADART(){const st=S.settings,D=DEF_SETTINGS,ch=[];
+  for(const k of ['alamat','badanHukum','kedudukan','akta']){if(!(st[k]||'').trim()||/…|\.\.\./.test(st[k])&&!/Akta Pendirian (No\.|Nomor) 02/.test(st[k])){st[k]=D[k];ch.push(k)}}
+  saveSettings();render();toast(ch.length?'Diisi dari Akta & AD/ART: '+ch.join(', '):'Data sudah terisi; tidak ada yang diubah')}
 function addRow(k){S.settings[k].push({});saveSettings();render()}
 function rmRow(k,i){S.settings[k].splice(i,1);saveSettings();render()}
 function vPengaturan(m){const st=S.settings;
@@ -1249,7 +1320,7 @@ function vPengaturan(m){const st=S.settings;
    <div class="row"><button class="btn pri" onclick="backup()">Unduh cadangan (.json)</button><label class="btn" for="restoreFile">Pulihkan dari cadangan…</label><input type="file" id="restoreFile" accept=".json" style="display:none"><span class="grow"></span><button class="btn danger" onclick="resetAll()">Hapus semua data arsip</button></div></div>`:'';
   if(!can('pengaturan.kelola')){m.innerHTML=`<h1>Pengaturan</h1>${bak}`;bindBak();return}
   m.innerHTML=`<h1>Pengaturan</h1><p class="sub">Identitas kop surat, pejabat, unit kerja, klasifikasi arsip, dan format penomoran. Perubahan tersimpan otomatis.</p>
-  <div class="grid2"><div class="card"><h2>Kop surat &amp; identitas</h2>${F('nama','Nama instansi (baris 1 kop)')}${F('sub','Baris 2 kop')}${F('badanHukum','Nomor & tanggal badan hukum')}${F('alamat','Alamat')}${F('kontak','Telepon / pos-el / laman')}${F('alamatVerifikasi','Alamat verifikasi QR tanda tangan (mis. http://100.101.102.103:8001)','kosongkan = alamat yang sedang dipakai')}
+  <div class="grid2"><div class="card"><h2>Kop surat &amp; identitas</h2>${F('nama','Nama instansi (baris 1 kop)')}${F('sub','Baris 2 kop')}${F('badanHukum','Baris akta / badan hukum pada kop')}${F('alamat','Alamat')}${F('kedudukan','Kedudukan hukum (dipakai di perjanjian)')}<div class="fld"><label for="s_akta">Identitas badan hukum (dipakai di perjanjian)</label><textarea id="s_akta" data-s="akta" rows="3">${esc(st.akta)}</textarea><small>Nama di Akta Pendirian No. 02/2011: <i>Koperasi Karyawan Perusahaan Air Minum Tirta Patriot Kota Bekasi</i>. Bila sudah ada akta perubahan nama atau SK badan hukum, perbarui di sini.</small></div><div class="row" style="margin-bottom:10px"><button class="btn sm" onclick="terapkanADART()">Terapkan data Akta &amp; AD/ART</button><small style="color:var(--muted)">mengisi alamat, baris akta, kedudukan, dan identitas badan hukum yang masih kosong/titik-titik</small></div>${F('kontak','Telepon / pos-el / laman')}${F('alamatVerifikasi','Alamat verifikasi QR tanda tangan (mis. http://100.101.102.103:8001)','kosongkan = alamat yang sedang dipakai')}
    ${F('namaPendek','Nama lengkap dalam kalimat')}${F('sebutan','Sebutan pada judul Keputusan/Peraturan (huruf kapital)')}
    <div class="two">${F('singkatan','Singkatan pada nomor {instansi}')}${F('kota','Kota tempat penandatanganan')}</div>${F('labelNip','Label nomor pegawai (NPP/NIK/NIP)')}
    <div class="fld"><label for="s_logo">Logo kop (PNG/JPG)</label><div class="row">${st.logo?`<img src="${st.logo}" alt="Logo" style="height:48px">`:''}<input type="file" id="s_logo" accept="image/*" style="width:auto">${st.logo?'<button class="btn sm danger" onclick="S.settings.logo=\'\';saveSettings();render()">Hapus logo</button>':''}</div></div>

@@ -63,6 +63,32 @@ Menu **Tanda Tangan Digital** (semua pengguna):
 - Ini **tanda tangan elektronik tidak tersertifikasi** (UU ITE & PP 71/2019), cocok untuk administrasi internal.
   Untuk dokumen dengan pihak luar yang butuh pembuktian kuat, gunakan TTE tersertifikasi dari PSrE resmi atau tanda tangan basah.
 
+## Dasar Akta & AD/ART
+
+Template dilengkapi dari **Akta Pendirian Nomor 02 tanggal 7 Juli 2011** (memuat Anggaran Dasar) dan
+**Anggaran Rumah Tangga** yang disahkan Rapat Anggota 25 September 2013. Pasal rujukan dicantumkan langsung di naskah:
+
+| Ketentuan | Dipakai di |
+|---|---|
+| Alamat kedudukan: Jl. Perjuangan No. 99, Kel. Marga Mulya, Kec. Bekasi Utara (AD Ps. 1) | Kop, identitas perjanjian |
+| Pengurus (Ketua, Sekretaris, Bendahara) mewakili koperasi di dalam & di luar pengadilan (AD Ps. 22–23) | Identitas Pihak Pertama di semua perjanjian |
+| Simpanan pokok Rp500.000, cicil maks. 10× (AD Ps. 6; ART Ps. 4); SIMPATI PATRIOT | Peraturan Khusus, Perjanjian Pinjaman |
+| Pinjaman: setelah simpanan pokok lunas, maks. sesuai RAT, dianalisis Pengurus, sisa angsuran min. 3 bulan + antrian (ART Ps. 4–5) | Peraturan Khusus, Surat Edaran, Perjanjian Pinjaman |
+| Peraturan Khusus ditetapkan dengan persetujuan Rapat Anggota (AD Ps. 48; ART Ps. 25) | Peraturan Khusus (ada peringatan bila belum dicantumkan) |
+| Undangan & materi Rapat Anggota min. 14 hari sebelumnya; RAT maks. 6 bulan setelah tutup buku (AD Ps. 16 & 18) | Undangan (peringatan otomatis) |
+| Kuorum > ½ anggota; rapat kedua bila tidak tercapai (AD Ps. 14); BA ditandatangani Pimpinan & Sekretaris Rapat (AD Ps. 17) | Notula / Berita Acara Rapat (hitung kuorum otomatis) |
+| Laporan Tahunan ditandatangani semua Pengurus (AD Ps. 36); pembagian SHU (ART Ps. 14) | Laporan / LPJ (3 penanda tangan) |
+| Manajer diangkat dengan SK Pengurus & kontrak kerja bermeterai (AD Ps. 32–34; ART Ps. 19) | Keputusan Pengurus, **Perjanjian Kerja** (baru) |
+| Sanksi berjenjang: peringatan → pemberhentian (AD Ps. 46; ART Ps. 21–22) | **Surat Peringatan Anggota** (baru) |
+
+Di **Pengaturan → Terapkan data Akta & AD/ART**, alamat, baris akta di kop, kedudukan, dan identitas badan hukum
+yang masih kosong/titik-titik diisi otomatis.
+
+> **Perlu dicek:** nama di akta adalah *Koperasi Karyawan Perusahaan Air Minum Tirta Patriot Kota Bekasi*
+> (disingkat *Koperasi Karyawan PDAM Tirta Patriot Kota Bekasi*). Nomor SK badan hukum tidak tercantum di akta,
+> dan masa jabatan Pengurus berbeda antara AD (5 tahun) dan ART 2013 (3 tahun). Jika ada akta perubahan atau
+> SK badan hukum, perbarui isian identitas badan hukum di Pengaturan.
+
 ## Format surat
 
 Isi surat otomatis dirapikan:
@@ -91,14 +117,14 @@ Pengamanan:
 - Jika berkas sedang ditulis aplikasi KORTIPA, sinkron dicoba lagi pada jadwal berikutnya.
 - e-Naskah harus berjalan di **komputer yang sama** dengan folder data aplikasi KORTIPA. Pengguna lain bisa membuka e-Naskah lewat jaringan (`python app.py --lan`).
 
-## Template (17 jenis)
+## Template (19 jenis)
 
 | Kelompok | Template |
 |---|---|
 | Naskah Pengurus | Peraturan Khusus, Keputusan Pengurus, Surat Edaran Pengurus, Surat Tugas |
 | Korespondensi | Surat Keluar, Surat Undangan (termasuk RAT), Memo Internal |
 | Keanggotaan & Simpan Pinjam | Surat Keterangan Anggota, Surat Keterangan Lunas, **Perjanjian Pinjaman Anggota** |
-| Naskah Khusus | Surat Kuasa, Berita Acara, Surat Pengantar, Pengumuman (mis. SHU), Laporan (termasuk LPJ Pengurus), Notula Rapat, **Perjanjian Kerja Sama** |
+| Naskah Khusus | Surat Kuasa, Berita Acara, Surat Pengantar, Pengumuman (mis. SHU), Laporan / LPJ Pengurus, Notula / Berita Acara Rapat, **Perjanjian Kerja Sama**, **Surat Peringatan Anggota**, **Perjanjian Kerja Manajer/Karyawan** |
 
 Naskah pengurus dan surat keluar bisa ditandatangani **Ketua dan Sekretaris** bersama.
 Kosongkan "jabatan penanda tangan kedua" jika cukup satu tanda tangan.

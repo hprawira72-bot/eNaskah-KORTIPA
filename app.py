@@ -120,6 +120,7 @@ JENIS = {
     "surat_keterangan": ("SKET", DEF_FMT), "ket_lunas": ("SKL", DEF_FMT), "perjanjian_pinjaman": ("PPA", DEF_FMT),
     "surat_kuasa": ("SKU", DEF_FMT), "berita_acara": ("BA", DEF_FMT), "surat_pengantar": ("SP", DEF_FMT),
     "pengumuman": ("PENG", DEF_FMT), "laporan": ("LAP", DEF_FMT), "notulen": ("NOT", DEF_FMT), "perjanjian": ("PKS", DEF_FMT),
+    "peringatan": ("SPER", DEF_FMT), "kontrak_kerja": ("PKK", DEF_FMT),
 }
 DEFAULT_UNITS = {"PENG": "Pengurus", "PGW": "Pengawas", "SEKR": "Sekretariat", "KEU": "Bendahara & Keuangan",
                  "USP": "Unit Simpan Pinjam", "USAHA": "Unit Usaha / Toko"}
@@ -294,7 +295,10 @@ def unit_name(code):
 
 
 def nk_view(u, r):
-    return can(u, "naskah.lihat_semua") or r.get("createdBy") == u["username"] or (can(u, "naskah.lihat_unit") and r.get("unit") == u["unit"])
+    if can(u, "naskah.lihat_semua") or r.get("createdBy") == u["username"] or (can(u, "naskah.lihat_unit") and r.get("unit") == u["unit"]):
+        return True
+    # penanda tangan yang tercantum pada naskah final boleh melihat naskah itu (untuk menandatanganinya), tanpa hak mengubah
+    return r.get("status") in ("Final", "Terkirim") and any(signer_match(u, sl) for sl in doc_slots(r).values())
 
 
 def nk_edit(u, r):
@@ -1394,6 +1398,8 @@ def doc_slots(rec):
         out["utama"] = {"nama": d.get("ttd_nama", ""), "jabatan": d.get("ttd_jab", ""), "nip": d.get("ttd_nip", "")}
     if (d.get("t2_jab") or "").strip() and (d.get("t2_nama") or "").strip():
         out["kedua"] = {"nama": d.get("t2_nama", ""), "jabatan": d.get("t2_jab", ""), "nip": d.get("t2_nip", "")}
+    if (d.get("t3_jab") or "").strip() and (d.get("t3_nama") or "").strip():
+        out["ketiga"] = {"nama": d.get("t3_nama", ""), "jabatan": d.get("t3_jab", ""), "nip": d.get("t3_nip", "")}
     return out
 
 
