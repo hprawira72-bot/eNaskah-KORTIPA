@@ -1,6 +1,6 @@
 # Panduan Kode Klasifikasi Arsip — KORTIPA
 
-Panduan ini menjelaskan cara memberi **kode klasifikasi arsip** pada naskah Koperasi Karyawan PERUMDA Tirta Patriot (KORTIPA)
+Panduan ini menjelaskan cara memberi **kode klasifikasi arsip** pada naskah Koperasi Jasa Karyawan PERUMDA Tirta Patriot (KORTIPA)
 di aplikasi e-Naskah, supaya arsip mudah disimpan, dicari, dan dimusnahkan sesuai masa simpannya.
 
 ## 1. Apa itu kode klasifikasi arsip?
@@ -35,7 +35,7 @@ Manfaatnya:
 | Kode | Uraian | Contoh isi |
 |---|---|---|
 | **01** | **Kelembagaan & Organisasi** | |
-| 01.1 | Akta Pendirian, AD/ART & Badan Hukum | Akta Pendirian No. 02/2011, ART 2013, akta perubahan, SK badan hukum |
+| 01.1 | Akta Pendirian, AD/ART & Badan Hukum | Akta Pendirian No. 02/2011, SK badan hukum 37/BH/INDAGKOP/VII/2011, akta perubahan AD (No. 06/2021, No. 03/2023, No. 05/2026), ART 2013 |
 | 01.2 | Perizinan & Legalitas | NIB, NPWP, izin usaha simpan pinjam |
 | 01.3 | Peraturan Khusus & Kebijakan | Peraturan Khusus simpan pinjam, kebijakan pengurus |
 | 01.4 | Pengurus & Pengawas | Hasil pemilihan, serah terima jabatan, pengunduran diri pengurus |

@@ -1,4 +1,4 @@
-# Matriks Hak Akses — e-Naskah KORTIPA (Koperasi Karyawan PERUMDA Tirta Patriot)
+# Matriks Hak Akses — e-Naskah KORTIPA (Koperasi Jasa Karyawan PERUMDA Tirta Patriot)
 
 Pembagian peran mengikuti organ koperasi, yaitu Pengurus (Ketua, Sekretaris, Bendahara/pengurus unit) dan Pengawas, dengan alur
 **Konsep (Staf) → Paraf (Bendahara/Pengurus Unit) → Tanda tangan (Ketua) → Penomoran & pengiriman (Sekretaris)**.

@@ -1,4 +1,4 @@
-# e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Karyawan PERUMDA Tirta Patriot
+# e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Jasa Karyawan PERUMDA Tirta Patriot
 
 Aplikasi lokal untuk membuat naskah koperasi dari template, memberi nomor otomatis, mengarsipkan
 naskah keluar, dan mencatat agenda surat masuk beserta lembar disposisi, dengan login dan hak akses per peran.
@@ -82,8 +82,17 @@ Di **Pengaturan → Logo pada surat**, logo bisa disembunyikan atau diganti deng
 
 ## Dasar Akta & AD/ART
 
-Template dilengkapi dari **Akta Pendirian Nomor 02 tanggal 7 Juli 2011** (memuat Anggaran Dasar) dan
-**Anggaran Rumah Tangga** yang disahkan Rapat Anggota 25 September 2013. Pasal rujukan dicantumkan langsung di naskah:
+Template dilengkapi dari dokumen dasar koperasi berikut:
+
+| Dokumen | Keterangan |
+|---|---|
+| Akta Pendirian No. 02, 7 Juli 2011 | Memuat Anggaran Dasar; Notaris Titik Krisna Murti Wikaningsih Hastuti, S.H., M.Kn. |
+| SK pengesahan badan hukum | Menteri Negara Koperasi & UKM No. **37/BH/INDAGKOP/VII/2011**, 20 Juli 2011 |
+| Perubahan AD | Akta No. 06/2021 (AHU-0001945.AH.01.27.TAHUN 2021); Akta No. 03/2023 (AHU-0002902.AH.01.38.TAHUN 2023) |
+| **Perubahan AD terakhir** | **Akta No. 05, 19 Mei 2026**, Notaris Shintawaty Meirindrasari, S.H., M.Kn.; tercatat di SABH No. AHU-0002744.AH.01.39.TAHUN 2026. Nama resmi: **Koperasi Jasa Karyawan PERUMDA Tirta Patriot**; perubahan modal serta Pengurus & Pengawas periode 2026–2030 |
+| Anggaran Rumah Tangga | Disahkan Rapat Anggota 25 September 2013 |
+
+Pasal rujukan dicantumkan langsung di naskah:
 
 | Ketentuan | Dipakai di |
 |---|---|
@@ -101,10 +110,14 @@ Template dilengkapi dari **Akta Pendirian Nomor 02 tanggal 7 Juli 2011** (memuat
 Di **Pengaturan → Terapkan data Akta & AD/ART**, alamat, baris akta di kop, kedudukan, dan identitas badan hukum
 yang masih kosong/titik-titik diisi otomatis.
 
-> **Perlu dicek:** nama di akta adalah *Koperasi Karyawan Perusahaan Air Minum Tirta Patriot Kota Bekasi*
-> (disingkat *Koperasi Karyawan PDAM Tirta Patriot Kota Bekasi*). Nomor SK badan hukum tidak tercantum di akta,
-> dan masa jabatan Pengurus berbeda antara AD (5 tahun) dan ART 2013 (3 tahun). Jika ada akta perubahan atau
-> SK badan hukum, perbarui isian identitas badan hukum di Pengaturan.
+> **Perlu dicek:** nomor pasal AD yang dirujuk di template (mis. Pasal 5, 14, 16, 18, 23, 36, 46, 48) berasal dari
+> Anggaran Dasar 2011. Akta No. 05/2026 hanya mengubah modal serta susunan Pengurus dan Pengawas, tetapi isi perubahan
+> AD tahun 2021 (Akta No. 06) dan 2023 (Akta No. 03) belum diperiksa. Jika perubahan itu menggeser nomor pasal,
+> sesuaikan rujukannya. Masa jabatan Pengurus periode 2026–2030 sejalan dengan AD (5 tahun), sedangkan ART 2013 masih
+> menyebut 3 tahun.
+>
+> Untuk instalasi yang sudah berjalan, klik **Pengaturan → Terapkan data Akta & AD/ART terbaru** agar nama resmi,
+> nomor badan hukum, dan perubahan AD terbaru masuk ke kop dan identitas perjanjian.
 
 ## Format surat
 

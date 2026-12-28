@@ -1,5 +1,5 @@
 """
-e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Karyawan PERUMDA Tirta Patriot
+e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Jasa Karyawan PERUMDA Tirta Patriot
 Server lokal dengan login & hak akses berbasis peran (hanya pustaka standar Python 3.8+).
 
 Menjalankan:
@@ -1696,7 +1696,7 @@ def main():
         sys.exit(1)
     url = f"http://127.0.0.1:{args.port}"
     print("=" * 64)
-    print(" e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Karyawan PERUMDA Tirta Patriot")
+    print(" e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Jasa Karyawan PERUMDA Tirta Patriot")
     print(f" Buka di browser : {url}")
     if args.lan:
         print(f" Akses jaringan  : http://<IP-komputer-ini>:{args.port}")
