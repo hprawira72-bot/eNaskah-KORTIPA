@@ -63,6 +63,14 @@ Menu **Tanda Tangan Digital** (semua pengguna):
 - Ini **tanda tangan elektronik tidak tersertifikasi** (UU ITE & PP 71/2019), cocok untuk administrasi internal.
   Untuk dokumen dengan pihak luar yang butuh pembuktian kuat, gunakan TTE tersertifikasi dari PSrE resmi atau tanda tangan basah.
 
+## Kode klasifikasi arsip
+
+Panduan lengkap ada di **[PANDUAN-KLASIFIKASI-ARSIP.md](PANDUAN-KLASIFIKASI-ARSIP.md)**. Isinya: daftar 50 kode
+KORTIPA (01 Kelembagaan s.d. 09 Umum), kode bawaan per jenis surat, cara memakai filter klasifikasi di Arsip,
+opsi mencantumkan kode di nomor surat, dan saran masa simpan.
+Kode yang sesuai **terpilih otomatis** saat membuat naskah. Instalasi lama bisa memuat daftarnya lewat
+**Pengaturan → Muat daftar klasifikasi rinci KORTIPA**.
+
 ## Logo
 
 Logo resmi KORTIPA (`assets/logo-kortipa.png`) sudah tertanam di aplikasi dan tampil otomatis di:
