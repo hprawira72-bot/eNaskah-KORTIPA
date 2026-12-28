@@ -1,5 +1,5 @@
 """
-e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Jasa Karyawan PERUMDA Tirta Patriot
+e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Jasa Karyawan Perumda Tirta Patriot
 Server lokal dengan login & hak akses berbasis peran (hanya pustaka standar Python 3.8+).
 
 Menjalankan:
@@ -225,6 +225,67 @@ def daily_backup():
             dst.close()
         for p in sorted(BACKUP.glob("kortipa-*.db"))[:-30]:
             p.unlink(missing_ok=True)
+
+
+# ======================================================================
+#  PEMBARUAN OTOMATIS KOP & IDENTITAS (Akta Perubahan AD No. 05/2026)
+# ======================================================================
+# Nilai resmi menurut Akta Pendirian No. 02/2011, SK Badan Hukum 37/BH/INDAGKOP/VII/2011,
+# dan Akta Pernyataan Keputusan Rapat Perubahan AD No. 05 tanggal 19 Mei 2026 (harus sama dengan index.html).
+AKTA_KOP = {
+    "nama": "KOPERASI JASA KARYAWAN PERUMDA TIRTA PATRIOT",
+    "sebutan": "KOPERASI JASA KARYAWAN PERUMDA TIRTA PATRIOT",
+    "namaPendek": "Koperasi Jasa Karyawan Perumda Tirta Patriot",
+    "badanHukum": "Badan Hukum No. 37/BH/INDAGKOP/VII/2011 · Perubahan AD No. 05 Tgl. 19 Mei 2026",
+    "alamat": "Jl. Perjuangan No. 99, Kel. Marga Mulya, Kec. Bekasi Utara, Kota Bekasi, Jawa Barat",
+    "kedudukan": "Jalan Perjuangan Nomor 99, Kelurahan Marga Mulya, Kecamatan Bekasi Utara, Kota Bekasi",
+    "akta": "badan hukum koperasi primer yang didirikan berdasarkan Akta Pendirian Nomor 02 tanggal 7 Juli 2011 yang dibuat di hadapan Titik Krisna Murti Wikaningsih Hastuti, S.H., M.Kn., Notaris di Kota Bekasi, dan telah disahkan dengan Keputusan Menteri Negara Koperasi dan Usaha Kecil dan Menengah Republik Indonesia Nomor 37/BH/INDAGKOP/VII/2011 tanggal 20 Juli 2011, dengan perubahan Anggaran Dasar terakhir berdasarkan Akta Pernyataan Keputusan Rapat Perubahan Anggaran Dasar Nomor 05 tanggal 19 Mei 2026 yang dibuat di hadapan Shintawaty Meirindrasari, S.H., M.Kn., Notaris di Kota Bekasi, yang telah diterima dan dicatat dalam Sistem Administrasi Badan Hukum Nomor AHU-0002744.AH.01.39.TAHUN 2026 tanggal 19 Mei 2026"
+}
+MIGRASI_KOP = "kop-akta-05-2026"
+OLD_ALAMAT = "Jalan Perjuangan Nomor 99, Kelurahan Marga Mulya, Kecamatan Bekasi Utara, Kota Bekasi, Jawa Barat"
+
+
+def _kosong(v):
+    v = str(v or "").strip()
+    return not v or "\u2026" in v or "..." in v
+
+
+def migrate_settings(force=False, by="sistem"):
+    """Sekali jalan: ganti isian kop lama/titik-titik dengan data akta. Isian yang diubah pengguna setelahnya tidak disentuh."""
+    done = db.kv_get("migrasi", {}) or {}
+    st = db.kv_get("settings")
+    if not st or (done.get(MIGRASI_KOP) and not force):
+        return []
+    ch = []
+    nama_lama = re.compile(r"karyawan\s+(perumda|pdam|perusahaan)", re.I)
+    for k in ("nama", "sebutan"):
+        v = st.get(k, "")
+        if _kosong(v) or (nama_lama.search(v) and not re.search(r"jasa", v, re.I)):
+            st[k] = AKTA_KOP[k]
+            ch.append(k)
+    v = st.get("namaPendek", "")
+    if _kosong(v) or (nama_lama.search(v) and v != AKTA_KOP["namaPendek"]):
+        st["namaPendek"] = AKTA_KOP["namaPendek"]
+        ch.append("namaPendek")
+    if "37/BH/INDAGKOP" not in str(st.get("badanHukum", "")):
+        st["badanHukum"] = AKTA_KOP["badanHukum"]
+        ch.append("badanHukum")
+    if _kosong(st.get("alamat")) or st.get("alamat") == OLD_ALAMAT:
+        st["alamat"] = AKTA_KOP["alamat"]
+        ch.append("alamat")
+    if _kosong(st.get("kedudukan")):
+        st["kedudukan"] = AKTA_KOP["kedudukan"]
+        ch.append("kedudukan")
+    a = str(st.get("akta", ""))
+    if "37/BH/INDAGKOP" not in a or "Nomor 05 tanggal 19 Mei 2026" not in a:
+        st["akta"] = AKTA_KOP["akta"]
+        ch.append("akta")
+    if ch:
+        db.kv_set("settings", st)
+        db.log(by, "Kop & identitas diperbarui sesuai Akta Perubahan AD No. 05/2026", ", ".join(ch))
+    done[MIGRASI_KOP] = time.time()
+    db.kv_set("migrasi", done)
+    return ch
 
 
 def seed_and_migrate():
@@ -884,6 +945,7 @@ def ep_restore(h, u, b):
             for x in users:
                 db.put("users", x["username"], x)
     db.log(u["username"], "Pulihkan cadangan", f"{len(st.get('naskah', []))} naskah, {len(st.get('masuk', []))} surat masuk")
+    migrate_settings(force=True, by=u["username"])
     return {"ok": True}
 
 
@@ -1685,6 +1747,9 @@ def main():
     DATA.mkdir(parents=True, exist_ok=True)
     db = DB(DB_PATH)
     seed_and_migrate()
+    ch = migrate_settings()
+    if ch:
+        print(" Kop & identitas diperbarui otomatis sesuai Akta Perubahan AD No. 05/2026:", ", ".join(ch))
     if args.reset_password:
         return cli_reset_password(args.reset_password)
 
@@ -1696,7 +1761,7 @@ def main():
         sys.exit(1)
     url = f"http://127.0.0.1:{args.port}"
     print("=" * 64)
-    print(" e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Jasa Karyawan PERUMDA Tirta Patriot")
+    print(" e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Jasa Karyawan Perumda Tirta Patriot")
     print(f" Buka di browser : {url}")
     if args.lan:
         print(f" Akses jaringan  : http://<IP-komputer-ini>:{args.port}")

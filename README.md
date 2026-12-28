@@ -1,4 +1,4 @@
-# e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Jasa Karyawan PERUMDA Tirta Patriot
+# e-Naskah KORTIPA — Arsip & Template Naskah Koperasi Jasa Karyawan Perumda Tirta Patriot
 
 Aplikasi lokal untuk membuat naskah koperasi dari template, memberi nomor otomatis, mengarsipkan
 naskah keluar, dan mencatat agenda surat masuk beserta lembar disposisi, dengan login dan hak akses per peran.
@@ -89,7 +89,7 @@ Template dilengkapi dari dokumen dasar koperasi berikut:
 | Akta Pendirian No. 02, 7 Juli 2011 | Memuat Anggaran Dasar; Notaris Titik Krisna Murti Wikaningsih Hastuti, S.H., M.Kn. |
 | SK pengesahan badan hukum | Menteri Negara Koperasi & UKM No. **37/BH/INDAGKOP/VII/2011**, 20 Juli 2011 |
 | Perubahan AD | Akta No. 06/2021 (AHU-0001945.AH.01.27.TAHUN 2021); Akta No. 03/2023 (AHU-0002902.AH.01.38.TAHUN 2023) |
-| **Perubahan AD terakhir** | **Akta No. 05, 19 Mei 2026**, Notaris Shintawaty Meirindrasari, S.H., M.Kn.; tercatat di SABH No. AHU-0002744.AH.01.39.TAHUN 2026. Nama resmi: **Koperasi Jasa Karyawan PERUMDA Tirta Patriot**; perubahan modal serta Pengurus & Pengawas periode 2026–2030 |
+| **Perubahan AD terakhir** | **Akta No. 05, 19 Mei 2026**, Notaris Shintawaty Meirindrasari, S.H., M.Kn.; tercatat di SABH No. AHU-0002744.AH.01.39.TAHUN 2026. Nama resmi: **Koperasi Jasa Karyawan Perumda Tirta Patriot**; perubahan modal serta Pengurus & Pengawas periode 2026–2030 |
 | Anggaran Rumah Tangga | Disahkan Rapat Anggota 25 September 2013 |
 
 Pasal rujukan dicantumkan langsung di naskah:
@@ -116,8 +116,11 @@ yang masih kosong/titik-titik diisi otomatis.
 > sesuaikan rujukannya. Masa jabatan Pengurus periode 2026–2030 sejalan dengan AD (5 tahun), sedangkan ART 2013 masih
 > menyebut 3 tahun.
 >
-> Untuk instalasi yang sudah berjalan, klik **Pengaturan → Terapkan data Akta & AD/ART terbaru** agar nama resmi,
-> nomor badan hukum, dan perubahan AD terbaru masuk ke kop dan identitas perjanjian.
+> **Kop terisi otomatis.** Saat versi ini pertama kali dijalankan, isian kop yang masih lama atau titik-titik
+> (nama, badan hukum, alamat, identitas akta) diganti dengan data Akta Perubahan No. 05/2026, cukup sekali.
+> Isian yang Anda ubah sendiri setelahnya tidak ditimpa lagi. Bagian kop yang masih titik-titik, misalnya telepon
+> dan pos-el, tidak dicetak sampai diisi di **Pengaturan**. Tombol **Terapkan data Akta & AD/ART terbaru** tetap ada
+> untuk menerapkan ulang secara manual.
 
 ## Format surat
 

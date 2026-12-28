@@ -1,6 +1,6 @@
 # Panduan Kode Klasifikasi Arsip — KORTIPA
 
-Panduan ini menjelaskan cara memberi **kode klasifikasi arsip** pada naskah Koperasi Jasa Karyawan PERUMDA Tirta Patriot (KORTIPA)
+Panduan ini menjelaskan cara memberi **kode klasifikasi arsip** pada naskah Koperasi Jasa Karyawan Perumda Tirta Patriot
 di aplikasi e-Naskah, supaya arsip mudah disimpan, dicari, dan dimusnahkan sesuai masa simpannya.
 
 ## 1. Apa itu kode klasifikasi arsip?
@@ -45,7 +45,7 @@ Manfaatnya:
 | 02.2 | Data & Keterangan Anggota | Buku daftar anggota, Surat Keterangan Anggota |
 | 02.3 | Peringatan & Sanksi Anggota | Surat Peringatan ke-1, ke-2, ke-3 |
 | 02.4 | Berhenti / Keluar dari Keanggotaan | Permohonan berhenti, pengembalian simpanan |
-| 02.5 | Anggota Luar Biasa | Pensiunan, karyawan mitra PERUMDA |
+| 02.5 | Anggota Luar Biasa | Pensiunan, karyawan mitra Perumda |
 | **03** | **Rapat Anggota & Rapat Organisasi** | |
 | 03.1 | Rapat Anggota Tahunan (RAT) | Undangan, daftar hadir, berita acara RAT |
 | 03.2 | RA Khusus, RA Luar Biasa & RA Rencana Kerja | Rapat perubahan AD/ART, pemilihan pengurus |
@@ -55,7 +55,7 @@ Manfaatnya:
 | 04.1 | Simpanan Pokok & Simpanan Wajib | Bukti setoran, rekap simpanan |
 | 04.2 | Simpanan Sukarela (SIMPATI PATRIOT) | Pembukaan dan penarikan SIMPATI PATRIOT |
 | 04.3 | Pengajuan & Perjanjian Pinjaman | Formulir pinjaman, Perjanjian Pinjaman Anggota, daftar antrian |
-| 04.4 | Potongan Gaji & Angsuran | Surat ke PERUMDA soal potongan gaji, daftar potongan bulanan |
+| 04.4 | Potongan Gaji & Angsuran | Surat ke Perumda soal potongan gaji, daftar potongan bulanan |
 | 04.5 | Pelunasan & Keterangan Lunas | Surat Keterangan Lunas |
 | 04.6 | Tunggakan & Penagihan | Surat penagihan, kesepakatan penyelesaian |
 | **05** | **Unit Usaha** | |
@@ -80,7 +80,7 @@ Manfaatnya:
 | 08.3 | Tindak Lanjut Temuan | |
 | **09** | **Umum & Hubungan Luar** | |
 | 09.1 | Surat-menyurat Umum | Memo, surat tugas, surat kuasa umum |
-| 09.2 | Hubungan dengan PERUMDA Tirta Patriot | Surat ke/dari Direksi atau bagian di PERUMDA |
+| 09.2 | Hubungan dengan Perumda Tirta Patriot | Surat ke/dari Direksi atau bagian di Perumda |
 | 09.3 | Hubungan dengan Pemerintah / Dinas Koperasi | Laporan ke dinas, undangan dinas |
 | 09.4 | Perlengkapan & Inventaris | |
 | 09.5 | Kegiatan Sosial & Kehumasan | Santunan, bingkisan, kegiatan anggota |
@@ -112,7 +112,7 @@ Saat membuat naskah baru, aplikasi **langsung memilih** kode di bawah. Kode teta
 | Surat Peringatan Anggota | 02.3 | — |
 | Perjanjian Kerja Manajer/Karyawan | 07.2 | — |
 
-**Tip memilih kode:** tanyakan *"surat ini akan dicari bersama arsip apa?"*. Misalnya surat ke PERUMDA tentang
+**Tip memilih kode:** tanyakan *"surat ini akan dicari bersama arsip apa?"*. Misalnya surat ke Perumda tentang
 daftar potongan gaji lebih sering dicari bersama data angsuran (04.4) daripada surat umum lain (09.2).
 
 ## 5. Cara memakai di aplikasi
