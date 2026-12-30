@@ -122,6 +122,15 @@ yang masih kosong/titik-titik diisi otomatis.
 > dan pos-el, tidak dicetak sampai diisi di **Pengaturan**. Tombol **Terapkan data Akta & AD/ART terbaru** tetap ada
 > untuk menerapkan ulang secara manual.
 
+## Unduh Word
+
+Tombol **Unduh Word (.docx)** membuat berkas Word asli, tanpa perlu dirapikan lagi di Word:
+- Kertas **A4** (21 × 29,7 cm), margin atas 1,6 cm, kanan 2 cm, bawah 2 cm, kiri 2,5 cm. Sama dengan hasil cetak.
+- Huruf Arial 12, rata kiri-kanan, jarak paragraf dan tinggi baris sama dengan pratinjau.
+- Kop dengan logo, tabel, titik dua sejajar, kolom tanda tangan rata tengah, gambar tanda tangan digital,
+  dan kode QR ikut tertanam.
+- Blok tanda tangan dijaga tidak terpotong ke halaman berikutnya.
+
 ## Format surat
 
 Isi surat otomatis dirapikan:
